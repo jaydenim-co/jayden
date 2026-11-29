@@ -60,6 +60,8 @@ window.jaydenCD = function (e0) {
   return ('\u2066' + p(h) + ':' + p(m) + ':' + p(sc) + '\u2069').replace(/\d/g, function (d) { return FA[d]; });
 };
 
+
+window.JAYDEN.flash = {"end": "2026-11-30T00:41:00+04:00", "brand": "michaelkors", "title": "⚡ فروش ویژه", "items": [{"k": "MK-35S6S4XT3L-0001", "b": "Arden Large Pebbled Leather Tote Bag", "c": "Black", "i": "img/michaelkors/MKO-0194.webp", "o": 161890000, "f2": 39890000, "f": 36500000}, {"k": "MK-35F5G4XT3B-2605", "b": "Arden Large Signature Logo Tote Bag", "c": "Lt Crm Multi", "i": "img/michaelkors/MKO-0429.webp", "o": 148990000, "f2": 39890000, "f": 36500000}]};
 // hide brands/items whose sale has ended
 (function () {
   var J = window.JAYDEN, now = Date.now(); J.expired = {};

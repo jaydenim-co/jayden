@@ -24,7 +24,8 @@
   if ((C.expired || {})[slug]) { $('list').innerHTML = '<div class="empty">⏰ حراج این بخش به پایان رسید.<br><a class="retry" href="./" style="display:inline-flex;align-items:center;text-decoration:none">بازگشت به صفحه اصلی</a></div>'; return; }
   if (slug === 'watches') document.body.classList.add('iswatch');
   getData(0).then(function (d) {
-    d.cats.forEach(function (c) { c.items = c.items.filter(window.jaydenLive); }); d.cats = d.cats.filter(function (c) { return c.items.length; });
+    d.cats.forEach(function (c) { c.items = c.items.filter(window.jaydenLive); });
+    var FL = C.flash; if (FL && FL.brand === slug && new Date(FL.end).getTime() > Date.now()) { var FM = {}; FL.items.forEach(function (x) { FM[x.k] = x.f; }); d.cats.forEach(function (c) { c.items.forEach(function (p) { if (FM[p.k]) { p.f2 = p.f; p.f = FM[p.k]; p.fl = 1; } }); }); } d.cats = d.cats.filter(function (c) { return c.items.length; });
     DATA = d;
     document.title = 'JAYDEN · ' + d.brand;
     $('bname').textContent = BR.name || d.brand;
@@ -232,6 +233,7 @@
     if (p.b2) L.push('🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر مدل دلخواه): قیمت این جفت ' + fa(p.b2) + ' تومان');
     if (zs) L.push('قیمت: ' + fa(zs[1]) + ' تومان' + (zs[2] ? ' (قیمت قبل: ' + fa(zs[2]) + ' تومان)' : ''));
     else L.push('قیمت: ' + (p.zp ? 'از ' : '') + fa(p.f) + ' تومان' + (p.o && !p.zp ? ' (قیمت قبل: ' + fa(p.o) + ' تومان)' : ''));
+    if (p.fl) L.push('⚡ فروش ویژه (زمان‌دار)');
     L.push('کد محصول: ' + p.k);
     return L.join('\n');
   }
@@ -274,6 +276,7 @@
     if (p.oos) { a.classList.add('oos'); a.querySelector('.ph').appendChild(el('span', 'oosb', 'ناموجود')); }
     a.querySelector('.c').textContent = [p.c, p.z && p.z.length && !p.zp ? 'Size ' + p.z.join(' · ') : ''].filter(Boolean).join(' · ');
     a.querySelector('s').textContent = p.o ? fa(p.o) : '';
+    if (p.f2) { var s2 = document.createElement('s'); s2.className = 'f2'; s2.textContent = fa(p.f2); a.querySelector('s').after(s2); a.classList.add('isfl'); }
     a.querySelector('b').innerHTML = fa(p.f) + ' <small>تومان</small>';
     if (p.zp) {
       p._ui = (p._ui || []).filter(function (u) { return document.body.contains(u.el); });
@@ -326,7 +329,7 @@
         var ul = el('ul', 'flist'); p.ft.forEach(function (t) { ul.appendChild(el('li', null, t)); }); pf.appendChild(ul);
       }
     }
-    $('porg').textContent = p.o ? fa(p.o) : '';
+    $('porg').textContent = (p.o ? fa(p.o) : '') + (p.f2 ? '  ·  ' + fa(p.f2) : '');
     $('szwrap').style.display = p.z && p.z.length ? '' : 'none';
     var sz = $('psizes'); sz.innerHTML = ''; var sh = $('szhint'); var SU = p.su || BR.szu; $('szlbl').textContent = p.zp ? 'انتخاب سایز (EU)' : (SU ? (p.z && /^\d/.test(p.z[0]) ? 'سایزهای موجود (' + SU + ')' : 'سایزهای موجود') : 'سایزهای موجود (US)');
     if (p.zp) {
