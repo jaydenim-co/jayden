@@ -14,7 +14,7 @@
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
-  var qs = (location.search.match(/[?&]s=([a-z]+)/) || [])[1]; if (qs) { var bk = document.querySelector('.top .back, a.back'); var ls = (location.search.match(/[?&]ls=([a-z]+)/) || [])[1]; if (bk) bk.href = qs === 'deal' ? './' : './#' + qs; var SC = (C.sections || []).filter(function (x) { return x.id === qs; })[0], sm = document.querySelector('.bar2 small'); if (SC && sm) sm.innerHTML = '<a class="crumb" href="./#' + qs + '">بخش ' + SC.fa + '</a> | حراج <span class="en">BLACK FRIDAY</span>'; }
+  var qs = (location.search.match(/[?&]s=([a-z]+)/) || [])[1]; if (qs) { var bk = document.querySelector('.top .back, a.back'); var ls = (location.search.match(/[?&]ls=([a-z]+)/) || [])[1]; if (bk) bk.href = (qs === 'deal' || slug === 'watches') ? './' : './#' + qs; var SC = (C.sections || []).filter(function (x) { return x.id === qs; })[0], sm = document.querySelector('.bar2 small'); if (SC && sm) sm.innerHTML = '<a class="crumb" href="./#' + qs + '">بخش ' + SC.fa + '</a> | حراج <span class="en">BLACK FRIDAY</span>'; }
   var group = '', sortBy = '', BR = (C.brands || []).filter(function (b) { return b.slug === slug; })[0] || {};
 
   function getData(n) {
@@ -22,6 +22,7 @@
       .catch(function (e) { if (n >= 3) throw e; $('list').innerHTML = '<div class="empty">در حال بارگذاری… لطفاً چند لحظه صبر کنید</div>'; return new Promise(function (ok) { setTimeout(ok, 1200 * (n + 1)); }).then(function () { return getData(n + 1); }); });
   }
   if ((C.expired || {})[slug]) { $('list').innerHTML = '<div class="empty">⏰ حراج این بخش به پایان رسید.<br><a class="retry" href="./" style="display:inline-flex;align-items:center;text-decoration:none">بازگشت به صفحه اصلی</a></div>'; return; }
+  if (slug === 'watches') document.body.classList.add('iswatch');
   getData(0).then(function (d) {
     d.cats.forEach(function (c) { c.items = c.items.filter(window.jaydenLive); }); d.cats = d.cats.filter(function (c) { return c.items.length; });
     DATA = d;

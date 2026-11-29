@@ -40,6 +40,7 @@ window.JAYDEN = {
     { slug: 'shavers', secs: ['beauty', 'men'], group: { men: 'm' }, dmMen: true, name: 'SHAVERS', sub: 'ریش‌تراش و ماشین اصلاح · Philips · Braun · Panasonic · Wahl', subs: { men: 'ریش‌تراش، ماشین اصلاح و بادی گرومر · Philips · Braun · Panasonic', beauty: 'ریش‌تراش مردانه و بانوان · Philips · Braun · Panasonic · Wahl' } },
     { slug: 'esteelauder', until: '2026-12-03T00:59:00+04:00', secs: ['beauty'], name: 'ESTÉE LAUDER', sub: 'مراقبت پوست، آرایشی، عطر و ست هدیه', font: 'bf-el' },
     { slug: 'luxwatch', secs: ['lux'], lsub: ['watch'], name: 'LUXURY WATCHES', badge: 'PREMIUM', font: 'bf-lux', tag: 'Gucci · Versace · Philipp Plein · Roberto Cavalli · Tissot …', sub: 'ساعت‌های نو و اورجینال زنانه و مردانه برندهای لوکس', sticky: 'امکان تخفیف اکسترا روی بعضی مدل‌ها وجود دارد · برای استعلام تخفیف پیام بدهید' },
+    { slug: 'watches', secs: [], agg: true, name: 'WATCHES', sub: 'همه ساعت‌ها کنار هم · برند را از بالا انتخاب کنید' },
     { slug: 'moonswatch', secs: ['watch'], name: 'OMEGA × SWATCH', tag: 'MoonSwatch · Bioceramic · Swiss Made', sub: 'ساعت MoonSwatch اورجینال و بند' },
     { slug: 'blancpain', secs: ['watch'], name: 'BLANCPAIN × SWATCH', tag: 'Scuba Fifty Fathoms · Swiss Made', sub: 'ساعت غواصی اتوماتیک Scuba Fifty Fathoms' },
     { slug: 'clarins', secs: ['beauty'], name: 'CLARINS', sub: 'مراقبت پوست صورت و بدن، ست هدیه و اسپری مراقبتی' },
