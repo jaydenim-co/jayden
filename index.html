@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jaydenim-co.github.io/jayden/og2.jpg">
 <meta name="theme-color" content="#0c0b09">
-<link rel="stylesheet" href="assets/style.css?v=20261129b">
+<link rel="stylesheet" href="assets/style.css?v=20261129c">
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zkpyqpwvwv");
 (function(){var q=new URLSearchParams(location.search),b=q.get('b'),s=q.get('s');clarity('set','page',b?'brand':'home');if(b)clarity('set','brand',b);if(s)clarity('set','section',s);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
@@ -58,8 +58,8 @@ else if(a.classList.contains('sdeal')||a.classList.contains('bigcd')){clarity('e
     <div class="order" id="order"></div>
   </footer>
 </div>
-<script src="assets/config.js?v=20261129b"></script>
-<script src="assets/bfhang.js?v=20261129b" defer></script>
+<script src="assets/config.js?v=20261129c"></script>
+<script src="assets/bfhang.js?v=20261129c" defer></script>
 <script>
 (function () {
   var C = window.JAYDEN, fa = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬').replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
@@ -103,11 +103,12 @@ else if(a.classList.contains('sdeal')||a.classList.contains('bigcd')){clarity('e
       secs.appendChild(a); return;
     }
     a.className = 'sec' + (list.length ? '' : ' soon'); a.href = list.length ? '#' + s.id : '#';
+    if (s.id === 'watch') { a.href = 'brand.html?b=watches&s=watch'; list = [1]; }
     if (s.id === 'lux') a.classList.add('slux');
     if (s.img) { a.classList.add('simg'); a.style.backgroundImage = 'linear-gradient(180deg,rgba(12,10,8,0) 38%,rgba(12,10,8,.82) 100%),url(' + s.img + ')'; }
     a.innerHTML = '<span class="sic" aria-hidden="true">' + svg(s.id) + '</span><b></b><i></i><em></em>';
     a.querySelector('b').textContent = s.fa; a.querySelector('i').textContent = s.en;
-    a.querySelector('em').textContent = list.length ? (fa(list.length) + ' برند') : 'به‌زودی';
+    a.querySelector('em').textContent = s.id === 'watch' ? '۱۷ برند · همه ساعت‌ها' : list.length ? (fa(list.length) + ' برند') : 'به‌زودی';
     if (!list.length) a.onclick = function (e) { e.preventDefault(); };
     secs.appendChild(a);
   });
@@ -223,7 +224,7 @@ else if(a.classList.contains('sdeal')||a.classList.contains('bigcd')){clarity('e
     var q = document.getElementById('gq'), box = document.getElementById('gres'), IDX = null, loading = null, tmr;
     function load() {
       if (loading) return loading;
-      var bs = C.brands.filter(function (b) { return !b.soon && !b.deal; });
+      var bs = C.brands.filter(function (b) { return !b.soon && !b.deal && !b.agg; });
       loading = Promise.all(bs.map(function (b) {
         return fetch('data/' + b.slug + '.json').then(function (r) { return r.json(); }).then(function (d) {
           var tf = {}; (d.types || []).forEach(function (t) { tf[t.id] = t.fa; });
