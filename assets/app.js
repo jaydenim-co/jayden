@@ -21,7 +21,9 @@
     return fetch('data/' + slug + '.json' + (n ? '?r=' + Date.now() : ''), { cache: n ? 'reload' : 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d || !d.cats) throw 0; return d; })
       .catch(function (e) { if (n >= 3) throw e; $('list').innerHTML = '<div class="empty">در حال بارگذاری… لطفاً چند لحظه صبر کنید</div>'; return new Promise(function (ok) { setTimeout(ok, 1200 * (n + 1)); }).then(function () { return getData(n + 1); }); });
   }
+  if ((C.expired || {})[slug]) { $('list').innerHTML = '<div class="empty">⏰ حراج این بخش به پایان رسید.<br><a class="retry" href="./" style="display:inline-flex;align-items:center;text-decoration:none">بازگشت به صفحه اصلی</a></div>'; return; }
   getData(0).then(function (d) {
+    d.cats.forEach(function (c) { c.items = c.items.filter(window.jaydenLive); }); d.cats = d.cats.filter(function (c) { return c.items.length; });
     DATA = d;
     document.title = 'JAYDEN · ' + d.brand;
     $('bname').textContent = BR.name || d.brand;
@@ -30,7 +32,7 @@
     if (BR.badge) { $('bname').insertAdjacentHTML('beforeend', ' <i class="prem">' + BR.badge + '</i>'); }
     if (BR.note) { $('bnote').textContent = BR.note; $('bnote').hidden = false; }
     if (BR.deal) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky bdeal">🔥 تخفیف تا ۷۰٪ · فقط <b class="jcd" data-cd="1"></b> مانده<small>حداقل فاکتور این بخش ' + fa(DMIN) + ' تومان · چند محصول را به سبد اضافه کنید</small></div>'); DEAL = true; document.body.classList.add('isdeal'); var ch0 = $('chips'); if (ch0) { ch0.insertAdjacentHTML('beforebegin', '<div class="dl-ask">می‌خواهید تخفیف <b>۷۰٪</b> روی چه چیزی ببینید؟</div>'); ch0.insertAdjacentHTML('afterend', '<div class="dl-min">⚠️ برای ثبت سفارش از بخش «تا ۷۰٪ تخفیف»، جمع فاکتور باید <b>بالای ۲۵ میلیون تومان</b> باشد. محصولات را به سبد اضافه کنید.</div>'); } var cdf = function () { document.querySelectorAll('[data-cd]').forEach(function (e) { e.textContent = window.jaydenCD(); }); }; cdf(); setInterval(cdf, 1000); }
-    if (BR.cd) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky bdeal">🔥 ' + (BR.cdt || 'حراج ویژه') + ' · فقط <b data-bcd="1"></b> مانده</div>'); var cdb = function () { document.querySelectorAll('[data-bcd]').forEach(function (e) { e.textContent = window.jaydenCD(BR.cd); }); }; cdb(); setInterval(cdb, 1000); }
+    if (BR.cd && new Date(BR.cd).getTime() > Date.now()) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky bdeal">🔥 ' + (BR.cdt || 'حراج ویژه') + ' · فقط <b data-bcd="1"></b> مانده</div>'); var cdb = function () { document.querySelectorAll('[data-bcd]').forEach(function (e) { e.textContent = window.jaydenCD(BR.cd); }); }; cdb(); setInterval(cdb, 1000); }
     if (BR.sticky) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky" id="bsticky"></div>'); $('bsticky').textContent = '✦ ' + BR.sticky; }
     if (BR.promo) document.querySelector('.bar2').insertAdjacentHTML('afterend', '<div class="bpromo">🔥 ' + BR.promo + '</div>');
     if (BR.deal && d.fams) {
