@@ -17,7 +17,11 @@
   var qs = (location.search.match(/[?&]s=([a-z]+)/) || [])[1]; if (qs) { var bk = document.querySelector('.top .back, a.back'); var ls = (location.search.match(/[?&]ls=([a-z]+)/) || [])[1]; if (bk) bk.href = qs === 'deal' ? './' : './#' + qs; var SC = (C.sections || []).filter(function (x) { return x.id === qs; })[0], sm = document.querySelector('.bar2 small'); if (SC && sm) sm.innerHTML = '<a class="crumb" href="./#' + qs + '">بخش ' + SC.fa + '</a> | حراج <span class="en">BLACK FRIDAY</span>'; }
   var group = '', sortBy = '', BR = (C.brands || []).filter(function (b) { return b.slug === slug; })[0] || {};
 
-  fetch('data/' + slug + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+  function getData(n) {
+    return fetch('data/' + slug + '.json' + (n ? '?r=' + Date.now() : ''), { cache: n ? 'reload' : 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!d || !d.cats) throw 0; return d; })
+      .catch(function (e) { if (n >= 3) throw e; $('list').innerHTML = '<div class="empty">در حال بارگذاری… لطفاً چند لحظه صبر کنید</div>'; return new Promise(function (ok) { setTimeout(ok, 1200 * (n + 1)); }).then(function () { return getData(n + 1); }); });
+  }
+  getData(0).then(function (d) {
     DATA = d;
     document.title = 'JAYDEN · ' + d.brand;
     $('bname').textContent = BR.name || d.brand;
@@ -52,7 +56,7 @@
     var qg = (location.search.match(/[?&]g=([a-z]+)/) || [])[1], okg = d.groups && d.groups.some(function (x) { return x.id === qg; });
     setGroup(hp && hp._c.g ? hp._c.g : (d.groups ? (okg ? qg : d.groups[0].id) : ''));
     if (hp) openP(hp, true);
-  }).catch(function () { $('list').innerHTML = '<div class="empty">کاتالوگ بارگذاری نشد. دوباره امتحان کنید.</div>'; });
+  }).catch(function () { $('list').innerHTML = '<div class="empty">اینترنت ضعیف است و کاتالوگ بارگذاری نشد.<br><button type="button" class="retry" onclick="location.reload()">تلاش دوباره</button></div>'; try { clarity('event', 'load_fail'); } catch (e) {} });
 
   function cats() { return DATA.cats.filter(function (c) { return !group || c.g === group; }); }
   function setGroup(g) {
@@ -78,6 +82,32 @@
     [].forEach.call($('chips').children, function (b) { b.classList.toggle('on', b === btn); });
     render(); window.scrollTo({ top: 0 });
   }
+
+  var QSYN = {
+    'کیف پول': 'wallet|card case|cardholder|card holder|zip around|billfold', 'کیف دستی': 'tote|satchel|handbag|top handle|top-handle', 'کیف دوشی': 'shoulder|hobo|tote', 'کیف کمری': 'belt bag|waist|sling', 'کیف کراس': 'crossbody|cross body|messenger|camera',
+    'کیف': 'bag|tote|crossbody|satchel|backpack|clutch|purse|shoulder|hobo|pouch|wristlet|carryall|messenger|duffle|duffel|bucket', 'کوله': 'backpack|rucksack', 'ساک': 'duffle|duffel|weekender|travel|holdall',
+    'کفش': 'shoe|sneaker|trainer|boot|loafer|sandal|pump|flat|mule|slide|heel|clog|slipper|runner|mary jane|oxford|derby', 'کتانی': 'sneaker|trainer|runner|running|shoe|court', 'اسنیکر': 'sneaker|trainer',
+    'بوت': 'boot|bootie', 'چکمه': 'boot', 'نیم بوت': 'ankle|bootie|chelsea', 'صندل': 'sandal|slide|thong|espadrille', 'دمپایی': 'slide|flip|slipper|mule|clog', 'پاشنه': 'heel|pump', 'لوفر': 'loafer|moccasin', 'کالج': 'loafer|flat|ballet',
+    'ساعت': 'watch', 'عینک': 'sunglass|eyewear|glasses', 'کمربند': 'belt', 'کلاه': 'cap|hat|beanie', 'شال': 'scarf|wrap', 'دستبند': 'bracelet|bangle', 'گردنبند': 'necklace|pendant', 'گوشواره': 'earring', 'انگشتر': 'ring',
+    'کاپشن': 'jacket|puffer|down|parka|bomber|coat|gilet|vest', 'پافر': 'puffer|down|quilted', 'پالتو': 'coat|trench|overcoat', 'بارانی': 'trench|rain', 'ژاکت': 'cardigan|sweater|knit', 'بافت': 'knit|sweater|cardigan|jumper|pullover',
+    'هودی': 'hoodie|hooded', 'سویشرت': 'sweatshirt|hoodie|crewneck', 'تیشرت': 't-shirt|tee|t shirt', 'پولو': 'polo', 'پیراهن': 'shirt|dress|blouse', 'شومیز': 'blouse|shirt', 'بلوز': 'blouse|top', 'تاپ': 'top|tank|cami',
+    'لباس': 'dress|gown', 'شلوار': 'pant|trouser|jean|jogger|chino|legging', 'جین': 'jean|denim', 'گرمکن': 'jogger|track|sweatpant', 'دامن': 'skirt', 'شورت': 'short', 'مایو': 'swim|bikini', 'ست': 'set',
+    'مشکی': 'black|noir|nero', 'سیاه': 'black', 'سفید': 'white|optic|chalk|blanc', 'قهوه ای': 'brown|tan|cognac|chocolate|mocha|chestnut|walnut|saddle|caramel|luggage|espresso|coffee', 'قهوه‌ای': 'brown|tan|cognac|chocolate|mocha|chestnut|walnut|saddle|caramel|luggage|espresso|coffee',
+    'کرم': 'cream|vanilla|ivory|ecru|beige|bone|off white|off-white|chalk|sand|oat', 'بژ': 'beige|sand|camel|taupe|nude|khaki|oat|stone', 'صورتی': 'pink|blush|rose|fuchsia|magenta|powder', 'قرمز': 'red|scarlet|crimson|cherry', 'زرشکی': 'burgundy|wine|merlot|bordeaux|maroon|oxblood|cherry',
+    'آبی': 'blue|navy|denim|cobalt|sky|azure|indigo', 'سرمه ای': 'navy|midnight|marine', 'سرمه‌ای': 'navy|midnight|marine', 'سبز': 'green|olive|khaki|sage|emerald|mint|forest|moss', 'طوسی': 'grey|gray|graphite|charcoal|heather|stone|smoke', 'خاکستری': 'grey|gray|charcoal|graphite|heather',
+    'طلایی': 'gold', 'نقره ای': 'silver', 'نقره‌ای': 'silver', 'بنفش': 'purple|lilac|lavender|violet|plum', 'یاسی': 'lilac|lavender', 'زرد': 'yellow|lemon|mustard', 'نارنجی': 'orange|apricot|coral', 'شتری': 'camel|tan', 'چرم': 'leather', 'جیر': 'suede'
+  };
+  var QKEYS = Object.keys(QSYN).sort(function (a, b) { return b.length - a.length; });
+  var QRX = {}; QKEYS.forEach(function (k) { QRX[k] = new RegExp(QSYN[k]); });
+  function qMatch(p) {
+    var hay = (p.b + ' ' + p.c + ' ' + p.k + ' ' + (p.br || '') + ' ' + (p.x || '') + ' ' + ((p._c && p._c.fa) || '')).toLowerCase();
+    var q = query.replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک').replace(/\s+/g, ' ').trim();
+    var tests = [];
+    QKEYS.forEach(function (k) { if (q.indexOf(k) >= 0) { tests.push(QRX[k]); q = q.split(k).join(' '); } });
+    q.split(' ').forEach(function (w) { if (w && w.length > 0) tests.push(w); });
+    if (!tests.length) return true;
+    return tests.every(function (t) { return typeof t === 'string' ? hay.indexOf(t) >= 0 : t.test(hay); });
+  }
   $('q').addEventListener('input', function () { query = this.value.trim().toLowerCase(); render(); });
   $('sort').addEventListener('change', function () { sortBy = this.value; render(); });
 
@@ -86,7 +116,7 @@
     (cat ? [cat] : cats()).forEach(function (c) { src = src.concat(c.items); });
     types(src);
     if (typ) src = src.filter(function (p) { return p.t === typ; });
-    pool = src.filter(function (p) { return !query || (p.b + ' ' + p.c + ' ' + p.k + ' ' + (p.br || '') + ' ' + (p.x || '')).toLowerCase().indexOf(query) >= 0; });
+    pool = src.filter(function (p) { return !query || qMatch(p); });
     if (sortBy) pool = pool.slice().sort(function (a, b) { return sortBy === 'asc' ? a.f - b.f : b.f - a.f; });
     pool = pool.filter(function (p) { return !p.oos; }).concat(pool.filter(function (p) { return p.oos; }));
     $('count').textContent = fn(pool.length) + ' محصول';
