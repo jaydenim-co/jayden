@@ -14,7 +14,7 @@
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
-  var qs = (location.search.match(/[?&]s=([a-z]+)/) || [])[1]; if (qs) { var bk = document.querySelector('.top .back, a.back'); var ls = (location.search.match(/[?&]ls=([a-z]+)/) || [])[1]; if (bk) bk.href = (qs === 'deal' || slug === 'watches') ? './' : './#' + qs; var SC = (C.sections || []).filter(function (x) { return x.id === qs; })[0], sm = document.querySelector('.bar2 small'); if (SC && sm) sm.innerHTML = '<a class="crumb" href="./#' + qs + '">بخش ' + SC.fa + '</a> | حراج <span class="en">BLACK FRIDAY</span>'; }
+  var qs = (location.search.match(/[?&]s=([a-z]+)/) || [])[1]; if (qs) { var bk = document.querySelector('.top .back, a.back'); var ls = (location.search.match(/[?&]ls=([a-z]+)/) || [])[1]; if (bk) bk.href = (qs === 'deal' || slug === 'watches') ? './' : './#' + qs; var SC = (C.sections || []).filter(function (x) { return x.id === qs; })[0], sm = document.querySelector('.bar2 small'); if (SC && sm) sm.innerHTML = '<a class="crumb" href="./#' + qs + '">بخش ' + SC.fa + '</a> | حراج <span class="en">CYBER MONDAY</span>'; }
   var group = '', sortBy = '', BR = (C.brands || []).filter(function (b) { return b.slug === slug; })[0] || {};
 
   function getData(n) {

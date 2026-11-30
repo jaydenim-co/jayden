@@ -241,18 +241,18 @@ a.logo{text-decoration:none;display:inline-block;cursor:pointer}
 .bf-dyson{font-family:Vazirmatn,Tahoma,sans-serif!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:lowercase}
 
 .pricenote{position:relative;z-index:999;background:#b3121b;color:#fff;font-weight:800;font-size:14px;line-height:1.7;text-align:center;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-/* hanging Black Friday sign */
+/* hanging Cyber Monday sign */
 .home header{position:relative}
 .home header:has(.bfhang){margin-bottom:96px}
-.bfhang{position:absolute;top:100%;left:50%;width:250px;margin-left:-125px;pointer-events:none;z-index:30}
+.bfhang{position:absolute;top:100%;left:50%;width:290px;margin-left:-145px;pointer-events:none;z-index:30}
 .bfnail{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3dc9a,#a8873a 70%);box-shadow:0 1px 3px rgba(0,0,0,.6);z-index:2}
 .bfsw{transform-origin:50% 0;will-change:transform}
 .bfstr{display:block;width:100%;height:36px;overflow:visible}
 .bfstr path{fill:none;stroke:#c9a75a;stroke-width:1.6;vector-effect:non-scaling-stroke}
 .bfsw img{display:block;width:100%;height:auto;margin-top:-4px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.bfh-brand{left:18px;margin-left:0;width:150px}
+.bfh-brand{left:18px;margin-left:0;width:175px}
 .bfh-brand .bfstr{height:22px}
-@media(max-width:600px){.bfhang{width:200px;margin-left:-100px}.home header:has(.bfhang){margin-bottom:84px}.bfh-brand{width:118px;left:10px;margin-left:0}}
+@media(max-width:600px){.bfhang{width:240px;margin-left:-120px}.home header:has(.bfhang){margin-bottom:84px}.bfh-brand{width:140px;left:10px;margin-left:0}}
 .bfdrops{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .bfdrop{position:absolute;left:0;top:0;font:900 13px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;direction:ltr;padding:3px 7px;border-radius:6px;border:1.5px solid;background:transparent;text-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap;will-change:transform,opacity}
 .bfd-pct{font-size:16px;padding:3px 7px;border-radius:50%}
@@ -290,7 +290,7 @@ a.logo{text-decoration:none;display:inline-block;cursor:pointer}
 .set-act .ig{background:var(--ink);color:var(--gold2)}
 .set-act .wa{background:#1f7a4d;color:#fff}
 @media(min-width:700px){.set{flex-basis:400px}.sets{margin:0 0 18px;border-radius:14px}}
-/* Black Friday room banner */
+/* Cyber Monday room banner */
 .hero.bfroom{position:relative;margin:0 0 14px;padding:0;border:0;border-radius:0;background:#d8c4ad;overflow:hidden}
 .bfroom picture,.bfroom img{display:block;width:100%;height:auto}
 .bfr-tx{display:grid;grid-template-columns:auto auto;grid-template-areas:'h t';justify-content:center;align-items:center;gap:6px 28px;padding:20px 4%;color:#1d1712;background:linear-gradient(180deg,#e3d3bf,#d6c2aa)}

@@ -1,4 +1,4 @@
-/* Black Friday sign hanging from the top bar, swinging with mouse / touch / scroll */
+/* Cyber Monday sign hanging from the top bar, swinging with mouse / touch / scroll */
 (function(){
   var host=document.querySelector('.stick')||document.querySelector('.home header');
   if(!host) return;
@@ -6,7 +6,7 @@
   var wrap=document.createElement('div');
   wrap.className='bfhang'+(brand?' bfh-brand':'');
   wrap.setAttribute('aria-hidden','true');
-  wrap.innerHTML='<span class="bfnail"></span><div class="bfsw"><svg class="bfstr" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0 L12 40 M50 0 L88 40"/></svg><picture><source srcset="img/ui/blackfriday.webp" type="image/webp"><img src="img/ui/blackfriday.png" alt=""></picture></div>';
+  wrap.innerHTML='<span class="bfnail"></span><div class="bfsw"><svg class="bfstr" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0 L12 40 M50 0 L88 40"/></svg><picture><source srcset="img/ui/cybermonday.webp" type="image/webp"><img src="img/ui/cybermonday.png" alt=""></picture></div>';
   host.appendChild(wrap);
   var sw=wrap.querySelector('.bfsw'), img=wrap.querySelector('img');
   var layer=document.createElement('div'); layer.className='bfdrops'; layer.setAttribute('aria-hidden','true'); document.body.appendChild(layer);
