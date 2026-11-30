@@ -323,6 +323,7 @@
     if (pf) {
       pf.innerHTML = '';
       if (p.pz) { var pzx = el('div', 'pzbox'); pzx.innerHTML = '<b>✍️ این مدل پرسونالایز می‌شود</b><span>هر اسمی که بخواهید روی بند ساعت حک می‌شود. هنگام سفارش در دایرکت یا واتساپ، اسم موردنظر را بفرستید.</span>'; pf.appendChild(pzx); }
+      if (p.ds) { pf.appendChild(el('div', 'lbl', 'درباره این محصول')); pf.appendChild(el('div', 'finc', p.ds)); }
       if (p.inc) { pf.appendChild(el('div', 'lbl', 'داخل بسته')); pf.appendChild(el('div', 'finc', p.inc)); }
       if (p.ft && p.ft.length) {
         pf.appendChild(el('div', 'lbl', 'اطلاعات تکمیلی و امکانات'));
