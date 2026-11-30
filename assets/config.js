@@ -29,6 +29,7 @@ window.JAYDEN = {
     { slug: 'lululemon', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'lululemon', sub: 'لباس ورزشی زنانه و مردانه', subs: { women: 'لباس ورزشی زنانه', men: 'لباس ورزشی مردانه' }, font: 'bf-lulu' },
     { slug: 'on', until: '2026-12-01T12:00:00+04:00', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'On', sub: 'کفش و لباس ورزشی', subs: { women: 'کفش رانینگ و لباس ورزشی زنانه', men: 'کفش رانینگ و لباس ورزشی مردانه' }, font: 'bf-on' },
     { slug: 'veja', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'VEJA', sub: 'اسنیکر و صندل زنانه و مردانه', subs: { women: 'اسنیکر زنانه', men: 'اسنیکر و صندل مردانه' }, font: 'bf-veja' },
+    { slug: 'nordbeauty', secs: ['beauty'], until: '2026-12-02T11:59:00+04:00', name: 'BEAUTY CYBER DEALS', sub: 'ست‌های هدیه Estée Lauder، Clinique، Lancôme، Charlotte Tilbury و… · حراج Cyber Monday', cd: '2026-12-02T11:59:00+04:00', cdt: 'حراج بیوتی سایبر ماندی' },
     { slug: 'sephora', secs: ['beauty'], name: 'SEPHORA', sub: 'آرایشی، مراقبت پوست، عطر و مو', font: 'bf-sephora' },
     { slug: 'dyson', secs: ['beauty'], name: 'DYSON', sub: 'ایرپ (Airwrap) و اتو مو (Airstrait)', font: 'bf-dyson' },
     { slug: 'strollers', secs: ['kids'], ksub: ['baby'], name: 'کالسکه و کریر', sub: 'سیستم سفری، کالسکه، کریر و آغوشی نوزاد · Cybex · Bugaboo · UPPAbaby · Inglesina' },

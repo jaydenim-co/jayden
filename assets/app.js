@@ -22,7 +22,7 @@
       .catch(function (e) { if (n >= 3) throw e; $('list').innerHTML = '<div class="empty">در حال بارگذاری… لطفاً چند لحظه صبر کنید</div>'; return new Promise(function (ok) { setTimeout(ok, 1200 * (n + 1)); }).then(function () { return getData(n + 1); }); });
   }
   if ((C.expired || {})[slug]) { $('list').innerHTML = '<div class="empty">⏰ حراج این بخش به پایان رسید.<br><a class="retry" href="./" style="display:inline-flex;align-items:center;text-decoration:none">بازگشت به صفحه اصلی</a></div>'; return; }
-  if (slug === 'watches') document.body.classList.add('iswatch');
+  if (slug === 'watches' || slug === 'nordbeauty') document.body.classList.add('iswatch');
   getData(0).then(function (d) {
     d.cats.forEach(function (c) { c.items = c.items.filter(window.jaydenLive); });
     var FL = C.flash; if (FL && FL.brand === slug && new Date(FL.end).getTime() > Date.now()) { var FM = {}; FL.items.forEach(function (x) { FM[x.k] = x.f; }); d.cats.forEach(function (c) { c.items.forEach(function (p) { if (FM[p.k]) { p.f2 = p.f; p.f = FM[p.k]; p.fl = 1; } }); }); } d.cats = d.cats.filter(function (c) { return c.items.length; });
