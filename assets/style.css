@@ -500,3 +500,9 @@ body.iswatch .chips button small{font-size:10.5px;opacity:.7}
 /* unified order buttons: one color for Direct + WhatsApp, only the icon differs */
 .order a.ig,.order a.wa,.cact a.ig,.cact a.wa,.set-act a.ig,.set-act a.wa,.dc-act a.ig,.dc-act a.wa{background:#157a4c;color:#fff;border:0;box-shadow:0 2px 8px rgba(21,122,76,.25)}
 .order a.ig:hover,.order a.wa:hover,.cact a.ig:hover,.cact a.wa:hover,.set-act a.ig:hover,.set-act a.wa:hover,.dc-act a.ig:hover,.dc-act a.wa:hover{background:#0f6a40}
+
+.sec.sstock{aspect-ratio:1/1;background:radial-gradient(120% 90% at 80% 10%,rgba(214,178,106,.28),transparent 60%),linear-gradient(160deg,#1d1810,#0f0d0a);border-color:#6b5a34}
+.sec.sstock.soon{opacity:1}
+.sec.sstock .sic{color:#d6b26a}
+.sec.sstock b{color:#f3e3bf}
+@media(min-width:900px){.secs>a.slux:last-child:nth-child(7){grid-column:span 2}}
