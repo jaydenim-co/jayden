@@ -49,6 +49,18 @@
     d.cats.forEach(function (c) { c.items.forEach(function (p) { p._c = c; byCode[p.k] = p; var gk = (p.br || '') + '|' + p.b; (byGroup[gk] = byGroup[gk] || []).push(p); }); });
     if (DEAL) cartInit();
     var tabs = $('tabs');
+    if (d.lines) {
+      var qln = (location.search.match(/[?&]ln=([a-z]+)/) || [])[1];
+      line = d.lines.some(function (x) { return x.id === qln; }) ? qln : d.lines[0].id;
+      var lb = el('div', 'lines'); lb.id = 'lines';
+      d.lines.forEach(function (x) {
+        var bt = el('button', 'ln-' + x.id); bt.type = 'button'; bt.innerHTML = '<b></b><i></i><small></small>';
+        bt.querySelector('b').textContent = x.t; bt.querySelector('i').textContent = x.s; bt.querySelector('small').textContent = x.fa;
+        bt.onclick = function () { if (line === x.id) return; line = x.id; lineUI(); tabLabels(); setGroup(group); window.scrollTo({ top: 0 }); try { clarity('event', 'line_' + x.id); } catch (e) {} };
+        x.btn = bt; lb.appendChild(bt);
+      });
+      $('chips2').insertAdjacentElement('afterend', lb); lineUI();
+    }
     (d.groups || []).forEach(function (g) {
       var n = d.cats.filter(function (c) { return c.g === g.id; }).reduce(function (s, c) { return s + c.items.length; }, 0);
       if (!n) return;
@@ -56,13 +68,25 @@
       b.onclick = function () { setGroup(g.id); };
       g.btn = b; tabs.appendChild(b);
     });
+    tabLabels();
     var m = location.hash.match(/p=([^&]+)/), hp = m && byCode[decodeURIComponent(m[1])];
     var qg = (location.search.match(/[?&]g=([a-z]+)/) || [])[1], okg = d.groups && d.groups.some(function (x) { return x.id === qg; });
+    if (hp && d.lines && lnOf(hp._c) !== line) { line = lnOf(hp._c); lineUI(); tabLabels(); }
     setGroup(hp && hp._c.g ? hp._c.g : (d.groups ? (okg ? qg : d.groups[0].id) : ''));
     if (hp) openP(hp, true);
   }).catch(function () { $('list').innerHTML = '<div class="empty">اینترنت ضعیف است و کاتالوگ بارگذاری نشد.<br><button type="button" class="retry" onclick="location.reload()">تلاش دوباره</button></div>'; try { clarity('event', 'load_fail'); } catch (e) {} });
 
-  function cats() { return DATA.cats.filter(function (c) { return !group || c.g === group; }); }
+  var line = null;
+  function lnOf(c) { return c.ln || (DATA.lines ? DATA.lines[0].id : null); }
+  function cats() { return DATA.cats.filter(function (c) { return (!group || c.g === group) && (!line || lnOf(c) === line); }); }
+  function lineUI() { (DATA.lines || []).forEach(function (x) { x.btn.classList.toggle('on', x.id === line); x.btn.setAttribute('aria-pressed', x.id === line ? 'true' : 'false'); }); document.body.setAttribute('data-ln', line || ''); }
+  function tabLabels() {
+    (DATA.groups || []).forEach(function (g) {
+      if (!g.btn) return;
+      var n = DATA.cats.filter(function (c) { return c.g === g.id && (!line || lnOf(c) === line); }).reduce(function (s, c) { return s + c.items.length; }, 0);
+      g.btn.textContent = g.fa + ' (' + fn(n) + ')';
+    });
+  }
   function setGroup(g) {
     group = g; cat = null; typ = null;
     (DATA.groups || []).forEach(function (x) { x.btn.setAttribute('aria-selected', x.id === g ? 'true' : 'false'); });
@@ -126,7 +150,7 @@
     $('count').textContent = fn(pool.length) + ' محصول';
     $('list').innerHTML = ''; shown = 0; grid = null;
     if (!pool.length) { $('list').innerHTML = '<div class="empty">محصولی پیدا نشد.</div>'; return; }
-    SS = (DATA.sets && !query && !cat && !typ) ? DATA.sets.filter(function (s) { return (!group || s.g === group) && s.k.every(function (k) { return byCode[k] && !byCode[k].oos; }); }) : [];
+    SS = (DATA.sets && !query && !cat && !typ) ? DATA.sets.filter(function (s) { return (!group || s.g === group) && s.k.every(function (k) { return byCode[k] && !byCode[k].oos && (!line || lnOf(byCode[k]._c) === line); }); }) : [];
     sIdx = 0; sinceSet = 0; gapRows = 3;
     if (SS.length) setsRow();
     grid = el('div', 'grid'); $('list').appendChild(grid);

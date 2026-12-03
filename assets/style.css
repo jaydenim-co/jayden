@@ -506,3 +506,16 @@ body.iswatch .chips button small{font-size:10.5px;opacity:.7}
 .sec.sstock .sic{color:#d6b26a}
 .sec.sstock b{color:#f3e3bf}
 @media(min-width:900px){.secs>a.slux:last-child:nth-child(7){grid-column:span 2}}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 14px 10px}
+.lines button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 8px 10px;border:1.5px solid #d9d1c2;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.25;transition:background .15s,border-color .15s}
+.lines button b{font-family:Playfair,serif;font-size:15px;font-weight:700;letter-spacing:.12em;direction:ltr}
+.lines button i{font-style:normal;font-family:Playfair,serif;font-size:12.5px;font-weight:700;letter-spacing:.3em;color:#a8842f;direction:ltr}
+.lines button small{font-size:12px;font-weight:600;opacity:.75}
+.lines button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lines button.on i{color:var(--gold2)}
+.lines button.on small{opacity:.85}
+.lines button.ln-p.on{background:linear-gradient(160deg,#1d1810,#0f0d0a);border-color:#c9a44c}
+.stick.mini .lines{padding-top:0;padding-bottom:8px}
+.stick.mini .lines button{padding:6px 8px;flex-direction:row;justify-content:center;gap:8px}
+.stick.mini .lines button small{display:none}
+@media(min-width:900px){.lines{max-width:760px}}
