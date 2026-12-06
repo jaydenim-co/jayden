@@ -3,280 +3,528 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JAYDEN · کاتالوگ برندها</title>
-<meta name="description" content="جایدن — کیف، کفش و لباس برندهای جهانی با قیمت نهایی به تومان">
+<title>JAYDEN · کاتالوگ برندهای جهانی</title>
+<meta name="description" content="جایدن — کیف، کفش، لباس، ساعت و آرایشی برندهای جهانی با قیمت نهایی به تومان">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JAYDEN">
 <meta property="og:title" content="JAYDEN · کاتالوگ برندهای جهانی">
-<meta property="og:description" content="کیف، کفش و لباس برندهای جهانی با قیمت نهایی به تومان — Coach، Michael Kors، JW PEI، Karl Lagerfeld و …">
+<meta property="og:description" content="کیف، کفش و لباس برندهای جهانی با قیمت نهایی به تومان — Coach، Michael Kors، Ralph Lauren، Veja و …">
 <meta property="og:url" content="https://jaydenim-co.github.io/jayden/">
 <meta property="og:image" content="https://jaydenim-co.github.io/jayden/og2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jaydenim-co.github.io/jayden/og2.jpg">
-<meta name="theme-color" content="#0c0b09">
-<link rel="stylesheet" href="assets/style.css?v=20261204a">
+<meta name="theme-color" content="#4a2618">
+<link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Vazir;src:url(fonts/Vazirmatn-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Vazir;src:url(fonts/Vazirmatn-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Vazir;src:url(fonts/Vazirmatn-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-500-normal.woff2) format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-500-italic.woff2) format('woff2');font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-600-normal.woff2) format('woff2');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--bg:#fbf8f3;--sf:#fff;--sf2:#f4eee5;--tx:#1d1813;--mut:#7b7268;--ln:#e7dfd3;--ac:#9b4a22;--ac2:#7d3a19;--dk:#4a2618;--ft:#efe7db;--r:18px;--w:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Vazir,Tahoma,sans-serif;font-size:15px;line-height:1.75;overflow-x:hidden;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.lat{font-family:Bodoni,serif;direction:ltr;unicode-bidi:isolate}
+.eb{font-family:Plex,ui-monospace,monospace;font-size:11px;letter-spacing:.22em;color:var(--ac);direction:ltr;unicode-bidi:isolate;text-transform:uppercase;display:block}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 18px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:46px 0 18px}
+.sh h2{font-size:22px;font-weight:800;line-height:1.3}
+.sh .more{font-size:13px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:1px;white-space:nowrap}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* top bar */
+.tb{background:var(--dk);color:#f6ece2;font-size:13px;text-align:center;height:36px;overflow:hidden;position:relative}
+.tb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;padding:0 12px}
+.tb span.on{opacity:1;transform:none}
+.pn{background:#fff4e6;color:#7a3d12;font-size:12.5px;text-align:center;padding:6px 14px;border-bottom:1px solid #f1dcc2}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hd.sc{border-bottom-color:var(--ln)}
+.hd-in{max-width:var(--w);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.logo b{font-family:Bodoni,serif;font-weight:500;font-size:34px;letter-spacing:.06em;direction:ltr}
+.logo small{font-family:Plex,monospace;font-size:8.5px;letter-spacing:.42em;color:var(--mut);direction:ltr;margin-top:4px}
+.nv{display:flex;gap:22px;font-size:14px;font-weight:600}
+.nv button{padding:6px 0;border-bottom:1.5px solid transparent}
+.nv button:hover{border-bottom-color:var(--tx)}
+.sbx{margin-inline-start:auto;position:relative;width:min(380px,40vw)}
+.sbx label{display:flex;align-items:center;gap:8px;border-bottom:1.5px solid var(--tx);padding:6px 2px}
+.sbx svg{width:20px;height:20px;flex:none}
+.sbx input{flex:1;border:0;background:transparent;font:inherit;font-size:14px;color:var(--tx);outline:0;min-width:0}
+.ib{display:none;width:44px;height:44px;border-radius:50%;place-items:center}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+@media(max-width:860px){.nv{display:none}.ib{display:grid}.hd-in{gap:6px;padding:8px 10px}.logo{margin:0 auto;align-items:center}.logo b{font-size:28px}.sbx{display:none;position:absolute;top:100%;left:0;right:0;width:auto;background:var(--bg);padding:8px 16px 12px;border-bottom:1px solid var(--ln)}.sbx.on{display:block}}
+
+/* search results */
+.gres{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:0 20px 50px rgba(40,20,5,.14);max-height:70vh;overflow:auto;padding:10px;z-index:45}
+@media(min-width:861px){.gres{width:min(640px,80vw);right:auto}}
+.gs-msg,.gs-cnt{font-size:13px;color:var(--mut);padding:6px 6px 10px}
+.gs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gs-it{display:block;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--sf)}
+.gs-ph{display:block;aspect-ratio:1;background:#fff}
+.gs-ph img{width:100%;height:100%;object-fit:contain}
+.gs-tx{display:block;padding:8px 10px;font-size:12px;line-height:1.5}
+.gs-tx small{display:block;color:var(--ac);font-weight:600;font-size:10.5px;direction:ltr;text-align:right}
+.gs-tx b{unicode-bidi:plaintext;text-align:right;display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-tx em{font-style:normal;font-weight:800}
+
+/* menu */
+.menu{position:fixed;inset:0;background:var(--bg);z-index:70;padding:14px 20px 30px;overflow:auto;transform:translateX(100%);transition:transform .28s}
+.menu.on{transform:none}
+.menu .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.menu a,.menu button.mi{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:58px;border-bottom:1px solid var(--ln);font-size:18px;font-weight:600}
+.menu a span,.menu button.mi span{font-family:Plex,monospace;font-size:11px;color:var(--mut);letter-spacing:.2em;direction:ltr}
+
+/* hero (current banners) */
+.hero{max-width:var(--w);margin:14px auto 0;padding:0 18px}
+.hr{position:relative;border-radius:var(--r);overflow:hidden;background:var(--sf2);aspect-ratio:1600/667}
+@media(max-width:700px){.hero{padding:0 12px}.hr{border-radius:14px}.hr-nv{bottom:8px;left:8px}.hr-nv button{width:32px;height:32px}.hr-bars{top:8px}}
+.hr a{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.hr a.on{opacity:1;pointer-events:auto}
+.hr img{width:100%;height:100%;object-fit:cover}
+.hr-bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px;z-index:3;pointer-events:none}
+.hr-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.4);overflow:hidden}
+.hr-bars b{display:block;height:100%;width:0;background:#fff}
+.hr-nv{position:absolute;bottom:14px;left:14px;z-index:3;display:flex;gap:8px;align-items:center}
+.hr-nv button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.hr-nv svg{width:18px;height:18px;stroke:var(--tx);fill:none;stroke-width:2}
+.hr-nv span{font-family:Plex,monospace;font-size:11px;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;direction:ltr}
+
+/* stories */
+.st{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:30px;padding:24px 0 26px;border-bottom:1px solid var(--ln)}
+.st-h h2{font-size:22px;font-weight:800;line-height:1.3;margin-top:4px}
+.st-h a{display:inline-block;font-family:Bodoni,serif;color:var(--mut);direction:ltr;margin-top:2px}
+.st-row{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.st-row::-webkit-scrollbar{display:none}
+.st-it{flex:none;width:84px;text-align:center}
+.st-ring{display:block;width:80px;height:80px;margin:0 auto;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,var(--ac),#d69a5c,var(--ac))}
+.st-it.seen .st-ring{background:#cfc6b9}
+.st-ring span{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);overflow:hidden;background:#fff}
+.st-ring img{width:100%;height:100%;object-fit:cover}
+.st-it small{display:block;font-size:12px;margin-top:6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.st{grid-template-columns:1fr;gap:10px;padding:18px 0}.st-h{display:flex;align-items:baseline;justify-content:space-between}.st-h h2{font-size:18px}.st-it{width:74px}.st-ring{width:70px;height:70px}}
+
+/* story viewer */
+.sv{position:fixed;inset:0;z-index:90;background:rgba(29,24,19,.72);display:none;align-items:center;justify-content:center}
+.sv.on{display:flex}
+.sv-box{position:relative;width:100%;height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:700px){.sv-box{width:420px;height:min(92vh,800px);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}}
+.sv-bars{display:flex;gap:4px;padding:12px 14px 0}
+.sv-bars i{flex:1;height:3px;border-radius:3px;background:#e3d9cc;overflow:hidden}
+.sv-bars b{display:block;height:100%;width:0;background:var(--ac)}
+.sv-top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
+.sv-top .lat{font-size:22px;letter-spacing:.06em}
+.sv-x{width:44px;height:44px;display:grid;place-items:center}
+.sv-x svg{width:22px;height:22px;stroke:var(--tx);stroke-width:1.8}
+.sv-md{position:relative;flex:1;min-height:0;margin:0 14px;background:#fff;border-radius:14px;overflow:hidden}
+.sv-md img,.sv-md video{width:100%;height:100%;object-fit:contain}
+.sv-off{position:absolute;top:10px;right:10px;background:var(--ac);color:#fff;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px}
+.sv-tap{position:absolute;top:0;bottom:0;width:45%;z-index:2}
+.sv-tap.l{left:0}.sv-tap.r{right:0}
+.sv-tx{text-align:center;padding:14px 18px 6px}
+.sv-tx .eb{text-align:center}
+.sv-tx h3{font-size:20px;font-weight:800;line-height:1.4;margin-top:4px}
+.sv-tx p{font-family:Bodoni,serif;color:var(--mut);direction:ltr;font-size:14px}
+.sv-cta{display:grid;gap:8px;padding:8px 18px 4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-weight:800;font-size:15px;padding:0 18px}
+.btn-ac{background:var(--ac);color:#fff}
+.btn-ac:hover{background:var(--ac2)}
+.btn-ol{border:1px solid var(--ln);background:var(--sf);font-weight:600;font-size:14px;min-height:44px}
+.btn svg{width:18px;height:18px}
+.sv-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sv-ft{display:flex;justify-content:space-between;padding:8px 18px 14px;font-size:13px;font-weight:600}
+.sv-ft button{padding:8px 4px}
+.sv-ft button:disabled{color:#c2b8ab}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.cat{position:relative;display:block;aspect-ratio:3/4.4;border-radius:14px;overflow:hidden;background:var(--sf2)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.04)}
+.cat:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,0) 45%,rgba(20,12,6,.72))}
+.cat .ct{position:absolute;right:14px;left:14px;bottom:12px;z-index:2;color:#fff}
+.cat .ct b{display:block;font-size:19px;font-weight:800}
+.cat .ct span{display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.cat .ct i{font-style:normal;font-family:Plex,monospace;letter-spacing:.18em;font-size:10px;direction:ltr}
+.cat.soon{background:repeating-linear-gradient(135deg,var(--sf2),var(--sf2) 12px,#efe7dc 12px,#efe7dc 24px);border:1px dashed #d3c6b4}
+.cat.soon:after{display:none}
+.cat.soon .ct{color:var(--tx)}
+.cat.soon .tag{position:absolute;top:12px;right:12px;background:var(--dk);color:#fff;font-size:11px;padding:2px 10px;border-radius:999px;z-index:2}
+.cat.soon .ic{position:absolute;inset:0;display:grid;place-items:center}
+.cat.soon .ic svg{width:54px;height:54px;stroke:var(--ac);fill:none;stroke-width:1.2}
+@media(max-width:1100px){.cats{grid-template-columns:repeat(4,1fr)}.cat.soon{grid-column:span 2;aspect-ratio:auto}}
+@media(max-width:700px){.cats{grid-template-columns:repeat(2,1fr);gap:10px}.cat{aspect-ratio:4/5}.cat.soon{grid-column:span 2;aspect-ratio:2.2/1}.cat .ct b{font-size:17px}}
+
+/* products row */
+.pr{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:4px}
+.pr::-webkit-scrollbar{display:none}
+@media(max-width:1000px){.pr{grid-auto-columns:42%}}
+@media(max-width:560px){.pr{grid-auto-columns:46%;gap:10px}}
+.pc{scroll-snap-align:start;display:block}
+.pc .ph{display:block;aspect-ratio:4/5;background:#fff;border:1px solid var(--ln);border-radius:12px;overflow:hidden;position:relative}
+.pc .ph img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
+.pc:hover .ph img{transform:scale(1.04)}
+.pc .off{position:absolute;top:8px;right:8px;background:var(--ac);color:#fff;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px}
+.pc .br{display:block;margin-top:10px;font-family:Plex,monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ac);direction:ltr;text-align:right;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .nm{direction:ltr;text-align:right;unicode-bidi:plaintext;display:block;font-weight:600;font-size:14px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Bodoni,Vazir,serif}
+.pc .pp{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13.5px;margin-top:2px}
+.pc .pp em{font-style:normal;font-weight:800}
+.pc .pp s{color:var(--mut);font-size:12px}
+.rowc{position:relative}
+.rowc .ar{position:absolute;top:36%;z-index:3;width:42px;height:42px;border-radius:50%;background:var(--sf);border:1px solid var(--ln);display:grid;place-items:center;box-shadow:0 6px 18px rgba(40,20,5,.12)}
+.rowc .ar svg{width:18px;height:18px;stroke:var(--tx);fill:none;stroke-width:2}
+.rowc .ar.n{left:-14px}.rowc .ar.p{right:-14px}
+@media(max-width:1000px){.rowc .ar{display:none}}
+
+/* brands A-Z */
+.bl{list-style:none;columns:2;column-gap:44px;border-top:1px solid var(--ln)}
+.bl li{break-inside:avoid}
+.bl a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;border-bottom:1px solid var(--ln);padding:8px 2px}
+.bl .nm{font-family:Bodoni,serif;font-weight:500;font-size:24px;direction:ltr;line-height:1.15;display:block;text-align:right}
+.bl small{display:block;color:var(--mut);font-size:12px}
+.bl svg{flex:none;width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:1.6;transition:transform .2s}
+.bl a:hover svg{transform:translateX(-5px);stroke:var(--ac)}
+@media(max-width:700px){.bl{columns:1}.bl .nm{font-size:21px}}
+
+/* trust: board + steps */
+.tr{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media(max-width:860px){.tr{grid-template-columns:1fr}}
+.bd{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.bd .rw{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px dashed var(--ln);font-size:14px}
+.bd .rw:last-child{border-bottom:0}
+.bd .hdr{font-family:Plex,monospace;font-size:10px;letter-spacing:.2em;color:var(--mut);padding:10px 18px;direction:ltr}
+.bd .hdr span:last-child{text-align:left}
+.bd .cd{font-family:Plex,monospace;color:var(--ac);font-size:17px;direction:ltr}
+.bd .t{font-weight:600}
+.stp{display:grid;gap:10px}
+.stp div{display:flex;gap:14px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px;font-size:14px}
+.stp b{flex:none;width:42px;height:42px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;font-family:Bodoni,serif;font-size:20px;color:var(--ac)}
+
+/* section view */
+.sv2{max-width:var(--w);margin:14px auto 0;padding:0 18px}
+.sbn{position:relative;border-radius:var(--r);overflow:hidden;background:var(--sf2);min-height:150px;display:flex;align-items:flex-end}
+.sbn picture,.sbn picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sbn.hasban:after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,12,6,.72),rgba(20,12,6,.1) 70%)}
+.sbn .in{position:relative;z-index:2;padding:22px 24px}
+.sbn.hasban .in{color:#fff}
+.sbn.hasban .eb{color:#f2c9a5}
+.sbn h1{font-size:26px;font-weight:800;line-height:1.3}
+.sbn p{font-size:13.5px;opacity:.9}
+.bk{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;margin:0 0 12px;padding:6px 0}
+.brs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:18px}
+.brc{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;min-height:88px;transition:border-color .2s,box-shadow .2s}
+.brc:hover{border-color:#cdb9a2;box-shadow:0 10px 26px rgba(40,20,5,.08)}
+.brc b{display:block;font-family:Bodoni,serif;font-weight:500;font-size:22px;direction:ltr;text-align:right;line-height:1.2}
+.brc b.fa{font-family:Vazir,sans-serif;font-weight:800;font-size:17px;direction:rtl}
+.brc .tg{display:block;font-family:Plex,monospace;font-size:10px;color:var(--ac);letter-spacing:.1em;direction:ltr;text-align:right}
+.brc span.sb{display:block;color:var(--mut);font-size:12.5px;line-height:1.6;margin-top:3px}
+.brc em{flex:none;font-style:normal;font-size:12px;font-weight:600;background:var(--sf2);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.brc i.pm{display:inline-block;font-style:normal;font-family:Plex,monospace;font-size:9.5px;letter-spacing:.15em;background:var(--dk);color:#f2d7b6;padding:1px 8px;border-radius:999px;margin-bottom:4px}
+.brc.soon{opacity:.55;pointer-events:none}
+
+/* footer */
+.ft{background:var(--ft);margin-top:64px;padding:44px 18px 30px;text-align:center}
+.ft .lg{font-family:Bodoni,serif;font-weight:500;font-size:46px;letter-spacing:.08em;direction:ltr;line-height:1}
+.ft .tg2{font-family:Plex,monospace;font-size:10px;letter-spacing:.4em;color:var(--mut);direction:ltr;margin-top:6px}
+.ft p{color:var(--mut);margin:14px auto 18px;max-width:460px;font-size:14px}
+.ft .lk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ft .lk a{min-height:46px;padding:0 22px;border-radius:12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:var(--sf);border:1px solid var(--ln)}
+.ft .lk a.wa{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ft .lk svg{width:18px;height:18px}
+.ft .cp{margin-top:26px;font-size:11.5px;color:var(--mut)}
+
+/* sticky order bar (mobile) */
+.ob{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(251,248,243,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px;border-radius:16px;border:1px solid var(--ln);box-shadow:0 10px 30px rgba(40,20,5,.14)}
+.ob a{min-height:46px;font-size:14px}
+@media(min-width:861px){.ob{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zkpyqpwvwv");
-(function(){var q=new URLSearchParams(location.search),b=q.get('b'),s=q.get('s');clarity('set','page',b?'brand':'home');if(b)clarity('set','brand',b);if(s)clarity('set','section',s);
+(function(){clarity('set','page','home');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
 if(/ig\.me|instagram\.com/.test(h)){clarity('event','click_direct');clarity('upgrade','order')}
 else if(/wa\.me|whatsapp/.test(h)){clarity('event','click_whatsapp');clarity('upgrade','order')}
 else if(a.classList.contains('bn-s')){var m=h.match(/b=(\w+)/);clarity('event','banner_'+(m?m[1]:'x'))}
-else if(a.classList.contains('sdeal')||a.classList.contains('bigcd')){clarity('event','open_deal70')}},true);})();</script>
+else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true);})();</script>
 </head>
 <body>
-<div class="ship-tk" role="marquee" aria-label="اطلاعیه ارسال"><div class="ship-tr"><span>📦 سفارش از آمریکا، امارات، آلمان و ترکیه</span><span>🚚 تحویل سفارشات آمریکا و آلمان: ۴۰ تا ۶۰ روز کاری</span><span>✈️ تحویل سفارشات امارات و ترکیه: ۲۵ روز کاری</span><span>📦 سفارش از آمریکا، امارات، آلمان و ترکیه</span><span>🚚 تحویل سفارشات آمریکا و آلمان: ۴۰ تا ۶۰ روز کاری</span><span>✈️ تحویل سفارشات امارات و ترکیه: ۲۵ روز کاری</span></div></div>
-<div class="pricenote" role="alert">⚠️ قیمت‌های سایت در حال به‌روزرسانی است. لطفاً برای قیمت نهایی از طریق دایرکت یا واتساپ استعلام بگیرید.</div>
-<div class="home">
-  <header>
-    <a class="logo" href="./" aria-label="صفحه اصلی">JAYDEN</a>
-    <small>YOU DESERVE IT</small>
-  </header>
-  <section class="bnr" id="bnr" aria-roledescription="carousel"><div class="bn-tr"><a class="bn-s on" href="brand.html?b=toryburch&amp;s=women" aria-label="TORY BURCH · روز آخر حراج · تا ۶۰٪ تخفیف"><picture><source media="(max-width:700px)" srcset="img/bnr/tb-m.webp"><img src="img/bnr/tb.webp" alt="TORY BURCH · روز آخر حراج · تا ۶۰٪ تخفیف" width="1600" height="667"></picture></a><a class="bn-s" href="brand.html?b=veja&amp;s=women" aria-label="VEJA · تا ۵۰٪ تخفیف"><picture><source media="(max-width:700px)" srcset="img/bnr/veja-m.webp"><img src="img/bnr/veja.webp" alt="VEJA · تا ۵۰٪ تخفیف" width="1600" height="667" loading="lazy"></picture></a><a class="bn-s" href="brand.html?b=michaelkors&amp;s=women" aria-label="MICHAEL KORS · ۷۰٪ تخفیف"><picture><source media="(max-width:700px)" srcset="img/bnr/mk-m.webp"><img src="img/bnr/mk.webp" alt="MICHAEL KORS · ۷۰٪ تخفیف" width="1600" height="667" loading="lazy"></picture></a><a class="bn-s" href="brand.html?b=on&amp;s=women" aria-label="On Running · تا ۴۵٪ تخفیف"><picture><source media="(max-width:700px)" srcset="img/bnr/on-m.webp"><img src="img/bnr/on.webp" alt="On Running · تا ۴۵٪ تخفیف" width="1600" height="667" loading="lazy"></picture></a><a class="bn-s" href="brand.html?b=ralphlauren&amp;s=women" aria-label="RALPH LAUREN · ۴۸٪ تخفیف"><picture><source media="(max-width:700px)" srcset="img/bnr/rl-m.webp"><img src="img/bnr/rl.webp" alt="RALPH LAUREN · ۴۸٪ تخفیف" width="1600" height="667" loading="lazy"></picture></a><a class="bn-s" href="brand.html?b=karllagerfeld&amp;s=women" aria-label="KARL LAGERFELD · ۵۰٪ تخفیف"><picture><source media="(max-width:700px)" srcset="img/bnr/karl-m.webp"><img src="img/bnr/karl.webp" alt="KARL LAGERFELD · ۵۰٪ تخفیف" width="1600" height="667" loading="lazy"></picture></a><a class="bn-s" href="brand.html?b=jwpei&amp;s=women" aria-label="JW PEI · ۵۰٪ تخفیف"><picture><source media="(max-width:700px)" srcset="img/bnr/jwpei-m.webp"><img src="img/bnr/jwpei.webp" alt="JW PEI · ۵۰٪ تخفیف" width="1600" height="667" loading="lazy"></picture></a></div><div class="bn-d"><button type="button" aria-label="بنر 1" class="on"></button><button type="button" aria-label="بنر 2"></button><button type="button" aria-label="بنر 3"></button><button type="button" aria-label="بنر 4"></button><button type="button" aria-label="بنر 5"></button><button type="button" aria-label="بنر 6"></button><button type="button" aria-label="بنر 7"></button></div></section>
-  <script>(function(){var EX={toryburch:'2026-12-01T11:59:00+04:00'},rr=document.getElementById('bnr');rr.querySelectorAll('.bn-s').forEach(function(a){var m=(a.getAttribute('href')||'').match(/b=(\w+)/);if(m&&EX[m[1]]&&new Date(EX[m[1]]).getTime()<Date.now()){a.remove();var ds=rr.querySelectorAll('.bn-d button');if(ds.length)ds[ds.length-1].remove();}});var f0=rr.querySelector('.bn-s');if(f0&&!rr.querySelector('.bn-s.on'))f0.classList.add('on');})();</script><script>(function(){var r=document.getElementById('bnr'),S=r.querySelectorAll('.bn-s'),D=r.querySelectorAll('.bn-d button'),i=0,t,x0=null;function go(n){S[i].classList.remove('on');D[i].classList.remove('on');i=(n+S.length)%S.length;S[i].classList.add('on');D[i].classList.add('on')}function st(){clearInterval(t);t=setInterval(function(){go(i+1)},2000)}D.forEach(function(d,k){d.onclick=function(){go(k);st()}});r.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});r.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));st()}x0=null});st()})();</script>
-  <section class="flash" id="flash" hidden><div class="fl-hd"><b>⚡ فروش ویژه</b><span>فقط تا پایان زمان · قیمت باورنکردنی</span></div><div class="fl-row" id="flrow"></div><div class="fl-cd">⏱ فقط <b data-flcd="1"></b> مانده</div></section>
-<script>document.addEventListener('DOMContentLoaded',function(){var F=(window.JAYDEN||{}).flash;var s=document.getElementById('flash');if(!F||new Date(F.end).getTime()<Date.now())return;var FA='۰۱۲۳۴۵۶۷۸۹',fa=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',').replace(/\d/g,function(d){return FA[d]})};var r=document.getElementById('flrow');F.items.forEach(function(x){var a=document.createElement('a');a.className='fl-it';a.href='brand.html?b='+F.brand+'&s=women&g=w#p='+encodeURIComponent(x.k);a.innerHTML='<span class="fl-ph"><img alt="" loading="lazy"><em>فروش ویژه</em></span><span class="fl-tx"><small>MICHAEL KORS</small><b></b><i></i><s class="o"></s><s class="f2"></s><strong></strong></span>';a.querySelector('img').src=x.i;a.querySelector('b').textContent=x.b;a.querySelector('i').textContent=x.c;a.querySelector('s.o').textContent=fa(x.o);a.querySelector('s.f2').textContent=fa(x.f2);a.querySelector('strong').textContent=fa(x.f)+' تومان';r.appendChild(a)});s.hidden=false;var t=function(){if(new Date(F.end).getTime()<Date.now()){s.hidden=true;return}document.querySelectorAll('[data-flcd]').forEach(function(e){e.textContent=window.jaydenCD(F.end)})};t();setInterval(t,1000)});</script>
-  <section class="hero bfroom">
-    <picture><source media="(max-width:700px)" srcset="img/ui/bf-room-m.webp?v=3"><img src="img/ui/bf-room.webp?v=3" alt="فروشگاه جیدن: لباس، کیف، کفش، عطر، آرایشی و کالسکه" width="1800" height="900"></picture>
-    </section>
-  <div class="gsearch" id="gsearch">
-    <div class="gs-box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search" aria-label="Search" autocomplete="off"></div>
-    <div class="gs-res" id="gres" hidden></div>
-  </div>
-  <section class="picks" id="picks" hidden><div class="pk-hd"><b>پیشنهادهای ما</b><small>OUR PICKS</small></div><div class="pk-row" id="pkrow"></div></section>
-  <nav class="secs" id="secs" aria-label="دسته‌ها"></nav>
-  <div class="promo" id="promo"></div>
-  <div class="secban" id="sechead" hidden>
-    <picture class="sb-pic" id="secpic" hidden><source id="secpicm" media="(max-width:700px)"><img id="secimg" alt=""></picture>
-    <a href="#" class="secback">‹ همه دسته‌ها</a>
-    <div class="sb-in"><div class="sb-ic" id="secic" aria-hidden="true"></div><div class="sb-tx"><small id="secen"></small><h2 id="sectitle"></h2><p id="secsub"></p></div></div>
-  </div>
-  <nav class="brands" id="brands" aria-label="برندها" hidden></nav>
-  <footer class="contact">
-    <span>سفارش و مشاوره</span>
-    <div class="order" id="order"></div>
-  </footer>
-</div>
-<script src="assets/config.js?v=20261204a"></script>
-<script>
-(function () {
-  var C = window.JAYDEN, fa = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬').replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
-  var nav = document.getElementById('brands'), secs = document.getElementById('secs'), counts = {};
-  function count(b, cb) {
-    if (counts[b.slug]) return cb(counts[b.slug]);
-    fetch('data/' + b.slug + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-      var by = { all: 0 };
-      d.cats.forEach(function (c) { by.all += c.items.length; if (c.g) by[c.g] = (by[c.g] || 0) + c.items.length; });
-      counts[b.slug] = by; cb(by);
-    }).catch(function () {});
-  }
-  var ICO = {
-    men: '<circle cx="12" cy="6.3" r="3.4"/><path d="M4.5 21v-2.3c0-3.1 2.5-5.6 5.6-5.6h3.8c3.1 0 5.6 2.5 5.6 5.6V21"/><path d="M12 13.1l-1.3 2.2L12 20.5l1.3-5.2z"/>',
-    women: '<circle cx="12" cy="7" r="3.2"/><path d="M8.8 6.4c-.4 3.2.2 5.4-1.6 6.8M15.2 6.4c.4 3.2-.2 5.4 1.6 6.8"/><path d="M4.5 21v-1.8c0-2.9 2.3-5.2 5.2-5.2h4.6c2.9 0 5.2 2.3 5.2 5.2V21"/><path d="M10 14l2 2.8 2-2.8"/>',
-    kids: '<circle cx="9.5" cy="9.2" r="2.6"/><path d="M5.3 21v-2.6c0-2.3 1.9-4.2 4.2-4.2s4.2 1.9 4.2 4.2V21"/><ellipse cx="18" cy="5.2" rx="2.4" ry="3"/><path d="M18 8.2l-.5 1.6.6 1.2-1 3"/>',
-    lux: '<path d="M6 9l3-5h6l3 5-6 11z"/><path d="M6 9h12M9 4l3 5 3-5M12 9v11"/>',
-    watch: '<circle cx="12" cy="12" r="5.2"/><path d="M12 9.4V12l1.8 1.2"/><path d="M9.2 7.4l.8-4.2h4l.8 4.2M9.2 16.6l.8 4.2h4l.8-4.2"/>',
-    stock: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/><path d="M15 4.8l-9 4"/>',
-    beauty: '<rect x="8.5" y="12" width="7" height="9" rx="1"/><path d="M9.5 12V8.6h5V12"/><path d="M10.6 8.6V4.6l2.8-1.6v5.6"/>'
-  };
-  function feat(a, b, g, home) {
-    a.className = 'feat' + (home ? ' feat-home' : '');
-    a.innerHTML = '<div class="ft-top"><i class="prem"></i><em class="ft-cnt"></em></div><div class="ft-imgs">' +
-      b.feat.map(function (u) { return '<span><img loading="lazy" alt="" src="' + u + '"></span>'; }).join('') +
-      '</div><div class="ft-tx"><small class="ft-k">' + (home ? 'کالکشن ویژه' : 'کالکشن ویژه این بخش') + '</small><h3></h3><b class="ft-en"></b><p></p></div><span class="ft-cta">مشاهده کالکشن ‹</span>';
-    a.querySelector('.prem').textContent = b.badge || 'PREMIUM';
-    a.querySelector('h3').textContent = b.fa || b.name;
-    a.querySelector('.ft-en').textContent = b.name;
-    a.querySelector('p').textContent = b.line || b.sub;
-    count(b, function (by) { a.querySelector('.ft-cnt').textContent = fa(g ? (by[g] || 0) : by.all) + ' مدل'; });
-  }
-  var TAG = { men: 'برندهای مخصوص آقایان', women: 'برندهای مخصوص خانم‌ها', kids: 'برندهای مخصوص بچه‌ها', beauty: 'آرایشی، مراقبت پوست و عطر', watch: 'ساعت‌های اورجینال سوئیسی', lux: 'ساعت و عینک برندهای لوکس' };
-  function svg(id) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + (ICO[id] || '') + '</svg>'; }
-  C.sections.forEach(function (s) {
-    var list = C.brands.filter(function (b) { return (b.secs || []).indexOf(s.id) >= 0 && !b.soon; });
-    var a = document.createElement('a');
-    if (s.id === 'deal') {
-      a.className = 'sec simg sdeal'; a.href = 'brand.html?b=deal70&s=deal';
-      a.style.backgroundImage = 'linear-gradient(180deg,rgba(40,4,8,0) 30%,rgba(40,4,8,.9) 100%),url(img/ui/sec-deal.webp)';
-      a.innerHTML = '<b>۷۰٪ تخفیف</b><span class="dl-sub">تخفیف ویژه</span><i>70% OFF</i><em class="dl-cd">⏱ <span class="jcd" data-cd="1">--:--:--</span></em>';
-      secs.appendChild(a); return;
-    }
-    a.className = 'sec' + (list.length ? '' : ' soon'); a.href = list.length ? '#' + s.id : '#';
-    if (s.id === 'watch') { a.href = 'brand.html?b=watches&s=watch'; list = [1]; }
-    if (s.id === 'lux') a.classList.add('slux');
-    if (s.id === 'stock') a.classList.add('sstock');
-    if (s.img) { a.classList.add('simg'); a.style.backgroundImage = 'linear-gradient(180deg,rgba(12,10,8,0) 38%,rgba(12,10,8,.82) 100%),url(' + s.img + ')'; }
-    a.innerHTML = '<span class="sic" aria-hidden="true">' + svg(s.id) + '</span><b></b><i></i><em></em>';
-    a.querySelector('b').textContent = s.fa; a.querySelector('i').textContent = s.en;
-    a.querySelector('em').textContent = s.id === 'watch' ? '۱۷ برند · همه ساعت‌ها' : list.length ? (fa(list.length) + ' برند') : 'به‌زودی';
-    if (!list.length) a.onclick = function (e) { e.preventDefault(); };
-    secs.appendChild(a);
-  });
-  var pr = document.getElementById('promo');
-  [].forEach(function (b) {
-    var s0 = b.secs[0], g = b.group && b.group[s0], a = document.createElement('a');
-    a.href = 'brand.html?b=' + b.slug + '&s=' + s0 + (g ? '&g=' + g : '');
-    feat(a, b, g, true); pr.appendChild(a);
-  });
-  var KSUB = [{ id: 'baby', fa: 'نوزاد', sub: 'سیسمونی: کالسکه و کریر، شیشه شیر، لوازم مادر و نوزاد، لباس نوزاد' }, { id: 'girl', fa: 'دخترانه', sub: 'لباس و پوشاک دخترانه' }, { id: 'boy', fa: 'پسرانه', sub: 'لباس و پوشاک پسرانه' }];
-  var LSUB = [{ id: 'watch', fa: 'ساعت', en: 'WATCHES', sub: 'ساعت‌های نو و اورجینال برندهای لوکس' }, { id: 'glasses', fa: 'عینک آفتابی', en: 'SUNGLASSES', sub: 'عینک‌های آفتابی برندهای لوکس' }];
-  var SUBS = { kids: { list: KSUB, key: 'ksub', def: ['baby'], back: '‹ نوزاد، دخترانه، پسرانه', unit: 'دسته' }, lux: { list: LSUB, key: 'lsub', def: ['watch'], back: '‹ همه دسته‌های لوکس', unit: 'برند' } };
-  function show() {
-    var id = location.hash.slice(1), ksub = null, m = id.match(/^(kids|lux)-(.+)$/);
-    if (m) { ksub = m[2]; id = m[1]; }
-    var s = C.sections.filter(function (x) { return x.id === id; })[0];
-    secs.hidden = !!s; pr.hidden = !!s; nav.hidden = !s; document.getElementById('sechead').hidden = !s;
-    document.querySelector('.hero').hidden = !!s; document.getElementById('gsearch').hidden = !!s;
-    if (!s) return;
-    var SB = SUBS[s.id], bkey = SB ? SB.key : null;
-    var inSub = function (b) { return !ksub || (b[bkey] || SB.def).indexOf(ksub) >= 0; };
-    var nb = C.brands.filter(function (b) { return (b.secs || []).indexOf(s.id) >= 0 && !b.soon; }).length;
-    document.getElementById('sectitle').textContent = 'بخش ' + s.fa;
-    document.getElementById('secen').textContent = s.en;
-    document.getElementById('secic').innerHTML = svg(s.id);
-    document.getElementById('secsub').textContent = (TAG[s.id] || '') + ' (' + fa(nb) + ' برند)';
-    document.getElementById('sechead').className = 'secban sb-' + s.id;
-    var sp = document.getElementById('secpic'); sp.hidden = !s.ban; if (s.ban) { document.getElementById('secpicm').srcset = s.ban + '-m.webp'; document.getElementById('secimg').src = s.ban + '.webp'; document.getElementById('secimg').alt = s.fa; document.getElementById('sechead').classList.add('hasban'); }
-    nav.innerHTML = '';
-    if (SB && !ksub) {
-      SB.list.forEach(function (k) {
-        var bl = C.brands.filter(function (b) { return (b.secs || []).indexOf(s.id) >= 0 && !b.soon && (b[bkey] || SB.def).indexOf(k.id) >= 0; });
-        var a = document.createElement('a'); a.className = 'brand ksub' + (s.id === 'lux' ? ' lux' : ''); a.href = '#' + s.id + '-' + k.id;
-        if (s.id === 'lux' && bl.length === 1) { var b1 = bl[0], g1 = b1.group && b1.group[s.id]; a.href = 'brand.html?b=' + b1.slug + '&s=lux&ls=' + k.id + (g1 ? '&g=' + g1 : ''); }
-        a.innerHTML = '<div><b></b><span></span></div><em></em>';
-        a.querySelector('b').textContent = k.fa + (k.en ? '  ·  ' + k.en : ''); a.querySelector('span').textContent = k.sub;
-        a.querySelector('em').textContent = !bl.length ? 'به‌زودی' : (s.id === 'lux' ? 'مشاهده' : fa(bl.length) + ' ' + SB.unit);
-        if (!bl.length) a.classList.add('soon');
-        nav.appendChild(a);
-      });
-      window.scrollTo(0, 0); return;
-    }
-    if (ksub) {
-      var kk = SB.list.filter(function (k) { return k.id === ksub; })[0];
-      if (kk) document.getElementById('sectitle').textContent = s.fa + ' · ' + kk.fa;
-      var back = document.createElement('a'); back.className = 'kback'; back.href = '#' + s.id; back.textContent = SB.back; nav.appendChild(back);
-    }
-    C.brands.filter(function (b) { return (b.secs || []).indexOf(s.id) >= 0 && (!SB || inSub(b)); }).forEach(function (b) {
-      var a = document.createElement('a'), g = ksub && b.kgroup ? b.kgroup[ksub] : (b.group && b.group[s.id]);
-      a.className = 'brand' + (b.soon ? ' soon' : '');
-      a.href = b.soon ? '#' + s.id : 'brand.html?b=' + b.slug + '&s=' + s.id + (ksub && s.id === 'lux' ? '&ls=' + ksub : '') + (g ? '&g=' + g : '');
-      if (b.feat) { feat(a, b, g); nav.appendChild(a); return; }
-      a.innerHTML = '<div><b></b><span></span></div><em></em>';
-      a.querySelector('b').textContent = b.name; if (b.font) a.querySelector('b').classList.add(b.font);
-      if (b.tag) a.querySelector('b').insertAdjacentHTML('afterend', '<small class="btag">' + b.tag + '</small>');
-      if (b.badge) { a.classList.add('lux'); a.querySelector('div').insertAdjacentHTML('afterbegin', '<i class="prem">' + b.badge + '</i>'); }
-      a.querySelector('span').textContent = (b.subs && b.subs[s.id]) || b.sub;
-      a.querySelector('em').textContent = b.soon ? 'به‌زودی' : 'مشاهده';
-      nav.appendChild(a);
-      if (!b.soon) count(b, function (by) { a.querySelector('em').textContent = fa(g ? (by[g] || 0) : by.all) + ' محصول'; });
-    });
-    window.scrollTo(0, 0);
-  }
-  var PK = null, pkEl = document.getElementById('picks');
-  function picks(key) {
-    var row = document.getElementById('pkrow'); row.innerHTML = '';
-    var list = PK && (PK[key] || PK[key.split('-')[0]]) || [];
-    var BN = {}; C.brands.forEach(function (b) { BN[b.slug] = b.name; });
-    function href(p) { return 'brand.html?b=' + p.s + '&s=' + p.sec + (p.ls ? '&ls=' + p.ls : '') + (p.g ? '&g=' + p.g : '') + '#p=' + encodeURIComponent(p.k); }
-    list = list.filter(function (p) { return !(C.expired || {})[p.s] && !(p.set && p.set.some(function (q) { return (C.expired || {})[q.s]; })); });
-    list.forEach(function (p) {
-      if (p.set) {
-        var w = document.createElement('div'); w.className = 'pk-it pk-set';
-        w.innerHTML = '<div class="pk-sh">✨ ست پیشنهادی <b></b></div><div class="pk-sp"></div><div class="pk-st">جمع ست: <em></em></div>';
-        w.querySelector('.pk-sh b').textContent = p.st;
-        var tot = 0;
-        p.set.forEach(function (q) {
-          tot += q.f;
-          var a = document.createElement('a'); a.href = href(q); a.className = 'pk-si';
-          a.innerHTML = '<span class="pk-ph"><img loading="lazy" alt=""></span><span class="pk-tx"><b></b><em></em></span>';
-          a.querySelector('img').src = q.i; a.querySelector('b').textContent = q.b; a.querySelector('em').textContent = fa(q.f) + ' تومان';
-          w.querySelector('.pk-sp').appendChild(a);
-        });
-        w.querySelector('.pk-st em').textContent = fa(tot) + ' تومان';
-        row.appendChild(w); return;
-      }
-      var a = document.createElement('a'); a.className = 'pk-it';
-      a.href = 'brand.html?b=' + p.s + '&s=' + p.sec + (p.ls ? '&ls=' + p.ls : '') + (p.g ? '&g=' + p.g : '') + '#p=' + encodeURIComponent(p.k);
-      a.innerHTML = '<span class="pk-ph"><img loading="lazy" alt=""></span><span class="pk-tx"><small></small><b></b><s></s><em></em></span>';
-      a.querySelector('img').src = p.i; a.querySelector('small').textContent = BN[p.s] || p.br || '';
-      a.querySelector('b').textContent = p.b; a.querySelector('s').textContent = p.o && p.o > p.f ? fa(p.o) : ''; if (p.f2) { var s2 = document.createElement('s'); s2.className = 'f2'; s2.textContent = fa(p.f2); a.querySelector('s').after(s2); a.classList.add('isfl'); }
-      a.querySelector('em').textContent = fa(p.f) + ' تومان';
-      row.appendChild(a);
-    });
-    row.scrollLeft = 0;
-    pkEl.hidden = !list.length;
-  }
-  function placePicks() {
-    var h = location.hash.slice(1);
-    if (h && C.sections.some(function (x) { return x.id === h.split('-')[0]; })) { nav.parentNode.insertBefore(pkEl, nav); picks(h); }
-    else { secs.parentNode.insertBefore(pkEl, secs); picks('home'); }
-  }
-  fetch('data/picks.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { PK = d.items ? { home: d.items } : d; placePicks(); }).catch(function () {});
-  window.addEventListener('hashchange', placePicks);
-  window.addEventListener('hashchange', show); show();
-  (function () { var t = setInterval(function () { var els = document.querySelectorAll('[data-cd]'); if (!els.length) return; var v = window.jaydenCD(); els.forEach(function (e) { e.textContent = v; }); }, 1000); })();
-  function orderBox() { document.getElementById('order').innerHTML =
-    '<a class="ig" href="' + (location.hash === '#men' && C.instagramMen ? C.instagramMen : C.instagram) + '" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>دایرکت اینستاگرام</a>' +
-    '<a class="wa" href="' + C.whatsapp + '" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>واتساپ</a>'; }
-  orderBox(); window.addEventListener('hashchange', orderBox);
-  // global search across all brands
-  (function () {
-    var q = document.getElementById('gq'), box = document.getElementById('gres'), IDX = null, loading = null, tmr;
-    function load() {
-      if (loading) return loading;
-      var bs = C.brands.filter(function (b) { return !b.soon && !b.deal && !b.agg; });
-      loading = Promise.all(bs.map(function (b) {
-        return fetch('data/' + b.slug + '.json').then(function (r) { return r.json(); }).then(function (d) {
-          var tf = {}; (d.types || []).forEach(function (t) { tf[t.id] = t.fa; });
-          var out = [];
-          d.cats.forEach(function (c) { c.items.forEach(function (p) {
-            var sec = b.secs[0];
-            if (c.g && b.group) { for (var k in b.group) if (b.group[k] === c.g && b.secs.indexOf(k) >= 0) { sec = k; break; } }
-            out.push({ b: b, p: p, g: c.g, sec: sec, h: ' ' + [p.b, p.c, p.br, p.x, p.k, b.name, c.fa, tf[p.t]].filter(Boolean).join(' ').toLowerCase().replace(/[^0-9a-z\u0600-\u06ff\u200c]+/g, ' ') + ' ' });
-          }); });
-          return out;
-        }).catch(function () { return []; });
-      })).then(function (a) { IDX = [].concat.apply([], a); return IDX; });
-      return loading;
-    }
-    var SYN = { 'مشکی': ['black', 'noir', 'blk'], 'سیاه': ['black'], 'سفید': ['white', 'wht', 'blanc'], 'کرم': ['cream', 'vanilla', 'bone', 'ivory', 'crm'], 'قهوه‌ای': ['brown', 'chocolate', 'luggage', 'camel', 'brn'], 'قهوه ای': ['brown'], 'قرمز': ['red', 'maroon'], 'زرشکی': ['maroon', 'burgundy', 'bordeaux'], 'صورتی': ['pink', 'rose', 'blush'], 'آبی': ['blue', 'navy'], 'سرمه‌ای': ['navy', 'midnight'], 'سبز': ['green', 'olive', 'loden'], 'طوسی': ['grey', 'gray'], 'خاکستری': ['grey', 'gray'], 'طلایی': ['gold'], 'نقره‌ای': ['silver'], 'بژ': ['beige', 'camel', 'tan'],
-      'کیف': ['bag', 'tote', 'satchel', 'crossbody', 'backpack'], 'کوله': ['backpack'], 'کیف پول': ['wallet'], 'کفش': ['shoe', 'sneaker', 'trainer', 'boot', 'loafer', 'pump', 'flat', 'cloud'], 'کتونی': ['sneaker', 'trainer', 'cloud'], 'اسنیکر': ['sneaker'], 'بوت': ['boot'], 'نیم بوت': ['boot'], 'کاپشن': ['jacket', 'puffer', 'down'], 'پافر': ['puffer'], 'پالتو': ['coat'], 'جلیقه': ['vest'], 'هودی': ['hoodie'], 'تیشرت': ['t shirt', 'tee'], 'شلوار': ['pants', 'jeans', 'legging'], 'ساعت': ['watch'], 'عینک': ['sunglasses', 'glasses'], 'عطر': ['perfume', 'parfum', 'fragrance'], 'ریش تراش': ['shaver', 'razor'], 'ریش‌تراش': ['shaver', 'razor'], 'شیور': ['shaver'], 'اتو مو': ['airstrait', 'straightener'], 'سشوار': ['dryer', 'airwrap'], 'دایسون': ['dyson'], 'مایکل کورس': ['michael kors'], 'کوچ': ['coach'], 'رالف لورن': ['ralph lauren'], 'رف لارن': ['ralph lauren'], 'وجا': ['veja'] };
-    function norm(s) { return s.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[^0-9a-z\u0600-\u06ff\u200c]+/g, ' ').trim(); }
-    function run() {
-      var v = norm(q.value);
-      if (v.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
-      box.hidden = false; if (!IDX) box.innerHTML = '<div class="gs-msg">در حال جستجو…</div>';
-      load().then(function () {
-        if (norm(q.value) !== v) return;
-        var vv = v, tk = [];
-        Object.keys(SYN).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) { if (k.indexOf(' ') > 0 && vv.indexOf(k) >= 0) { tk.push([k].concat(SYN[k].map(function (x) { return ' ' + x; }))); vv = vv.replace(k, ' '); } });
-        vv.split(/\s+/).filter(Boolean).forEach(function (t) { tk.push([t].concat((SYN[t] || []).map(function (x) { return ' ' + x; }))); });
-        var res = IDX.filter(function (e) { return tk.every(function (alts) { return alts.some(function (t) { return e.h.indexOf(t) >= 0; }); }); });
-        res.sort(function (a, b) { return (a.p.oos ? 1 : 0) - (b.p.oos ? 1 : 0); });
-        if (!res.length) { box.innerHTML = '<div class="gs-msg">محصولی پیدا نشد.</div>'; return; }
-        var n = res.length; res = res.slice(0, 40);
-        box.innerHTML = '<div class="gs-cnt">' + fa(n) + ' نتیجه' + (n > 40 ? ' · ۴۰ مورد اول' : '') + '</div><div class="gs-grid"></div>';
-        var gr = box.querySelector('.gs-grid');
-        res.forEach(function (e) {
-          var a = document.createElement('a'); a.className = 'gs-it';
-          a.href = 'brand.html?b=' + e.b.slug + '&s=' + e.sec + (e.g ? '&g=' + e.g : '') + '#p=' + encodeURIComponent(e.p.k);
-          a.innerHTML = '<span class="gs-ph"><img loading="lazy" alt=""></span><span class="gs-tx"><small></small><b></b><em></em></span>';
-          a.querySelector('img').src = e.p.i[0];
-          a.querySelector('small').textContent = e.p.br || e.b.name;
-          a.querySelector('b').textContent = e.p.b + (e.p.c && !/[۰-۹]+ رنگ/.test(e.p.c) ? ' · ' + e.p.c : '');
-          a.querySelector('em').textContent = e.p.oos ? 'ناموجود' : fa(e.p.f) + ' تومان';
-          gr.appendChild(a);
-        });
-      });
-    }
-    q.addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(run, 200); });
-    q.addEventListener('focus', load, { once: true });
-  })();
+<div class="tb" id="tb" aria-live="polite"><span class="on">سفارش از آمریکا، امارات، آلمان و ترکیه</span><span>تحویل امارات و ترکیه: ۲۵ روز کاری</span><span>تحویل آمریکا و آلمان: ۴۰ تا ۶۰ روز کاری</span><span>همهٔ محصولات اورجینال · قیمت نهایی به تومان</span></div>
+<div class="pn" role="note">قیمت‌های سایت در حال به‌روزرسانی است؛ برای قیمت نهایی از دایرکت یا واتساپ استعلام بگیرید.</div>
 
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <button class="ib" id="mnb" aria-label="منو"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></svg></button>
+    <a class="logo" href="./" aria-label="JAYDEN — صفحهٔ اصلی"><b>JAYDEN</b><small>YOU DESERVE IT</small></a>
+    <nav class="nv" aria-label="ناوبری اصلی"><button data-go="cats">دسته‌بندی‌ها</button><button data-go="stories">استوری‌ها</button><button data-go="sel">انتخاب جایدن</button><button data-go="brandsaz">برندها</button></nav>
+    <div class="sbx" id="sbx">
+      <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="جستجوی مدل، رنگ یا برند…" aria-label="جستجوی محصول" autocomplete="off"></label>
+      <div class="gres" id="gres" hidden></div>
+    </div>
+    <button class="ib" id="srb" aria-label="جستجو"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="منو">
+  <div class="mh"><a class="logo" href="./"><b>JAYDEN</b></a><button class="ib" style="display:grid" id="mnx" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="mnl"></div>
+</nav>
+
+<!-- HOME -->
+<div id="home">
+  <section class="hero" aria-label="پیشنهادهای ویژه"><div class="hr" id="hr" aria-roledescription="carousel"></div></section>
+
+  <main class="wrap">
+    <section class="st" id="stories" aria-label="استوری‌ها">
+      <div class="st-h"><div><span class="eb">JAYDEN STORIES</span><h2>ویترین استوری‌ها</h2></div><a id="igh" target="_blank" rel="noopener">@jaydenim.co</a></div>
+      <div class="st-row" id="strow"></div>
+    </section>
+
+    <section id="cats" aria-label="دسته‌بندی‌ها">
+      <div class="sh"><div><span class="eb">COLLECTIONS</span><h2>دسته‌بندی‌ها</h2></div><button class="more" data-go="brandsaz">همهٔ برندها</button></div>
+      <div class="cats" id="catg"></div>
+    </section>
+
+    <section id="sel" aria-label="انتخاب جایدن">
+      <div class="sh"><div><span class="eb">THE SELECTION</span><h2>انتخاب جایدن</h2></div></div>
+      <div class="rowc"><button class="ar p" data-sc="-1" aria-label="قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="pr" id="pkrow"></div><button class="ar n" data-sc="1" aria-label="بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+    </section>
+
+    <section id="brandsaz" aria-label="همهٔ برندها">
+      <div class="sh"><div><span class="eb">A — Z</span><h2>همهٔ برندها</h2></div></div>
+      <ul class="bl" id="bl"></ul>
+    </section>
+
+    <section aria-label="ارسال و سفارش">
+      <div class="sh"><div><span class="eb">HOW IT WORKS</span><h2>از کجا میاد؟ چطور سفارش بدم؟</h2></div></div>
+      <div class="tr">
+        <div class="bd">
+          <div class="rw hdr"><span>CODE</span><span>FROM</span><span>ETA</span></div>
+          <div class="rw"><span class="cd">UAE</span><span>امارات</span><span class="t">۲۵ روز کاری</span></div>
+          <div class="rw"><span class="cd">TUR</span><span>ترکیه</span><span class="t">۲۵ روز کاری</span></div>
+          <div class="rw"><span class="cd">USA</span><span>آمریکا</span><span class="t">۴۰ تا ۶۰ روز کاری</span></div>
+          <div class="rw"><span class="cd">GER</span><span>آلمان</span><span class="t">۴۰ تا ۶۰ روز کاری</span></div>
+        </div>
+        <div class="stp">
+          <div><b>۱</b><span>برند و محصول دلخواهت را از کاتالوگ انتخاب کن</span></div>
+          <div><b>۲</b><span>اسکرین‌شات یا لینک محصول را در دایرکت یا واتساپ بفرست</span></div>
+          <div><b>۳</b><span>قیمت نهایی به تومان را بگیر و سفارشت را ثبت کن</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- SECTION VIEW (#women, #men, …) -->
+<div class="sv2" id="secv" hidden>
+  <a href="./" class="bk" id="bk">‹ صفحهٔ اصلی</a>
+  <div class="sbn" id="sbn"><picture id="sbp" hidden><source id="sbpm" media="(max-width:700px)"><img id="sbi" alt=""></picture><div class="in"><span class="eb" id="sben"></span><h1 id="sbt"></h1><p id="sbs"></p></div></div>
+  <section id="secpk" hidden><div class="sh"><div><span class="eb">OUR PICKS</span><h2>پیشنهادهای این بخش</h2></div></div><div class="pr" id="spkrow"></div></section>
+  <div class="sh" style="margin-top:30px"><div><span class="eb">BRANDS</span><h2 id="brh">برندهای این بخش</h2></div></div>
+  <nav class="brs" id="brs" aria-label="برندها"></nav>
+</div>
+
+<footer class="ft">
+  <div class="lg">JAYDEN</div>
+  <div class="tg2">YOU DESERVE IT</div>
+  <p>پوشاک، کیف، کفش، ساعت، آرایشی و سیسمونی از برندهای جهانی؛ اورجینال و با قیمت نهایی به تومان. برای قیمت نهایی و ثبت سفارش با جایدن در تماس باش.</p>
+  <div class="lk"><a class="ig" id="fig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>دایرکت اینستاگرام</a><a class="wa" id="fwa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>واتساپ جایدن</a></div>
+  <div class="cp">© JAYDEN</div>
+</footer>
+
+<div class="ob"><a class="btn btn-ol" id="obig" target="_blank" rel="noopener">دایرکت اینستاگرام</a><a class="btn btn-ac" id="obwa" target="_blank" rel="noopener">واتساپ</a></div>
+
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="استوری">
+  <div class="sv-box">
+    <div class="sv-bars" id="svb"></div>
+    <div class="sv-top"><span class="lat">JAYDEN</span><button class="sv-x" id="svx" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sv-md" id="svm"></div>
+    <div class="sv-tx"><span class="eb" id="svbr"></span><h3 id="svn"></h3><p id="sven"></p></div>
+    <div class="sv-cta">
+      <a class="btn btn-ac st-cta" id="svp">مشاهدهٔ همین محصول</a>
+      <div class="sv-2"><a class="btn btn-ol" id="svig" target="_blank" rel="noopener">سفارش در دایرکت</a><a class="btn btn-ol" id="svwa" target="_blank" rel="noopener">واتساپ</a></div>
+    </div>
+    <div class="sv-ft"><button id="svpr">‹ استوری قبلی</button><button id="svnx">استوری بعدی ›</button></div>
+  </div>
+</div>
+
+<script src="assets/config.js?v=20261207a"></script>
+<script>
+(function(){
+var C=window.JAYDEN||{},$=function(i){return document.getElementById(i)};
+var FA='۰۱۲۳۴۵۶۷۸۹',fd=function(n){return String(n).replace(/\d/g,function(d){return FA[d]})},fa=function(n){return fd(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var BR=C.brands||[],byS={};BR.forEach(function(b){byS[b.slug]=b});
+var WA=C.whatsapp,IG=C.instagram;
+function igFor(){return location.hash==='#men'&&C.instagramMen?C.instagramMen:IG}
+function links(){$('fig').href=$('obig').href=$('svig').href=igFor();$('fwa').href=$('obwa').href=$('svwa').href=WA;$('igh').href='https://instagram.com/jaydenim.co'}
+links();
+
+/* top bar rotate */
+(function(){var S=$('tb').children,i=0;if(RM)return;setInterval(function(){S[i].classList.remove('on');i=(i+1)%S.length;S[i].classList.add('on')},3500)})();
+/* header shadow */
+addEventListener('scroll',function(){$('hd').classList.toggle('sc',scrollY>10)},{passive:true});
+
+/* scroll-to buttons */
+function goTo(id){if(location.hash&&location.hash!=='#'){history.pushState('',document.title,location.pathname+location.search);show()}var e=$(id);if(e)setTimeout(function(){e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},30);$('menu').classList.remove('on')}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();goTo(b.dataset.go)}});
+
+/* ---------- HERO: current banners ---------- */
+var BN=[['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['michaelkors','mk','MICHAEL KORS · ۷۰٪ تخفیف'],['veja','veja','VEJA · تا ۵۰٪ تخفیف'],['ralphlauren','rl','RALPH LAUREN · ۴۸٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei','JW PEI · ۵۰٪ تخفیف'],['nike','nike','NIKE · تا ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
+(function(){var box=$('hr');if(!BN.length){box.parentNode.hidden=true;return}
+  var h='<div class="hr-bars">'+BN.map(function(){return '<i><b></b></i>'}).join('')+'</div>';
+  BN.forEach(function(x,k){var b=byS[x[0]],s=b.secs[0],g=b.group&&b.group[s];
+    h+='<a class="bn-s'+(k?'':' on')+'" href="brand.html?b='+x[0]+'&s='+s+(g?'&g='+g:'')+'" aria-label="'+x[2]+'"'+(k?' tabindex="-1"':'')+'><picture><source media="(max-width:700px)" srcset="img/bnr/'+x[1]+'-m.webp"><img src="img/bnr/'+x[1]+'.webp" alt="'+x[2]+'" width="1600" height="667"'+(k?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'});
+  h+='<div class="hr-nv"><button id="hrn" aria-label="بنر بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="hrc"></span><button id="hrp" aria-label="بنر قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>';
+  box.innerHTML=h;
+  var S=box.querySelectorAll('.bn-s'),B=box.querySelectorAll('.hr-bars b'),i=0,t,t0,D=4500,paused=false;
+  function go(n){S[i].classList.remove('on');S[i].tabIndex=-1;i=(n+S.length)%S.length;S[i].classList.add('on');S[i].tabIndex=0;
+    [].forEach.call(B,function(b,k){b.style.width=k<i?'100%':'0'});$('hrc').textContent=fd(i+1)+' / '+fd(S.length);
+    cancelAnimationFrame(t);if(RM||S.length<2){B[i].style.width='100%';return}t0=performance.now();
+    (function tk(n){if(paused){t0=n-(parseFloat(B[i].style.width)||0)/100*D;t=requestAnimationFrame(tk);return}var p=Math.min(1,(n-t0)/D);B[i].style.width=p*100+'%';if(p>=1){go(i+1);return}t=requestAnimationFrame(tk)})(t0)}
+  $('hrn').onclick=function(){go(i+1)};$('hrp').onclick=function(){go(i-1)};
+  box.addEventListener('mouseenter',function(){paused=true});box.addEventListener('mouseleave',function(){paused=false});
+  var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+  go(0)})();
+
+/* ---------- STORIES ---------- */
+var SEEN={};try{SEEN=JSON.parse(localStorage.getItem('jd_seen')||'{}')}catch(e){}
+function markSeen(id){SEEN[id]=1;try{localStorage.setItem('jd_seen',JSON.stringify(SEEN))}catch(e){}}
+var ST=[],si=0,sT=null,s0=0,SD=6000,sPause=false;
+fetch('stories.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  ST=(d.items||[]).filter(function(x){var m=(x.link||'').match(/b=(\w+)/);return !m||byS[m[1]]});
+  if(!ST.length)throw 0;
+  ST.sort(function(a,b){return (SEEN[a.id]?1:0)-(SEEN[b.id]?1:0)});
+  var row=$('strow');
+  ST.forEach(function(x,i){var a=document.createElement('button');a.className='st-it'+(SEEN[x.id]?' seen':'');a.setAttribute('aria-label','استوری '+x.brand);
+    a.innerHTML='<span class="st-ring"><span><img alt="" loading="lazy"></span></span><small></small>';a.querySelector('img').src=x.media;
+    a.querySelector('small').textContent=(x.caption||x.brand).split('·')[0].trim();a.onclick=function(){openSt(i)};row.appendChild(a)});
+}).catch(function(){$('stories').hidden=true});
+function openSt(i){$('sv').classList.add('on');document.body.style.overflow='hidden';$('svb').innerHTML=ST.map(function(){return '<i><b></b></i>'}).join('');showSt(i);$('svx').focus()}
+function closeSt(){$('sv').classList.remove('on');document.body.style.overflow='';cancelAnimationFrame(sT);[].forEach.call($('strow').children,function(e,k){if(SEEN[ST[k].id])e.classList.add('seen')})}
+function showSt(i){if(i<0)i=0;if(i>=ST.length){closeSt();return}si=i;var x=ST[i];markSeen(x.id);
+  var m=$('svm');m.innerHTML=(x.type==='video'?'<video autoplay muted playsinline></video>':'<img alt="">')+(x.off?'<span class="sv-off">'+fd(x.off)+'٪ تخفیف</span>':'')+'<button class="sv-tap l" aria-label="بعدی"></button><button class="sv-tap r" aria-label="قبلی"></button>';
+  m.firstChild.src=x.media;m.firstChild.alt=x.name;m.querySelector('.sv-tap.l').onclick=function(){showSt(si+1)};m.querySelector('.sv-tap.r').onclick=function(){showSt(si-1)};
+  $('svbr').textContent=x.brand;$('svn').textContent=(x.caption||'').split('·')[0].trim()||x.name;$('sven').textContent=x.name;$('svp').href=x.link;
+  $('svpr').disabled=i===0;$('svnx').textContent=i===ST.length-1?'بستن ›':'استوری بعدی ›';
+  [].forEach.call($('svb').children,function(e,k){e.firstChild.style.width=k<i?'100%':'0'});
+  cancelAnimationFrame(sT);if(RM){$('svb').children[i].firstChild.style.width='100%';return}s0=performance.now();
+  (function tk(n){if(sPause){s0=n-(parseFloat($('svb').children[si].firstChild.style.width)||0)/100*SD;sT=requestAnimationFrame(tk);return}var p=Math.min(1,(n-s0)/SD);$('svb').children[si].firstChild.style.width=p*100+'%';if(p>=1){showSt(si+1);return}sT=requestAnimationFrame(tk)})(s0)}
+$('svx').onclick=closeSt;$('svpr').onclick=function(){showSt(si-1)};$('svnx').onclick=function(){showSt(si+1)};
+$('sv').addEventListener('click',function(e){if(e.target===$('sv'))closeSt()});
+$('svm').addEventListener('pointerdown',function(){sPause=true});addEventListener('pointerup',function(){sPause=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('sv').classList.contains('on'))closeSt();$('menu').classList.remove('on');$('gres').hidden=true}if(!$('sv').classList.contains('on'))return;if(e.key==='ArrowLeft')showSt(si+1);if(e.key==='ArrowRight')showSt(si-1)});
+
+/* ---------- MENU ---------- */
+var SECS=(C.sections||[]).filter(function(s){return s.id!=='deal'});
+$('mnl').innerHTML=SECS.map(function(s){var soon=s.id==='stock';return '<a href="'+(s.id==='watch'?'brand.html?b=watches&s=watch':'#'+s.id)+'"'+(soon?' aria-disabled="true"':'')+'>'+(soon?'تحویل فوری · به‌زودی':s.fa)+'<span>'+s.en+'</span></a>'}).join('')+'<button class="mi" data-go="sel">انتخاب جایدن<span>SELECTION</span></button><button class="mi" data-go="brandsaz">همهٔ برندها<span>A—Z</span></button>';
+[].forEach.call($('mnl').querySelectorAll('a'),function(a){a.addEventListener('click',function(e){if(a.getAttribute('aria-disabled')){e.preventDefault();return}$('menu').classList.remove('on')})});
+$('mnb').onclick=function(){$('menu').classList.add('on')};$('mnx').onclick=function(){$('menu').classList.remove('on')};
+$('srb').onclick=function(){$('sbx').classList.toggle('on');if($('sbx').classList.contains('on'))$('gq').focus()};
+
+/* ---------- CATEGORIES ---------- */
+var ICO_STOCK='<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>';
+function nBr(id){return BR.filter(function(b){return (b.secs||[]).indexOf(id)>=0&&!b.soon}).length}
+$('catg').innerHTML=SECS.slice().sort(function(a,b){return (a.id==='stock')-(b.id==='stock')}).map(function(s){
+  if(s.id==='stock')return '<div class="cat soon" aria-label="تحویل فوری، به‌زودی"><span class="tag">به‌زودی</span><span class="ic">'+ICO_STOCK+'</span><span class="ct"><b>تحویل فوری</b><span><span>موجود در ایران</span><i>IN STOCK</i></span></span></div>';
+  var href=s.id==='watch'?'brand.html?b=watches&s=watch':'#'+s.id,n=s.id==='watch'?'۱۷ برند':fd(nBr(s.id))+' برند';
+  return '<a class="cat" href="'+href+'">'+(s.img?'<img loading="lazy" alt="" src="'+s.img+'">':'')+'<span class="ct"><b>'+s.fa+'</b><span><span>'+n+'</span><i>'+s.en+'</i></span></span></a>'}).join('');
+
+/* ---------- PICKS (انتخاب جایدن) ---------- */
+var PK=null;
+function pkHref(p){return 'brand.html?b='+p.s+'&s='+p.sec+(p.ls?'&ls='+p.ls:'')+(p.g?'&g='+p.g:'')+'#p='+encodeURIComponent(p.k)}
+function pkCard(p){var a=document.createElement('a');a.className='pc';a.href=pkHref(p);
+  var off=p.o&&p.o>p.f?Math.round((1-p.f/p.o)*100):0;
+  a.innerHTML='<span class="ph"><img loading="lazy" alt="">'+(off>=5?'<span class="off">'+fd(off)+'٪−</span>':'')+'</span><span class="br"></span><span class="nm"></span><span class="pp"><em></em>'+(off?'<s></s>':'')+'</span>';
+  a.querySelector('img').src=p.i;a.querySelector('img').alt=p.b;a.querySelector('.br').textContent=(byS[p.s]||{}).name||p.br||'';a.querySelector('.nm').textContent=p.b;
+  a.querySelector('em').textContent=fa(p.f)+' تومان';if(off)a.querySelector('s').textContent=fa(p.o);return a}
+function fillPicks(row,key){row.innerHTML='';var L=PK&&(PK[key]||PK[key.split('-')[0]])||[];
+  L.forEach(function(p){if(p.set){p.set.forEach(function(q){if(!(C.expired||{})[q.s])row.appendChild(pkCard(q))});return}if(!(C.expired||{})[p.s]&&byS[p.s])row.appendChild(pkCard(p))});
+  row.scrollLeft=0;return row.children.length}
+fetch('data/picks.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){PK=d.items?{home:d.items}:d;if(!fillPicks($('pkrow'),'home'))$('sel').hidden=true;show()}).catch(function(){$('sel').hidden=true});
+[].forEach.call(document.querySelectorAll('[data-sc]'),function(b){b.onclick=function(){var r=$('pkrow');r.scrollBy({left:-b.dataset.sc*r.clientWidth*.8,behavior:'smooth'})}});
+
+/* ---------- BRANDS A–Z ---------- */
+var AZ=BR.filter(function(b){return !b.deal&&!b.soon&&!b.agg&&b.slug!=='watches'&&(b.secs||[]).length}).slice().sort(function(a,b){return a.name.localeCompare(b.name,'en')});
+var CH='<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
+$('bl').innerHTML=AZ.map(function(b){var s=b.secs[0],g=b.group&&b.group[s],lat=/^[\x00-\x7F×é·\s]+$/.test(b.name);
+  return '<li><a href="brand.html?b='+b.slug+'&s='+s+(g?'&g='+g:'')+'"><span><span class="nm"'+(lat?'':' style="font-family:Vazir,sans-serif;font-weight:800;font-size:18px;direction:rtl"')+'>'+b.name+'</span><small>'+(b.sub||'').split('·')[0]+'</small></span>'+CH+'</a></li>'}).join('');
+
+/* ---------- SECTION VIEW ---------- */
+var counts={};
+function count(b,cb){if(counts[b.slug])return cb(counts[b.slug]);fetch('data/'+b.slug+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){var by={all:0};d.cats.forEach(function(c){by.all+=c.items.length;if(c.g)by[c.g]=(by[c.g]||0)+c.items.length});counts[b.slug]=by;cb(by)}).catch(function(){})}
+var TAG={men:'برندهای مخصوص آقایان',women:'برندهای مخصوص خانم‌ها',kids:'نوزاد، دخترانه و پسرانه',beauty:'آرایشی، مراقبت پوست و عطر',watch:'ساعت‌های اورجینال سوئیسی',lux:'ساعت و عینک برندهای لوکس',stock:'کالاهای موجود در ایران'};
+var KSUB=[{id:'baby',fa:'نوزاد',sub:'سیسمونی: کالسکه و کریر، شیشه شیر، لوازم مادر و نوزاد، لباس نوزاد'},{id:'girl',fa:'دخترانه',sub:'لباس و پوشاک دخترانه'},{id:'boy',fa:'پسرانه',sub:'لباس و پوشاک پسرانه'}];
+var LSUB=[{id:'watch',fa:'ساعت',en:'WATCHES',sub:'ساعت‌های نو و اورجینال برندهای لوکس'},{id:'glasses',fa:'عینک آفتابی',en:'SUNGLASSES',sub:'عینک‌های آفتابی برندهای لوکس'}];
+var SUBS={kids:{list:KSUB,key:'ksub',def:['baby'],back:'‹ نوزاد، دخترانه، پسرانه',unit:'دسته'},lux:{list:LSUB,key:'lsub',def:['watch'],back:'‹ همهٔ دسته‌های لوکس',unit:'برند'}};
+function card(href,title,sub,em,o){var a=document.createElement('a');a.className='brc'+(o&&o.soon?' soon':'');a.href=href;
+  var lat=/^[\x00-\x7F×é·\s]+$/.test(title);
+  a.innerHTML='<div>'+(o&&o.badge?'<i class="pm"></i><br>':'')+'<b'+(lat?'':' class="fa"')+'></b>'+(o&&o.tag?'<span class="tg"></span>':'')+'<span class="sb"></span></div><em></em>';
+  a.querySelector('b').textContent=title;a.querySelector('.sb').textContent=sub||'';a.querySelector('em').textContent=em;
+  if(o&&o.badge)a.querySelector('.pm').textContent=o.badge;if(o&&o.tag)a.querySelector('.tg').textContent=o.tag;return a}
+function show(){var id=location.hash.slice(1),sub=null,m=id.match(/^(kids|lux)-(.+)$/);if(m){sub=m[2];id=m[1]}
+  var s=SECS.filter(function(x){return x.id===id})[0];
+  $('home').hidden=!!s;$('secv').hidden=!s;links();if(!s)return;
+  var SB=SUBS[s.id],key=SB?SB.key:null,inSub=function(b){return !sub||(b[key]||SB.def).indexOf(sub)>=0};
+  $('sben').textContent=s.en;$('sbt').textContent='بخش '+s.fa;$('sbs').textContent=(TAG[s.id]||'')+' · '+fd(nBr(s.id))+' برند';
+  var has=!!s.ban;$('sbp').hidden=!has;$('sbn').classList.toggle('hasban',has);if(has){$('sbpm').srcset=s.ban+'-m.webp';$('sbi').src=s.ban+'.webp'}
+  $('bk').href=sub?'#'+s.id:'./';$('bk').textContent=sub?SB.back:'‹ صفحهٔ اصلی';
+  var nv=$('brs');nv.innerHTML='';$('brh').textContent='برندهای این بخش';
+  $('secpk').hidden=!PK||!fillPicks($('spkrow'),location.hash.slice(1));
+  if(SB&&!sub){$('brh').textContent='انتخاب دسته';
+    SB.list.forEach(function(k){var bl=BR.filter(function(b){return (b.secs||[]).indexOf(s.id)>=0&&!b.soon&&(b[key]||SB.def).indexOf(k.id)>=0});
+      var href='#'+s.id+'-'+k.id;if(s.id==='lux'&&bl.length===1){var b1=bl[0],g1=b1.group&&b1.group[s.id];href='brand.html?b='+b1.slug+'&s=lux&ls='+k.id+(g1?'&g='+g1:'')}
+      nv.appendChild(card(href,k.fa+(k.en?' · '+k.en:''),k.sub,!bl.length?'به‌زودی':(s.id==='lux'?'مشاهده':fd(bl.length)+' '+SB.unit),{soon:!bl.length}))});
+    scrollTo(0,0);return}
+  if(sub){var kk=SB.list.filter(function(k){return k.id===sub})[0];if(kk)$('sbt').textContent=s.fa+' · '+kk.fa}
+  var list=BR.filter(function(b){return (b.secs||[]).indexOf(s.id)>=0&&(!SB||inSub(b))});
+  if(!list.length)nv.innerHTML='<p style="color:var(--mut)">این بخش به‌زودی فعال می‌شود.</p>';
+  list.forEach(function(b){var g=sub&&b.kgroup?b.kgroup[sub]:(b.group&&b.group[s.id]);
+    var href=b.soon?'#'+s.id:'brand.html?b='+b.slug+'&s='+s.id+(sub&&s.id==='lux'?'&ls='+sub:'')+(g?'&g='+g:'');
+    var a=card(href,b.name,(b.subs&&b.subs[s.id])||b.sub,b.soon?'به‌زودی':'مشاهده',{soon:b.soon,badge:b.badge,tag:b.tag});nv.appendChild(a);
+    if(!b.soon&&!b.agg)count(b,function(by){a.querySelector('em').textContent=fa(g?(by[g]||0):by.all)+' محصول'})});
+  scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+
+/* ---------- GLOBAL SEARCH ---------- */
+(function(){var q=$('gq'),box=$('gres'),IDX=null,ld=null,tm;
+  function load(){if(ld)return ld;var bs=BR.filter(function(b){return !b.soon&&!b.deal&&!b.agg});
+    ld=Promise.all(bs.map(function(b){return fetch('data/'+b.slug+'.json').then(function(r){return r.json()}).then(function(d){var tf={};(d.types||[]).forEach(function(t){tf[t.id]=t.fa});var out=[];
+      d.cats.forEach(function(c){c.items.forEach(function(p){var sec=b.secs[0];if(c.g&&b.group){for(var k in b.group)if(b.group[k]===c.g&&b.secs.indexOf(k)>=0){sec=k;break}}
+        out.push({b:b,p:p,g:c.g,sec:sec,h:' '+[p.b,p.c,p.br,p.x,p.k,b.name,c.fa,tf[p.t]].filter(Boolean).join(' ').toLowerCase().replace(/[^0-9a-z؀-ۿ‌]+/g,' ')+' '})})});return out}).catch(function(){return []})}))
+      .then(function(a){IDX=[].concat.apply([],a);return IDX});return ld}
+  var SYN={'مشکی':['black','noir','blk'],'سیاه':['black'],'سفید':['white','wht','blanc'],'کرم':['cream','vanilla','bone','ivory','crm'],'قهوه‌ای':['brown','chocolate','luggage','camel','brn'],'قهوه ای':['brown'],'قرمز':['red','maroon'],'زرشکی':['maroon','burgundy','bordeaux'],'صورتی':['pink','rose','blush'],'آبی':['blue','navy'],'سرمه‌ای':['navy','midnight'],'سبز':['green','olive','loden'],'طوسی':['grey','gray'],'خاکستری':['grey','gray'],'طلایی':['gold'],'نقره‌ای':['silver'],'بژ':['beige','camel','tan'],
+    'کیف':['bag','tote','satchel','crossbody','backpack'],'کوله':['backpack'],'کیف پول':['wallet'],'کفش':['shoe','sneaker','trainer','boot','loafer','pump','flat','cloud'],'کتونی':['sneaker','trainer','cloud'],'اسنیکر':['sneaker'],'بوت':['boot'],'نیم بوت':['boot'],'کاپشن':['jacket','puffer','down'],'پافر':['puffer'],'پالتو':['coat'],'جلیقه':['vest'],'هودی':['hoodie'],'تیشرت':['t shirt','tee'],'شلوار':['pants','jeans','legging'],'ساعت':['watch'],'عینک':['sunglasses','glasses'],'عطر':['perfume','parfum','fragrance'],'ریش تراش':['shaver','razor'],'ریش‌تراش':['shaver','razor'],'شیور':['shaver'],'اتو مو':['airstrait','straightener'],'سشوار':['dryer','airwrap'],'دایسون':['dyson'],'مایکل کورس':['michael kors'],'کوچ':['coach'],'رالف لورن':['ralph lauren'],'رف لارن':['ralph lauren'],'وجا':['veja']};
+  function norm(s){return s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[^0-9a-z؀-ۿ‌]+/g,' ').trim()}
+  function run(){var v=norm(q.value);if(v.length<2){box.hidden=true;box.innerHTML='';return}
+    box.hidden=false;if(!IDX)box.innerHTML='<div class="gs-msg">در حال جستجو…</div>';
+    load().then(function(){if(norm(q.value)!==v)return;var vv=v,tk=[];
+      Object.keys(SYN).sort(function(a,b){return b.length-a.length}).forEach(function(k){if(k.indexOf(' ')>0&&vv.indexOf(k)>=0){tk.push([k].concat(SYN[k].map(function(x){return ' '+x})));vv=vv.replace(k,' ')}});
+      vv.split(/\s+/).filter(Boolean).forEach(function(t){tk.push([t].concat((SYN[t]||[]).map(function(x){return ' '+x})))});
+      var res=IDX.filter(function(e){return tk.every(function(al){return al.some(function(t){return e.h.indexOf(t)>=0})})});
+      res.sort(function(a,b){return (a.p.oos?1:0)-(b.p.oos?1:0)});
+      if(!res.length){box.innerHTML='<div class="gs-msg">محصولی پیدا نشد. اسم برند یا مدل را امتحان کن.</div>';return}
+      var n=res.length;res=res.slice(0,40);box.innerHTML='<div class="gs-cnt">'+fa(n)+' نتیجه'+(n>40?' · ۴۰ مورد اول':'')+'</div><div class="gs-grid"></div>';var gr=box.querySelector('.gs-grid');
+      res.forEach(function(e){var a=document.createElement('a');a.className='gs-it';a.href='brand.html?b='+e.b.slug+'&s='+e.sec+(e.g?'&g='+e.g:'')+'#p='+encodeURIComponent(e.p.k);
+        a.innerHTML='<span class="gs-ph"><img loading="lazy" alt=""></span><span class="gs-tx"><small></small><b></b><em></em></span>';
+        a.querySelector('img').src=e.p.i[0];a.querySelector('small').textContent=e.p.br||e.b.name;a.querySelector('b').textContent=e.p.b+(e.p.c&&!/[۰-۹]+ رنگ/.test(e.p.c)?' · '+e.p.c:'');
+        a.querySelector('em').textContent=e.p.oos?'ناموجود':fa(e.p.f)+' تومان';gr.appendChild(a)})})}
+  q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,200)});q.addEventListener('focus',load,{once:true});
+  document.addEventListener('click',function(e){if(!$('sbx').contains(e.target)&&e.target!==$('srb')&&!$('srb').contains(e.target))box.hidden=true});
+  q.addEventListener('focus',function(){if(box.innerHTML)box.hidden=false})})();
 })();
 </script>
 <script>window.goatcounter={path:function(p){return location.pathname+location.search}};</script>
 <script data-goatcounter="https://jaydenim-co.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>(function(){var C=(window.JAYDEN.brands||[]).find(function(b){return b.slug==='coach'});if(!C||!C.cd||new Date(C.cd).getTime()<Date.now()){document.querySelectorAll('.bn-cd').forEach(function(e){e.remove()});return;}var f=function(){document.querySelectorAll('[data-ccd]').forEach(function(e){e.textContent=window.jaydenCD(C.cd)})};f();setInterval(f,1000)})();</script></body>
+</body>
 </html>
