@@ -402,7 +402,7 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
   </div>
 </div>
 
-<script src="assets/config.js?v=20261207a"></script>
+<script src="assets/config.js?v=20261207b"></script>
 <script>
 (function(){
 var C=window.JAYDEN||{},$=function(i){return document.getElementById(i)};
@@ -490,16 +490,16 @@ function pkHref(p){return 'brand.html?b='+p.s+'&s='+p.sec+(p.ls?'&ls='+p.ls:'')+
 function pkCard(p){var a=document.createElement('a');a.className='pc';a.href=pkHref(p);
   var off=p.o&&p.o>p.f?Math.round((1-p.f/p.o)*100):0;
   a.innerHTML='<span class="ph"><img loading="lazy" alt="">'+(off>=5?'<span class="off">'+fd(off)+'٪−</span>':'')+'</span><span class="br"></span><span class="nm"></span><span class="pp"><em></em>'+(off?'<s></s>':'')+'</span>';
-  a.querySelector('img').src=p.i;a.querySelector('img').alt=p.b;a.querySelector('.br').textContent=(byS[p.s]||{}).name||p.br||'';a.querySelector('.nm').textContent=p.b;
+  a.querySelector('img').src=p.i;a.querySelector('img').alt=p.b;a.querySelector('.br').textContent=p.br||(byS[p.s]||{}).name||'';a.querySelector('.nm').textContent=p.b;
   a.querySelector('em').textContent=fa(p.f)+' تومان';if(off)a.querySelector('s').textContent=fa(p.o);return a}
-function fillPicks(row,key){row.innerHTML='';var L=PK&&(PK[key]||PK[key.split('-')[0]])||[];
+function fillPicks(row,key){row.innerHTML='';var L=PK&&(PK[key]||(key==='lux-watch'?PK.lux:null))||[];
   L.forEach(function(p){if(p.set){p.set.forEach(function(q){if(!(C.expired||{})[q.s])row.appendChild(pkCard(q))});return}if(!(C.expired||{})[p.s]&&byS[p.s])row.appendChild(pkCard(p))});
   row.scrollLeft=0;return row.children.length}
 fetch('data/picks.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){PK=d.items?{home:d.items}:d;if(!fillPicks($('pkrow'),'home'))$('sel').hidden=true;show()}).catch(function(){$('sel').hidden=true});
 [].forEach.call(document.querySelectorAll('[data-sc]'),function(b){b.onclick=function(){var r=$('pkrow');r.scrollBy({left:-b.dataset.sc*r.clientWidth*.8,behavior:'smooth'})}});
 
 /* ---------- BRAND LOGOTYPES ---------- */
-var LT={nike:'nike',coach:'coach',michaelkors:'mk',ralphlauren:'rl',veja:'veja',karllagerfeld:'karl',jwpei:'jwpei',gymshark:'gym','gymshark-men':'gym','gymshark-women':'gym',lululemon:'lulu',sephora:'sephora',dyson:'dyson',ecco:'ecco',gap:'gap',clarins:'clarins',moonswatch:'omega',blancpain:'blanc',flikflak:'swatch',toryburch:'tory',sunglasses:'lux',luxwatch:'lux',on:'on',calvinklein:'ck',esteelauder:'el',shavers:'shav',emporioarmani:'ck'};
+var LT={nike:'nike',coach:'coach',michaelkors:'mk',ralphlauren:'rl',veja:'veja',karllagerfeld:'karl',jwpei:'jwpei',gymshark:'gym','gymshark-men':'gym','gymshark-women':'gym',lululemon:'lulu',sephora:'sephora',dyson:'dyson',ecco:'ecco',gap:'gap',clarins:'clarins',moonswatch:'omega',blancpain:'blanc',flikflak:'swatch',toryburch:'tory',sunglasses:'lux',eyewear:'lux',luxwatch:'lux',on:'on',calvinklein:'ck',esteelauder:'el',shavers:'shav',emporioarmani:'ck'};
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function logo(b){var c=LT[b.slug],n=b.name;if(!c||!/^[\x00-\x7F×é·\s]+$/.test(n))return null;
   var parts=n.split(/\s*×\s*/);
