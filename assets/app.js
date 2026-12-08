@@ -256,6 +256,7 @@
     if (p.f25) L.push('🔥 با ۲۵٪ تخفیف اضافه: ' + fa(p.f25) + ' تومان'); else if (p.x25) L.push('🔥 مدل منتخب ۲۵٪ تخفیف اضافه');
     if (p.b2) L.push('🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر مدل دلخواه): قیمت این جفت ' + fa(p.b2) + ' تومان');
     if (zs) L.push('قیمت: ' + fa(zs[1]) + ' تومان' + (zs[2] ? ' (قیمت قبل: ' + fa(zs[2]) + ' تومان)' : ''));
+    else if (p.ask) L.push('قیمت: لطفاً استعلام بفرمایید');
     else L.push('قیمت: ' + (p.zp ? 'از ' : '') + fa(p.f) + ' تومان' + (p.o && !p.zp ? ' (قیمت قبل: ' + fa(p.o) + ' تومان)' : ''));
     if (p.fl) L.push('⚡ فروش ویژه (زمان‌دار)');
     L.push('کد محصول: ' + p.k);
@@ -301,7 +302,7 @@
     a.querySelector('.c').textContent = [p.c, p.z && p.z.length && !p.zp ? 'Size ' + p.z.join(' · ') : ''].filter(Boolean).join(' · ');
     a.querySelector('s').textContent = p.o ? fa(p.o) : '';
     if (p.f2) { var s2 = document.createElement('s'); s2.className = 'f2'; s2.textContent = fa(p.f2); a.querySelector('s').after(s2); a.classList.add('isfl'); }
-    a.querySelector('b').innerHTML = fa(p.f) + ' <small>تومان</small>';
+    a.querySelector('b').innerHTML = p.ask ? '<small>قیمت:</small> استعلام بگیرید' : fa(p.f) + ' <small>تومان</small>';
     if (p.zp) {
       p._ui = (p._ui || []).filter(function (u) { return document.body.contains(u.el); });
       var hint = el('div', 'szh'), info = a.querySelector('.info');
@@ -339,7 +340,7 @@
     g.onscroll = function () { var k = Math.round(Math.abs(g.scrollLeft) / g.clientWidth); [].forEach.call(dots.children, function (x, j) { x.className = j === k ? 'on' : ''; }); };
     $('pname').textContent = p.b; if ($('pbr')) $('pbr').textContent = DATA.boldBr ? (p.br || '') : '';
     $('pmeta').textContent = (DATA.boldBr ? '' : (p.br || BR.name || DATA.brand)) + (p.c ? (DATA.boldBr ? 'رنگ: ' : ' · ') + p.c : '') + (p.x ? ' — ' + p.x : '') + (p.oos ? ' — ناموجود' : '');
-    $('pfin').innerHTML = fa(p.f) + ' <small style="font-size:13px">تومان</small>';
+    $('pfin').innerHTML = p.ask ? 'استعلام بگیرید' : fa(p.f) + ' <small style="font-size:13px">تومان</small>';
     var ob2 = document.getElementById('pb2'); if (ob2) ob2.remove();
     if (p.x25) { var bp = el('div', 'b2bar b2big', p.f25 ? '🔥 این مدل شامل ۲۵٪ تخفیف اضافه است. قیمت نهایی با تخفیف اضافه: ' + fa(p.f25) + ' تومان' : '🔥 این مدل جزو مدل‌های منتخب است: اگر جمع سفارش شما از مدل‌های منتخب بالای ' + fa(BR.promoMin) + ' تومان شود، ۲۵٪ تخفیف اضافه می‌گیرد'); bp.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', bp); }
     if (p.b2) { var b2e = el('div', 'b2bar b2big', '🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر دو مدل دلخواه، لازم نیست یکی باشند) قیمت این جفت با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر: ' + fa(p.b2) + ' تومان'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
