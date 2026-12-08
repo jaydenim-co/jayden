@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /index-old.html
+Disallow: /preview.html
+
+Sitemap: https://jaydenim.com/sitemap.xml
