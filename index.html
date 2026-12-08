@@ -177,6 +177,7 @@ img{display:block;max-width:100%}
 .cat.soon .ct{color:var(--tx)}
 .cat.soon .tag{position:absolute;top:12px;right:12px;background:var(--dk);color:#fff;font-size:11px;padding:2px 10px;border-radius:999px;z-index:2}
 .cat.soon .ic{position:absolute;inset:0;display:grid;place-items:center}
+.cat.soon.live{background:var(--dk);border:0}.cat.soon.live .ct{color:#f6ece2}.cat.soon.live .tag{background:var(--ac)}.cat.soon.live .ic svg{stroke:#e9b98a}
 .cat.soon .ic svg{width:54px;height:54px;stroke:var(--ac);fill:none;stroke-width:1.2}
 @media(max-width:1100px){.cats{grid-template-columns:repeat(4,1fr)}.cat.soon{grid-column:span 2;aspect-ratio:auto}}
 @media(max-width:700px){.cats{grid-template-columns:repeat(2,1fr);gap:10px}.cat{aspect-ratio:4/5}.cat.soon{grid-column:span 2;aspect-ratio:2.2/1}.cat .ct b{font-size:17px}}
@@ -409,7 +410,7 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
   </div>
 </div>
 
-<script src="assets/config.js?v=20261207c"></script>
+<script src="assets/config.js?v=20261208a"></script>
 <script>
 (function(){
 var C=window.JAYDEN||{},$=function(i){return document.getElementById(i)};
@@ -478,7 +479,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('sv').
 
 /* ---------- MENU ---------- */
 var SECS=(C.sections||[]).filter(function(s){return s.id!=='deal'});
-$('mnl').innerHTML=SECS.map(function(s){var soon=s.id==='stock';return '<a href="'+(s.id==='watch'?'brand.html?b=watches&s=watch':'#'+s.id)+'"'+(soon?' aria-disabled="true"':'')+'>'+(soon?'تحویل فوری · به‌زودی':s.fa)+'<span>'+s.en+'</span></a>'}).join('')+'<button class="mi" data-go="sel">انتخاب جایدن<span>SELECTION</span></button><button class="mi" data-go="brandsaz">همهٔ برندها<span>A—Z</span></button>';
+$('mnl').innerHTML=SECS.map(function(s){var soon=s.id==='stock'&&!nBr('stock');return '<a href="'+(s.id==='watch'?'brand.html?b=watches&s=watch':s.id==='stock'?'brand.html?b=stock&s=stock':'#'+s.id)+'"'+(soon?' aria-disabled="true"':'')+'>'+(soon?'تحویل فوری · به‌زودی':s.id==='stock'?'موجود در ایران · تحویل ۴۸ ساعته':s.fa)+'<span>'+s.en+'</span></a>'}).join('')+'<button class="mi" data-go="sel">انتخاب جایدن<span>SELECTION</span></button><button class="mi" data-go="brandsaz">همهٔ برندها<span>A—Z</span></button>';
 [].forEach.call($('mnl').querySelectorAll('a'),function(a){a.addEventListener('click',function(e){if(a.getAttribute('aria-disabled')){e.preventDefault();return}$('menu').classList.remove('on')})});
 $('mnb').onclick=function(){$('menu').classList.add('on')};$('mnx').onclick=function(){$('menu').classList.remove('on')};
 $('srb').onclick=function(){$('sbx').classList.toggle('on');if($('sbx').classList.contains('on'))$('gq').focus()};
@@ -487,7 +488,8 @@ $('srb').onclick=function(){$('sbx').classList.toggle('on');if($('sbx').classLis
 var ICO_STOCK='<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>';
 function nBr(id){return BR.filter(function(b){return (b.secs||[]).indexOf(id)>=0&&!b.soon}).length}
 $('catg').innerHTML=SECS.slice().sort(function(a,b){return (a.id==='stock')-(b.id==='stock')}).map(function(s){
-  if(s.id==='stock')return '<div class="cat soon" aria-label="تحویل فوری، به‌زودی"><span class="tag">به‌زودی</span><span class="ic">'+ICO_STOCK+'</span><span class="ct"><b>تحویل فوری</b><span><span>موجود در ایران</span><i>IN STOCK</i></span></span></div>';
+  if(s.id==='stock'){var ns=nBr('stock');if(!ns)return '<div class="cat soon" aria-label="تحویل فوری، به‌زودی"><span class="tag">به‌زودی</span><span class="ic">'+ICO_STOCK+'</span><span class="ct"><b>تحویل فوری</b><span><span>موجود در ایران</span><i>IN STOCK</i></span></span></div>';
+    return '<a class="cat soon live" href="brand.html?b=stock&s=stock" aria-label="موجود در ایران، تحویل ۴۸ ساعته"><span class="tag">تحویل ۴۸ ساعته</span><span class="ic">'+ICO_STOCK+'</span><span class="ct"><b>موجود در ایران</b><span><span>Dyson · MoonSwatch</span><i>IN STOCK</i></span></span></a>'}
   var href=s.id==='watch'?'brand.html?b=watches&s=watch':'#'+s.id,n=s.id==='watch'?'۱۷ برند':fd(nBr(s.id))+' برند';
   return '<a class="cat" href="'+href+'">'+(s.img?'<img loading="lazy" alt="" src="'+s.img+'">':'')+'<span class="ct"><b>'+s.fa+'</b><span><span>'+n+'</span><i>'+s.en+'</i></span></span></a>'}).join('');
 
@@ -513,7 +515,7 @@ function logo(b){var c=LT[b.slug],n=b.name;if(!c||!/^[\x00-\x7F×é·\s]+$/.test
   if(parts.length===2){var c2=/SWATCH/i.test(parts[1])?'swatch':c;return '<span class="lt lt-'+c+'">'+esc(parts[0])+'</span><span class="lt lt-x">×</span><span class="lt lt-'+c2+'">'+esc(parts[1])+'</span>'}
   return '<span class="lt lt-'+c+'">'+esc(n)+'</span>'}
 /* ---------- BRANDS A–Z ---------- */
-var AZ=BR.filter(function(b){return !b.deal&&!b.soon&&!b.agg&&b.slug!=='watches'&&(b.secs||[]).length}).slice().sort(function(a,b){return a.name.localeCompare(b.name,'en')});
+var AZ=BR.filter(function(b){return !b.deal&&!b.soon&&!b.agg&&b.slug!=='watches'&&b.slug!=='stock'&&(b.secs||[]).length}).slice().sort(function(a,b){return a.name.localeCompare(b.name,'en')});
 var CH='<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>';
 $('bl').innerHTML=AZ.map(function(b){var s=b.secs[0],g=b.group&&b.group[s],lat=/^[\x00-\x7F×é·\s]+$/.test(b.name);
   var L=logo(b);return '<li><a href="brand.html?b='+b.slug+'&s='+s+(g?'&g='+g:'')+'"><span><span class="nm"'+(L||lat?'':' style="font-family:Vazir,sans-serif;font-weight:800;font-size:18px;direction:rtl"')+'>'+(L||esc(b.name))+'</span><small>'+(b.sub||'').split('·')[0]+'</small></span>'+CH+'</a></li>'}).join('');
