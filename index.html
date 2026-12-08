@@ -182,6 +182,8 @@ img{display:block;max-width:100%}
 @media(max-width:1100px){.cats{grid-template-columns:repeat(4,1fr)}.cat.soon{grid-column:span 2;aspect-ratio:auto}}
 @media(max-width:700px){.cats{grid-template-columns:repeat(2,1fr);gap:10px}.cat{aspect-ratio:4/5}.cat.soon{grid-column:span 2;aspect-ratio:2.2/1}.cat .ct b{font-size:17px}}
 
+.cat.stk:after{display:none}.cat.stk picture,.cat.stk img{width:100%;height:100%;object-fit:cover}
+@media(max-width:1100px){.cat.stk{grid-column:span 2;aspect-ratio:2.4/1}}
 /* products row */
 .pr{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:4px}
 .pr::-webkit-scrollbar{display:none}
@@ -432,7 +434,7 @@ function goTo(id){if(location.hash&&location.hash!=='#'){history.pushState('',do
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();goTo(b.dataset.go)}});
 
 /* ---------- HERO: current banners ---------- */
-var BN=[['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['michaelkors','mk','MICHAEL KORS · ۷۰٪ تخفیف'],['veja','veja','VEJA · تا ۵۰٪ تخفیف'],['ralphlauren','rl','RALPH LAUREN · ۴۸٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei','JW PEI · ۵۰٪ تخفیف'],['nike','nike','NIKE · تا ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
+var BN=[['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['michaelkors','mk','MICHAEL KORS · ۷۰٪ تخفیف'],['veja','veja','VEJA · تا ۵۰٪ تخفیف'],['ralphlauren','rl','RALPH LAUREN · ۴۸٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei','JW PEI · ۵۰٪ تخفیف'],['nike','nike','NIKE · تا ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
 (function(){var box=$('hr');if(!BN.length){box.parentNode.hidden=true;return}
   var h='<div class="hr-bars">'+BN.map(function(){return '<i><b></b></i>'}).join('')+'</div>';
   BN.forEach(function(x,k){var b=byS[x[0]],s=b.secs[0],g=b.group&&b.group[s];
@@ -489,7 +491,7 @@ var ICO_STOCK='<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><pa
 function nBr(id){return BR.filter(function(b){return (b.secs||[]).indexOf(id)>=0&&!b.soon}).length}
 $('catg').innerHTML=SECS.slice().sort(function(a,b){return (a.id==='stock')-(b.id==='stock')}).map(function(s){
   if(s.id==='stock'){var ns=nBr('stock');if(!ns)return '<div class="cat soon" aria-label="تحویل فوری، به‌زودی"><span class="tag">به‌زودی</span><span class="ic">'+ICO_STOCK+'</span><span class="ct"><b>تحویل فوری</b><span><span>موجود در ایران</span><i>IN STOCK</i></span></span></div>';
-    return '<a class="cat soon live" href="brand.html?b=stock&s=stock" aria-label="موجود در ایران، تحویل ۴۸ ساعته"><span class="tag">تحویل ۴۸ ساعته</span><span class="ic">'+ICO_STOCK+'</span><span class="ct"><b>موجود در ایران</b><span><span>Dyson · MoonSwatch</span><i>IN STOCK</i></span></span></a>'}
+    return '<a class="cat stk" href="brand.html?b=stock&s=stock" aria-label="موجود در ایران، تحویل ۴۸ ساعته"><picture><source media="(max-width:1100px)" srcset="img/bnr/stock-m.webp"><img loading="lazy" alt="موجود در ایران · تحویل ۴۸ ساعته" src="img/ui/sec-stock.webp"></picture></a>'}
   var href=s.id==='watch'?'brand.html?b=watches&s=watch':'#'+s.id,n=s.id==='watch'?'۱۷ برند':fd(nBr(s.id))+' برند';
   return '<a class="cat" href="'+href+'">'+(s.img?'<img loading="lazy" alt="" src="'+s.img+'">':'')+'<span class="ct"><b>'+s.fa+'</b><span><span>'+n+'</span><i>'+s.en+'</i></span></span></a>'}).join('');
 
