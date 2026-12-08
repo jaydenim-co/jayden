@@ -585,7 +585,7 @@ addEventListener('hashchange',show);show();
       res.forEach(function(e){var a=document.createElement('a');a.className='gs-it';a.href='brand.html?b='+e.b.slug+'&s='+e.sec+(e.g?'&g='+e.g:'')+'#p='+encodeURIComponent(e.p.k);
         a.innerHTML='<span class="gs-ph"><img loading="lazy" alt=""></span><span class="gs-tx"><small></small><b></b><em></em></span>';
         a.querySelector('img').src=e.p.i[0];a.querySelector('small').textContent=e.p.br||e.b.name;a.querySelector('b').textContent=e.p.b+(e.p.c&&!/[۰-۹]+ رنگ/.test(e.p.c)?' · '+e.p.c:'');
-        a.querySelector('em').textContent=e.p.oos?'ناموجود':fa(e.p.f)+' تومان';gr.appendChild(a)})})}
+        a.querySelector('em').textContent=e.p.oos?'ناموجود':e.p.ask?'استعلام بگیرید':fa(e.p.f)+' تومان';gr.appendChild(a)})})}
   q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,200)});q.addEventListener('focus',load,{once:true});
   document.addEventListener('click',function(e){if(!$('sbx').contains(e.target)&&e.target!==$('srb')&&!$('srb').contains(e.target))box.hidden=true});
   q.addEventListener('focus',function(){if(box.innerHTML)box.hidden=false})})();
