@@ -146,6 +146,7 @@
     if (typ) src = src.filter(function (p) { return p.t === typ; });
     pool = src.filter(function (p) { return !query || qMatch(p); });
     if (sortBy) pool = pool.slice().sort(function (a, b) { return sortBy === 'asc' ? a.f - b.f : b.f - a.f; });
+    else if (pool.length && pool[0].r != null) pool = pool.slice().sort(function (a, b) { return (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
     pool = pool.filter(function (p) { return !p.oos; }).concat(pool.filter(function (p) { return p.oos; }));
     $('count').textContent = fn(pool.length) + ' محصول';
     $('list').innerHTML = ''; shown = 0; grid = null;
@@ -254,7 +255,7 @@
     if (p.x) L.push('توضیح: ' + p.x);
     if (p.pz) L.push('✍️ اسم برای حک روی بند: ');
     if (p.f25) L.push('🔥 با ۲۵٪ تخفیف اضافه: ' + fa(p.f25) + ' تومان'); else if (p.x25) L.push('🔥 مدل منتخب ۲۵٪ تخفیف اضافه');
-    if (p.b2) L.push('🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر مدل دلخواه): قیمت این جفت ' + fa(p.b2) + ' تومان');
+    if (p.b2) L.push(p.b2w ? '🔥 در صورت خرید ۲ محصول (هر مدل دلخواه): قیمت این محصول ' + fa(p.b2) + ' تومان' : '🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر مدل دلخواه): قیمت این جفت ' + fa(p.b2) + ' تومان');
     if (zs) L.push('قیمت: ' + fa(zs[1]) + ' تومان' + (zs[2] ? ' (قیمت قبل: ' + fa(zs[2]) + ' تومان)' : ''));
     else if (p.ask) L.push('قیمت: لطفاً استعلام بفرمایید');
     else L.push('قیمت: ' + (p.zp ? 'از ' : '') + fa(p.f) + ' تومان' + (p.o && !p.zp ? ' (قیمت قبل: ' + fa(p.o) + ' تومان)' : ''));
@@ -295,7 +296,7 @@
     if (p.inc) a.querySelector('.n').insertAdjacentElement('afterend', el('div', 'inc', p.inc));
     if (DATA.boldBr) a.classList.add('brb');
     if (p.x) a.querySelector('.c').insertAdjacentElement('beforebegin', el('div', 'x', p.x));
-    if (p.b2) a.querySelector('.ph').insertAdjacentElement('afterend', el('div', 'b2bar', 'خرید ۲ جفت (هر مدلی): هر جفت ' + fa(p.b2)));
+    if (p.b2) { if (p.b2w) a.querySelector('b').insertAdjacentElement('afterend', el('div', 'b2ln', 'با خرید ۲ محصول: ' + fa(p.b2) + ' تومان')); else a.querySelector('.ph').insertAdjacentElement('afterend', el('div', 'b2bar', 'خرید ۲ جفت (هر مدلی): هر جفت ' + fa(p.b2))); }
     if (p.x25) a.querySelector('.ph').insertAdjacentElement('afterend', el('div', 'b2bar', p.f25 ? '۲۵٪ تخفیف اضافه: ' + fa(p.f25) : 'منتخب ۲۵٪ تخفیف اضافه'));
     if (p.pz) { a.classList.add('haspz'); a.querySelector('.ph').appendChild(el('span', 'pzb', '✍️ حک اسم روی بند')); }
     if (p.oos) { a.classList.add('oos'); a.querySelector('.ph').appendChild(el('span', 'oosb', 'ناموجود')); }
@@ -343,7 +344,8 @@
     $('pfin').innerHTML = p.ask ? 'استعلام بگیرید' : fa(p.f) + ' <small style="font-size:13px">تومان</small>';
     var ob2 = document.getElementById('pb2'); if (ob2) ob2.remove();
     if (p.x25) { var bp = el('div', 'b2bar b2big', p.f25 ? '🔥 این مدل شامل ۲۵٪ تخفیف اضافه است. قیمت نهایی با تخفیف اضافه: ' + fa(p.f25) + ' تومان' : '🔥 این مدل جزو مدل‌های منتخب است: اگر جمع سفارش شما از مدل‌های منتخب بالای ' + fa(BR.promoMin) + ' تومان شود، ۲۵٪ تخفیف اضافه می‌گیرد'); bp.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', bp); }
-    if (p.b2) { var b2e = el('div', 'b2bar b2big', '🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر دو مدل دلخواه، لازم نیست یکی باشند) قیمت این جفت با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر: ' + fa(p.b2) + ' تومان'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
+    if (p.b2 && p.b2w) { var b2e = el('div', 'b2bar b2big', '🔥 در صورت خرید ۲ محصول از آتلت ' + (BR.name || '') + ' (هر دو مدل دلخواه) با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر، این محصول ' + fa(p.b2) + ' تومان محاسبه می‌شود'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
+    else if (p.b2) { var b2e = el('div', 'b2bar b2big', '🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر دو مدل دلخواه، لازم نیست یکی باشند) قیمت این جفت با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر: ' + fa(p.b2) + ' تومان'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
     var pf = $('pfeat');
     if (pf) {
       pf.innerHTML = '';

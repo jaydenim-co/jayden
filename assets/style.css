@@ -521,3 +521,5 @@ body.iswatch .chips button small{font-size:10.5px;opacity:.7}
 @media(min-width:900px){.lines{max-width:760px}}
 
 .bf-guess{font-family:BfBodoni,serif!important;font-weight:600!important;letter-spacing:.16em!important}
+
+.b2ln{color:#b3121d;font-size:12px;font-weight:800;margin-top:3px;line-height:1.5}
