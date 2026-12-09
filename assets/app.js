@@ -60,6 +60,19 @@
         x.btn = bt; lb.appendChild(bt);
       });
       $('chips2').insertAdjacentElement('afterend', lb); lineUI();
+      if (d.lines.some(function (x) { return x.hd; })) {
+        var of = el('div', 'offers'); of.id = 'offers';
+        d.lines.forEach(function (x) {
+          if (!x.hd) return;
+          var o = el('button', 'offer of-' + x.id); o.type = 'button';
+          o.innerHTML = '<div class="ot"><i></i><b></b><span></span><em>مشاهده محصولات ←</em></div><div class="oi"></div>';
+          o.querySelector('i').textContent = x.t + ' · ' + x.s; o.querySelector('b').textContent = x.hd; o.querySelector('span').textContent = x.sub || '';
+          (x.img || []).slice(0, 3).forEach(function (u) { var im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = u; o.querySelector('.oi').appendChild(im); });
+          o.onclick = function () { line = x.id; lineUI(); tabLabels(); setGroup(group); var L = $('list'); if (L) window.scrollTo({ top: L.getBoundingClientRect().top + window.scrollY - 160, behavior: 'smooth' }); try { clarity('event', 'offer_' + x.id); } catch (e) {} };
+          of.appendChild(o);
+        });
+        var LS = $('list'); LS.parentNode.insertBefore(of, LS);
+      }
     }
     (d.groups || []).forEach(function (g) {
       var n = d.cats.filter(function (c) { return c.g === g.id; }).reduce(function (s, c) { return s + c.items.length; }, 0);
@@ -79,7 +92,7 @@
   var line = null;
   function lnOf(c) { return c.ln || (DATA.lines ? DATA.lines[0].id : null); }
   function cats() { return DATA.cats.filter(function (c) { return (!group || c.g === group) && (!line || lnOf(c) === line); }); }
-  function lineUI() { (DATA.lines || []).forEach(function (x) { x.btn.classList.toggle('on', x.id === line); x.btn.setAttribute('aria-pressed', x.id === line ? 'true' : 'false'); }); document.body.setAttribute('data-ln', line || ''); }
+  function lineUI() { (DATA.lines || []).forEach(function (x) { x.btn.classList.toggle('on', x.id === line); x.btn.setAttribute('aria-pressed', x.id === line ? 'true' : 'false'); }); [].forEach.call(document.querySelectorAll('.offer'), function (o) { o.classList.toggle('on', o.classList.contains('of-' + line)); }); document.body.setAttribute('data-ln', line || ''); }
   function tabLabels() {
     (DATA.groups || []).forEach(function (g) {
       if (!g.btn) return;

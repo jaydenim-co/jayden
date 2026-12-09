@@ -523,3 +523,16 @@ body.iswatch .chips button small{font-size:10.5px;opacity:.7}
 .bf-guess{font-family:BfBodoni,serif!important;font-weight:600!important;letter-spacing:.16em!important}
 
 .b2ln{color:#b3121d;font-size:12px;font-weight:800;margin-top:3px;line-height:1.5}
+
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 14px 4px}
+.offer{display:flex;align-items:stretch;justify-content:space-between;gap:8px;min-height:150px;border:0;border-radius:16px;padding:0;overflow:hidden;cursor:pointer;font-family:inherit;text-align:right;color:#fff;background:linear-gradient(120deg,#4a1830,#2a0e1c)}
+.offer.of-p{background:linear-gradient(120deg,#1d1810,#3a2e1a)}
+.offer .ot{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:16px 18px;flex:1;min-width:0}
+.offer .ot i{font-style:normal;font-family:Playfair,serif;font-size:11.5px;letter-spacing:.2em;color:#e8c77a;direction:ltr;text-align:right}
+.offer .ot b{font-size:clamp(17px,2.2vw,26px);font-weight:800;line-height:1.35}
+.offer .ot span{font-size:13px;opacity:.9;line-height:1.6}
+.offer .ot em{font-style:normal;font-size:12px;font-weight:700;color:#e8c77a;margin-top:4px}
+.offer .oi{display:flex;align-items:center;gap:6px;padding:10px 12px;background:rgba(255,255,255,.06)}
+.offer .oi img{width:86px;height:86px;object-fit:cover;border-radius:12px;background:#f4f2ee}
+@media(max-width:800px){.offers{grid-template-columns:1fr;gap:10px;padding:12px 12px 2px}.offer{min-height:118px}.offer .oi img{width:62px;height:62px}.offer .oi img:nth-child(3){display:none}.offer .ot{padding:12px 14px}}
+.offer{outline:3px solid transparent;outline-offset:-3px}.offer.on{outline-color:#e8c77a}
