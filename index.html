@@ -412,7 +412,7 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
   </div>
 </div>
 
-<script src="assets/config.js?v=20261208a"></script>
+<script src="assets/config.js?v=20261209b"></script>
 <script>
 (function(){
 var C=window.JAYDEN||{},$=function(i){return document.getElementById(i)};
@@ -434,20 +434,20 @@ function goTo(id){if(location.hash&&location.hash!=='#'){history.pushState('',do
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();goTo(b.dataset.go)}});
 
 /* ---------- HERO: current banners ---------- */
-var BN=[['michaelkors','mk2','MICHAEL KORS · با خرید دو محصول ۲۰٪ تخفیف بیشتر روی قیمت حراج'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja','VEJA · تا ۵۰٪ تخفیف'],['ralphlauren','rl','RALPH LAUREN · ۴۸٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei','JW PEI · ۵۰٪ تخفیف'],['nike','nike','NIKE · تا ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
+var BN=[['michaelkors','mk2','MICHAEL KORS · با خرید دو محصول ۲۰٪ تخفیف بیشتر روی قیمت حراج'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja2','VEJA · تا ۳۰٪ تخفیف'],['ralphlauren','rl2','RALPH LAUREN · ۴۸٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei2','JW PEI · ۵۰٪ تخفیف'],['nike','nike','NIKE · تا ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
 (function(){var box=$('hr');if(!BN.length){box.parentNode.hidden=true;return}
   var h='<div class="hr-bars">'+BN.map(function(){return '<i><b></b></i>'}).join('')+'</div>';
   BN.forEach(function(x,k){var b=byS[x[0]],s=b.secs[0],g=b.group&&b.group[s];
     h+='<a class="bn-s'+(k?'':' on')+'" href="brand.html?b='+x[0]+'&s='+s+(g?'&g='+g:'')+'" aria-label="'+x[2]+'"'+(k?' tabindex="-1"':'')+'><picture><source media="(max-width:700px)" srcset="img/bnr/'+x[1]+'-m.webp"><img src="img/bnr/'+x[1]+'.webp" alt="'+x[2]+'" width="1600" height="667"'+(k?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'});
   h+='<div class="hr-nv"><button id="hrn" aria-label="بنر بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="hrc"></span><button id="hrp" aria-label="بنر قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>';
   box.innerHTML=h;
-  var S=box.querySelectorAll('.bn-s'),B=box.querySelectorAll('.hr-bars b'),i=0,t,t0,D=4500,paused=false;
+  var S=box.querySelectorAll('.bn-s'),B=box.querySelectorAll('.hr-bars b'),i=0,t,t0,D=2500,paused=false;
   function go(n){S[i].classList.remove('on');S[i].tabIndex=-1;i=(n+S.length)%S.length;S[i].classList.add('on');S[i].tabIndex=0;
     [].forEach.call(B,function(b,k){b.style.width=k<i?'100%':'0'});$('hrc').textContent=fd(i+1)+' / '+fd(S.length);
     cancelAnimationFrame(t);if(RM||S.length<2){B[i].style.width='100%';return}t0=performance.now();
     (function tk(n){if(paused){t0=n-(parseFloat(B[i].style.width)||0)/100*D;t=requestAnimationFrame(tk);return}var p=Math.min(1,(n-t0)/D);B[i].style.width=p*100+'%';if(p>=1){go(i+1);return}t=requestAnimationFrame(tk)})(t0)}
   $('hrn').onclick=function(){go(i+1)};$('hrp').onclick=function(){go(i-1)};
-  box.addEventListener('mouseenter',function(){paused=true});box.addEventListener('mouseleave',function(){paused=false});
+  
   var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
   go(0)})();
 
