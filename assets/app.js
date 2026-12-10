@@ -114,7 +114,11 @@
     var r2 = el('div', 'c-r'); r2.appendChild($('count')); r2.appendChild(SO); co.appendChild(r2);
     var so = SO.querySelector('option[value=""]'); if (so) so.textContent = 'انتخاب جایدن';
     co.appendChild(el('div', 'c-note', 'قیمت خرید دو محصول روی کارت‌ها مشخص است. تأیید قیمت و موجودی از طریق دایرکت یا واتساپ.'));
-    co.appendChild($('fact')); co.appendChild($('fpanel'));
+    var stk = el('div', 'c-stk'); stk.appendChild(t2); stk.appendChild($('fact')); stk.appendChild($('fpanel'));
+    co.insertBefore(stk, r2);
+    co.appendChild(L);
+    var setH = function () { document.documentElement.style.setProperty('--sth', $('stick').getBoundingClientRect().height + 'px'); };
+    setH(); window.addEventListener('resize', setH); window.addEventListener('scroll', function () { setH(); stk.classList.toggle('stuck', stk.getBoundingClientRect().top <= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sth')) + 1); }, { passive: true });
     $('fpanel').insertBefore($('ftyph'), $('fpanel').firstChild); $('ftyph').style.display = 'none';
     (DATA.groups || []).forEach(function (g) { if (g.btn) g.btn.innerHTML = '<span class="gt"></span>', g.btn.querySelector('.gt').textContent = g.fa; });
   }

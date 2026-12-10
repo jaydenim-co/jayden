@@ -655,3 +655,12 @@ body.v2 .sets{margin:0 auto 10px}
 body.v2 .setsbox{max-width:1240px;margin:0 auto;padding:12px 14px 0}
 .v2c .bn{white-space:nowrap}
 @media(max-width:600px){.v2c .bn{font-size:9px;letter-spacing:.1em}.v2c .dots2 i{width:13px;height:13px}.v2c .dots2 i:nth-of-type(4){display:none}.v2c .t2{font-size:14px}.v2c .p2 b{font-size:14.5px}.v2c .b22{font-size:11px}}
+
+body.v2 .coll{max-width:none;padding-left:0;padding-right:0}
+body.v2 .coll>*:not(#list):not(.c-stk){max-width:1240px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}
+body.v2 .c-h{display:flex}
+.c-stk{position:sticky;top:var(--sth,64px);z-index:15;background:#fff;padding:0 16px 10px;max-height:calc(100vh - var(--sth,64px));overflow-y:auto}
+.c-stk>*{max-width:1208px;margin-left:auto;margin-right:auto}
+.c-stk.stuck{box-shadow:0 6px 14px rgba(0,0,0,.07)}
+body.v2 .c-stk .tools2{padding-top:12px}
+body.v2 .chips2{margin-left:auto;margin-right:auto}
