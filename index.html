@@ -82,6 +82,15 @@ img{display:block;max-width:100%}
 @media(max-width:860px){.nv{display:none}.ib{display:grid}.hd-in{gap:6px;padding:8px 10px}.logo{margin:0 auto;align-items:center}.logo b{font-size:28px}.sbx{display:none;position:absolute;top:100%;left:0;right:0;width:auto;background:var(--bg);padding:8px 16px 12px;border-bottom:1px solid var(--ln)}.sbx.on{display:block}}
 
 /* search results */
+.gs-br{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.gs-bh{font-size:11.5px;color:var(--mut);padding:2px 6px}
+.gs-b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);text-decoration:none;color:inherit}
+.gs-b:hover,.gs-b.on{border-color:#111;background:#faf7f2}
+.gs-b .lt,.gs-b .gs-bn{font-size:15px;direction:ltr}
+.gs-b .gs-bn{font-weight:800;letter-spacing:.06em}
+.gs-b small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.gs-b em{font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;color:var(--ac)}
+.gs-it.on{outline:2px solid #111}
 .gres{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:0 20px 50px rgba(40,20,5,.14);max-height:70vh;overflow:auto;padding:10px;z-index:45}
 @media(min-width:861px){.gres{width:min(640px,80vw);right:auto}}
 .gs-msg,.gs-cnt{font-size:13px;color:var(--mut);padding:6px 6px 10px}
@@ -585,19 +594,36 @@ addEventListener('hashchange',show);show();
   var SYN={'مشکی':['black','noir','blk'],'سیاه':['black'],'سفید':['white','wht','blanc'],'کرم':['cream','vanilla','bone','ivory','crm'],'قهوه‌ای':['brown','chocolate','luggage','camel','brn'],'قهوه ای':['brown'],'قرمز':['red','maroon'],'زرشکی':['maroon','burgundy','bordeaux'],'صورتی':['pink','rose','blush'],'آبی':['blue','navy'],'سرمه‌ای':['navy','midnight'],'سبز':['green','olive','loden'],'طوسی':['grey','gray'],'خاکستری':['grey','gray'],'طلایی':['gold'],'نقره‌ای':['silver'],'بژ':['beige','camel','tan'],
     'کیف':['bag','tote','satchel','crossbody','backpack'],'کوله':['backpack'],'کیف پول':['wallet'],'کفش':['shoe','sneaker','trainer','boot','loafer','pump','flat','cloud'],'کتونی':['sneaker','trainer','cloud'],'اسنیکر':['sneaker'],'بوت':['boot'],'نیم بوت':['boot'],'کاپشن':['jacket','puffer','down'],'پافر':['puffer'],'پالتو':['coat'],'جلیقه':['vest'],'هودی':['hoodie'],'تیشرت':['t shirt','tee'],'شلوار':['pants','jeans','legging'],'ساعت':['watch'],'عینک':['sunglasses','glasses'],'عطر':['perfume','parfum','fragrance'],'ریش تراش':['shaver','razor'],'ریش‌تراش':['shaver','razor'],'شیور':['shaver'],'اتو مو':['airstrait','straightener'],'سشوار':['dryer','airwrap'],'دایسون':['dyson'],'مایکل کورس':['michael kors'],'کوچ':['coach'],'رالف لورن':['ralph lauren'],'رف لارن':['ralph lauren'],'وجا':['veja']};
   function norm(s){return s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[^0-9a-z؀-ۿ‌]+/g,' ').trim()}
-  function run(){var v=norm(q.value);if(v.length<2){box.hidden=true;box.innerHTML='';return}
-    box.hidden=false;if(!IDX)box.innerHTML='<div class="gs-msg">در حال جستجو…</div>';
+  var AL={michaelkors:['مایکل کورس','مایکل','کورس','mk','michael kors'],coach:['کوچ','کوچ'],ralphlauren:['رالف لورن','رالف','رف لارن','رالف لارن','پولو','polo'],nike:['نایک','نایکی','جردن','jordan'],veja:['وجا','وژا'],karllagerfeld:['کارل لاگرفلد','کارل','karl'],jwpei:['جی دبلیو پی','jw pei'],chiaraferragni:['کیارا فرانی','کیارا فراگنی','کیارا فرگنی','کیارا','فرانی','فراگنی','chiara','ferragni'],dyson:['دایسون','دای سون'],moonswatch:['مون سواچ','مونسواچ','اومگا','امگا','سواچ','omega','swatch','moonswatch'],blancpain:['بلانپین','بلنپین','سواچ','swatch'],gymshark:['جیم شارک','جیمشارک'],lululemon:['لولولمون','لولو لمون'],sephora:['سفورا'],ecco:['اکو'],gap:['گپ'],clarins:['کلارنس','کلرنس'],guess:['گس'],toryburch:['توری برچ','توری'],calvinklein:['کلوین کلاین','کلوین','ck'],on:['آن رانینگ','on running','آن کلاد','cloud'],esteelauder:['استی لادر','استی لاودر','estee lauder'],sunglasses:['عینک','عینک آفتابی'],eyewear:['عینک','ری بن','ریبن','rayban','ray ban','اوکلی','oakley'],luxwatch:['ساعت','گوچی','ورساچ','gucci','versace'],brandwatch:['ساعت','ساعت مایکل کورس'],watches:['ساعت'],strollers:['کالسکه','کریر'],avent:['اونت','شیشه شیر'],momcozy:['مام کوزی','شیردوش'],next:['نکست','لباس بچه'],flikflak:['فلیک فلک','ساعت بچه'],shavers:['ریش تراش','ریش‌تراش','شیور'],stock:['موجود','تحویل فوری'],emporioarmani:['آرمانی','امپوریو آرمانی','armani']};
+  function bLink(b){var s=b.secs[0],g=s&&b.group&&b.group[s];return 'brand.html?b='+b.slug+(s?'&s='+s+(g?'&g='+g:''):'')}
+  function brandHits(v){var out=[];BR.forEach(function(b){if(b.soon||b.deal)return;var names=[b.name,b.slug,b.fa,b.tag].concat(AL[b.slug]||[]).filter(Boolean).map(norm),sc=0;
+      names.forEach(function(n,i){var w=(i<2?3:2);if(n===v)sc=Math.max(sc,10);else if(n.indexOf(v)===0)sc=Math.max(sc,6+w);else if((' '+n).indexOf(' '+v)>=0)sc=Math.max(sc,4+w);else if(v.length>=3&&n.length>=3&&(v+' ').indexOf(n+' ')===0)sc=Math.max(sc,5)});
+      if(sc)out.push([sc,b])});return out.sort(function(a,b){return b[0]-a[0]}).slice(0,4).map(function(x){return x[1]})}
+  var SEL=-1;function items(){return [].slice.call(box.querySelectorAll('.gs-b,.gs-it'))}
+  function mark(){items().forEach(function(a,i){a.classList.toggle('on',i===SEL);if(i===SEL)a.scrollIntoView({block:'nearest'})})}
+  function brandHTML(bh){if(!bh.length)return '';return '<div class="gs-br"><div class="gs-bh">برندها</div>'+bh.map(function(b){var lg=logo(b);return '<a class="gs-b" href="'+bLink(b)+'"><span>'+(lg?'<span class="gs-bl">'+lg+'</span>':'<b class="gs-bn">'+esc(b.name)+'</b>')+'<small>'+esc(b.sub||'')+'</small></span><em>مشاهدهٔ برند ‹</em></a>'}).join('')+'</div>'}
+  function run(){var v=norm(q.value);SEL=-1;if(v.length<2){box.hidden=true;box.innerHTML='';return}
+    var BH=brandHits(v),bhtml=brandHTML(BH);
+    box.hidden=false;if(!IDX)box.innerHTML=bhtml+'<div class="gs-msg">در حال جستجو…</div>';
     load().then(function(){if(norm(q.value)!==v)return;var vv=v,tk=[];
       Object.keys(SYN).sort(function(a,b){return b.length-a.length}).forEach(function(k){if(k.indexOf(' ')>0&&vv.indexOf(k)>=0){tk.push([k].concat(SYN[k].map(function(x){return ' '+x})));vv=vv.replace(k,' ')}});
       vv.split(/\s+/).filter(Boolean).forEach(function(t){tk.push([t].concat((SYN[t]||[]).map(function(x){return ' '+x})))});
       var res=IDX.filter(function(e){return tk.every(function(al){return al.some(function(t){return e.h.indexOf(t)>=0})})});
+      if(!res.length&&BH.length){var bs={};BH.forEach(function(b){bs[b.slug]=1});res=IDX.filter(function(e){return bs[e.b.slug]})}
       res.sort(function(a,b){return (a.p.oos?1:0)-(b.p.oos?1:0)});
-      if(!res.length){box.innerHTML='<div class="gs-msg">محصولی پیدا نشد. اسم برند یا مدل را امتحان کن.</div>';return}
-      var n=res.length;res=res.slice(0,40);box.innerHTML='<div class="gs-cnt">'+fa(n)+' نتیجه'+(n>40?' · ۴۰ مورد اول':'')+'</div><div class="gs-grid"></div>';var gr=box.querySelector('.gs-grid');
+      if(!res.length){box.innerHTML=bhtml+(BH.length?'':'<div class="gs-msg">محصولی پیدا نشد. اسم برند یا مدل را امتحان کن.</div>');return}
+      var n=res.length;res=res.slice(0,40);box.innerHTML=bhtml+'<div class="gs-cnt">'+fa(n)+' محصول'+(n>40?' · ۴۰ مورد اول':'')+'</div><div class="gs-grid"></div>';var gr=box.querySelector('.gs-grid');
       res.forEach(function(e){var a=document.createElement('a');a.className='gs-it';a.href='brand.html?b='+e.b.slug+'&s='+e.sec+(e.g?'&g='+e.g:'')+'#p='+encodeURIComponent(e.p.k);
         a.innerHTML='<span class="gs-ph"><img loading="lazy" alt=""></span><span class="gs-tx"><small></small><b></b><em></em></span>';
         a.querySelector('img').src=e.p.i[0];a.querySelector('small').textContent=e.p.br||e.b.name;a.querySelector('b').textContent=e.p.b+(e.p.c&&!/[۰-۹]+ رنگ/.test(e.p.c)?' · '+e.p.c:'');
         a.querySelector('em').textContent=e.p.oos?'ناموجود':e.p.ask?'استعلام بگیرید':fa(e.p.f)+' تومان';gr.appendChild(a)})})}
+  q.addEventListener('keydown',function(e){var L=items();
+    if(e.key==='ArrowDown'&&L.length){e.preventDefault();SEL=Math.min(SEL+1,L.length-1);mark()}
+    else if(e.key==='ArrowUp'&&L.length){e.preventDefault();SEL=Math.max(SEL-1,0);mark()}
+    else if(e.key==='Enter'){e.preventDefault();var v=norm(q.value);if(v.length<2)return;var a=L[SEL];if(a){location.href=a.href;return}
+      var bh=brandHits(v);if(bh.length){location.href=bLink(bh[0]);return}
+      var f=box.querySelector('.gs-it');if(f)location.href=f.href;else{clearTimeout(tm);run()}}
+    else if(e.key==='Escape'){box.hidden=true}});
   q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,200)});q.addEventListener('focus',load,{once:true});
   document.addEventListener('click',function(e){if(!$('sbx').contains(e.target)&&e.target!==$('srb')&&!$('srb').contains(e.target))box.hidden=true});
   q.addEventListener('focus',function(){if(box.innerHTML)box.hidden=false})})();
