@@ -82,7 +82,7 @@
       g.btn = b; tabs.appendChild(b);
     });
     tabLabels();
-    if (BR.ui === 'v2') v2Layout();
+    if (BR.ui !== 'v1' && !DEAL) v2Layout();
     var m = location.hash.match(/p=([^&]+)/), hp = m && byCode[decodeURIComponent(m[1])];
     var qg = (location.search.match(/[?&]g=([a-z]+)/) || [])[1], okg = d.groups && d.groups.some(function (x) { return x.id === qg; });
     if (hp && d.lines && lnOf(hp._c) !== line) { line = lnOf(hp._c); lineUI(); tabLabels(); }
@@ -108,14 +108,16 @@
     var hd = el('div', 'c-h'); hd.innerHTML = '<div class="c-t"><small>EXPLORE THE COLLECTION</small><h2></h2></div>';
     hd.querySelector('h2').textContent = 'کالکشن ' + (BR.fa || BR.name || DATA.brand);
     hd.appendChild($('tabs')); co.appendChild(hd);
-    co.appendChild($('chips2'));
+    var useCat = !DATA.types;
+    if (useCat) { co.appendChild($('chips')); $('chips').classList.add('ctabs'); $('chips2').style.display = 'none'; document.body.classList.add('v2cat'); } else co.appendChild($('chips2'));
     var t2 = document.querySelector('.tools2'); t2.insertBefore($('fbtn'), t2.firstChild); co.appendChild(t2);
     var SO = $('sort');
     var r2 = el('div', 'c-r'); r2.appendChild($('count')); co.appendChild(r2);
     var sw = el('label', 'sortw'); sw.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>'; sw.appendChild(SO); t2.appendChild(sw);
     var so = SO.querySelector('option[value=""]'); if (so) so.textContent = 'مرتب‌سازی';
     [].forEach.call(SO.options, function (o) { if (o.value === 'asc') o.textContent = 'ارزان‌ترین'; if (o.value === 'desc') o.textContent = 'گران‌ترین'; });
-    co.appendChild(el('div', 'c-note', 'قیمت خرید دو محصول روی کارت‌ها مشخص است. تأیید قیمت و موجودی از طریق دایرکت یا واتساپ.'));
+    var hasB2 = DATA.cats.some(function (c) { return c.items.some(function (p) { return p.b2; }); });
+    co.appendChild(el('div', 'c-note', (hasB2 ? 'قیمت خرید دو محصول روی کارت‌ها مشخص است. ' : '') + 'تأیید قیمت و موجودی از طریق دایرکت یا واتساپ.'));
     var stk = el('div', 'c-stk'); stk.appendChild(t2); stk.appendChild($('fact')); stk.appendChild($('fpanel'));
     co.insertBefore(stk, r2);
     co.appendChild(L);
@@ -403,10 +405,17 @@
       p = q; a.querySelector('img').src = q.i[0];
       var off = a.querySelector('.off'); off.textContent = q.d > 0 ? '-' + fn(q.d) + '٪' : ''; off.style.display = q.d > 0 ? '' : 'none';
       a.querySelector('.t2').textContent = (q.x || q.b).split(' · ')[0];
-      a.querySelector('.m2').textContent = [q.b.split(' ').slice(0, 2).join(' '), q.c].filter(Boolean).join(' · ');
-      a.querySelector('.p2 b').innerHTML = q.ask ? 'استعلام بگیرید' : fa(q.f) + ' <small>تومان</small>';
+      a.querySelector('.m2').textContent = (q.x ? [q.b.split(' ').slice(0, 2).join(' '), q.c] : [q.c]).filter(Boolean).join(' · ');
+      a.querySelector('.bn').textContent = q.br || BR.name || DATA.brand || '';
+      a.querySelector('.p2 b').innerHTML = q.ask ? 'استعلام بگیرید' : (q.zp ? '<small>از</small> ' : '') + fa(q.f) + ' <small>تومان</small>';
       a.querySelector('.p2 s').textContent = q.o ? fa(q.o) : '';
-      a.querySelector('.b22').innerHTML = q.b2 ? 'با خرید دو محصول <b></b> <small>تومان</small>' : ''; if (q.b2) a.querySelector('.b22 b').textContent = fa(q.b2);
+      var bb = a.querySelector('.b22'); bb.innerHTML = '';
+      if (q.b2) { bb.innerHTML = (q.b2w ? 'با خرید دو محصول' : 'با خرید ۲ جفت، هر جفت') + ' <b></b> <small>تومان</small>'; bb.querySelector('b').textContent = fa(q.b2); }
+      else if (q.f25) { bb.innerHTML = '۲۵٪ تخفیف اضافه: <b></b> <small>تومان</small>'; bb.querySelector('b').textContent = fa(q.f25); }
+      else if (q.x25) bb.textContent = 'منتخب ۲۵٪ تخفیف اضافه';
+      else if (q.inc) bb.textContent = q.inc;
+      a.classList.toggle('oos', !!q.oos); var ob = a.querySelector('.oosb'); if (q.oos && !ob) a.querySelector('.ph').appendChild(el('span', 'oosb', 'ناموجود')); if (!q.oos && ob) ob.remove();
+      var pb = a.querySelector('.pzb'); if (q.pz && !pb) a.querySelector('.ph').appendChild(el('span', 'pzb', '✍️ حک اسم روی بند'));
       a.querySelector('.tap').setAttribute('aria-label', q.b + ' ' + q.c);
       [].forEach.call(a.querySelectorAll('.dots2 i'), function (d) { d.classList.toggle('on', d._p === q); });
     }
