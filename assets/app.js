@@ -399,7 +399,7 @@
   function card2(p0) {
     var vs = p0._v || [p0], p = p0;
     var a = el('div', 'card v2c');
-    a.innerHTML = '<button type="button" class="tap"><div class="ph"><img loading="lazy" decoding="async" alt=""><span class="off"></span></div></button><div class="i2"><div class="r1"><span class="dots2"></span><span class="bn"></span></div><div class="t2"></div><div class="m2"></div><div class="p2"><b></b><s></s></div><div class="b22"></div></div>';
+    a.innerHTML = '<button type="button" class="tap"><div class="ph"><img loading="lazy" decoding="async" alt=""><span class="off"></span></div></button><div class="i2"><div class="r1"><span class="dots2"></span><span class="bn"></span></div><div class="t2"></div><div class="m2"></div><div class="p2"><b></b><s></s></div><div class="b22"></div><div class="oa2"></div></div>';
     a.querySelector('.bn').textContent = BR.name || DATA.brand || '';
     function show(q) {
       p = q; a.querySelector('img').src = q.i[0];
@@ -416,6 +416,8 @@
       else if (q.inc) bb.textContent = q.inc;
       a.classList.toggle('oos', !!q.oos); var ob = a.querySelector('.oosb'); if (q.oos && !ob) a.querySelector('.ph').appendChild(el('span', 'oosb', 'ناموجود')); if (!q.oos && ob) ob.remove();
       var pb = a.querySelector('.pzb'); if (q.pz && !pb) a.querySelector('.ph').appendChild(el('span', 'pzb', '✍️ حک اسم روی بند'));
+      var oa = a.querySelector('.oa2'); oa.innerHTML = '';
+      if (!q.oos) { [['ig', 'دایرکت', igFor(q), ICON_IG], ['wa', 'واتساپ', C.whatsapp, ICON_WA]].forEach(function (x) { var l = orderLink(x[0], x[1], x[2], x[3], q); if (q.zp) l.onclick = function (e) { e.preventDefault(); openP(q); }; oa.appendChild(l); }); }
       a.querySelector('.tap').setAttribute('aria-label', q.b + ' ' + q.c);
       [].forEach.call(a.querySelectorAll('.dots2 i'), function (d) { d.classList.toggle('on', d._p === q); });
     }
