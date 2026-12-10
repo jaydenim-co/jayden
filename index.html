@@ -223,6 +223,7 @@ img{display:block;max-width:100%}
 .lt-rl{font-family:BfCormorant,serif;font-weight:600;letter-spacing:.14em}
 .lt-veja{font-family:BfMont,sans-serif;font-weight:800;letter-spacing:.16em}
 .lt-karl{font-family:BfArchivoBlack,sans-serif;letter-spacing:.02em;font-size:.9em}
+.lt-cf{font-family:BfArchivo,sans-serif;font-weight:800;letter-spacing:.12em}
 .lt-jwpei{font-family:BfArchivo,sans-serif;font-weight:700;letter-spacing:.06em}
 .lt-gym{font-family:BfPoppins,sans-serif;font-weight:700;letter-spacing:.08em;font-size:.88em}
 .lt-lulu{font-family:BfJost,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:lowercase}
@@ -423,7 +424,7 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
   </div>
 </div>
 
-<script src="assets/config.js?v=20261210e"></script>
+<script src="assets/config.js?v=20261210f"></script>
 <script>
 (function(){
 var C=window.JAYDEN||{},$=function(i){return document.getElementById(i)};
@@ -521,7 +522,7 @@ fetch('data/picks.json',{cache:'no-cache'}).then(function(r){return r.json()}).t
 [].forEach.call(document.querySelectorAll('[data-sc]'),function(b){b.onclick=function(){var r=$('pkrow');r.scrollBy({left:-b.dataset.sc*r.clientWidth*.8,behavior:'smooth'})}});
 
 /* ---------- BRAND LOGOTYPES ---------- */
-var LT={nike:'nike',coach:'coach',michaelkors:'mk',ralphlauren:'rl',veja:'veja',karllagerfeld:'karl',jwpei:'jwpei',gymshark:'gym','gymshark-men':'gym','gymshark-women':'gym',lululemon:'lulu',sephora:'sephora',dyson:'dyson',ecco:'ecco',gap:'gap',clarins:'clarins',moonswatch:'omega',blancpain:'blanc',flikflak:'swatch',toryburch:'tory',sunglasses:'lux',eyewear:'lux',guess:'guess',brandwatch:'mk',luxwatch:'lux',on:'on',calvinklein:'ck',esteelauder:'el',shavers:'shav',emporioarmani:'ck'};
+var LT={nike:'nike',coach:'coach',michaelkors:'mk',ralphlauren:'rl',veja:'veja',karllagerfeld:'karl',jwpei:'jwpei',chiaraferragni:'cf',gymshark:'gym','gymshark-men':'gym','gymshark-women':'gym',lululemon:'lulu',sephora:'sephora',dyson:'dyson',ecco:'ecco',gap:'gap',clarins:'clarins',moonswatch:'omega',blancpain:'blanc',flikflak:'swatch',toryburch:'tory',sunglasses:'lux',eyewear:'lux',guess:'guess',brandwatch:'mk',luxwatch:'lux',on:'on',calvinklein:'ck',esteelauder:'el',shavers:'shav',emporioarmani:'ck'};
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function logo(b){var c=LT[b.slug],n=b.name;if(!c||!/^[\x00-\x7F×é·\s]+$/.test(n))return null;
   var parts=n.split(/\s*×\s*/);
