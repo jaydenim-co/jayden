@@ -346,7 +346,7 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
     <section class="rv" id="revs" aria-label="رضایت مشتریان">
       <div class="rv-h"><div><span class="eb">HAPPY CUSTOMERS</span><h2>رضایت مشتریان جایدن</h2></div><div class="rv-n"><b id="rvn0"></b><small id="rvn1"></small></div></div>
       <div class="rv-row" id="rvrow"></div>
-      <div class="rv-more"><button id="rvall">مشاهدهٔ همهٔ رضایت‌ها</button><a href="https://www.instagram.com/jaydenim.co/" target="_blank" rel="noopener">هایلایت‌های اینستاگرام</a></div>
+      <div class="rv-more"><a class="rvgo" href="#revs2" id="rvmore">مشاهدهٔ رضایت‌های بیشتر ↓</a><a href="https://www.instagram.com/jaydenim.co/" target="_blank" rel="noopener">هایلایت‌های اینستاگرام</a></div>
     </section>
 
     <section id="cats" aria-label="دسته‌بندی‌ها">
@@ -381,6 +381,11 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
           <div><b>۳</b><span>قیمت نهایی به تومان را بگیر و سفارشت را ثبت کن</span></div>
         </div>
       </div>
+    </section>
+    <section class="rv rv2" id="revs2" aria-label="رضایت‌های بیشتر مشتریان">
+      <div class="rv-h"><div><span class="eb">MORE HAPPY CUSTOMERS</span><h2>رضایت‌های بیشتر</h2></div></div>
+      <div class="rv-grid" id="rvgrid"></div>
+      <div class="rv-more"><button id="rvall">مشاهدهٔ همهٔ رضایت‌ها</button></div>
     </section>
   </main>
 </div>
@@ -601,6 +606,6 @@ addEventListener('hashchange',show);show();
 <script data-goatcounter="https://jaydenim-co.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <div class="rvg" id="rvg" hidden><div class="rvg-h"><b>رضایت مشتریان جایدن</b><button id="rvgx" aria-label="بستن">×</button></div><div class="rvg-y" id="rvgy"></div><div class="rvg-l" id="rvgl"></div></div>
 <div class="rvb" id="rvb" role="dialog" aria-modal="true" aria-label="رضایت مشتری" hidden><button class="rvx" id="rvx" aria-label="بستن">×</button><button class="rvnx" id="rvnx" aria-label="بعدی">‹</button><figure><img id="rvi" alt="رضایت مشتری جایدن"><figcaption id="rvd"></figcaption></figure><button class="rvp" id="rvp" aria-label="قبلی">›</button><span id="rvc"></span></div>
-<script src="assets/reviews.js?v=2" defer></script>
+<script src="assets/reviews.js?v=3" defer></script>
 </body>
 </html>
