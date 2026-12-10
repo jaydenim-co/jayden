@@ -8,6 +8,7 @@
     '.rvg-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.rvg-l h3{grid-column:1/-1;font-size:14px;margin:10px 0 0;color:#555}' +
     '.rvb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center}.rvb[hidden]{display:none}.rvb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}.rvb img{max-height:86vh;max-width:94vw;border-radius:12px}.rvb figcaption{color:#fff;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);padding:4px 12px;border-radius:999px}' +
     '.rvb>button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:26px;cursor:pointer;line-height:1;z-index:2}.rvx{top:14px;right:14px}.rvnx{left:10px;top:50%}.rvp{right:10px;top:50%}.rvb>span{position:absolute;top:24px;left:50%;transform:translateX(-50%);direction:ltr;color:#fff;font-size:12px;opacity:.75}' +
+    '.rvmt{background:#111;color:#fff;grid-row:span 2;aspect-ratio:auto}.rvmt span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:22px;font-weight:900}.rvmt small{font-size:12px;font-weight:600;opacity:.8}.rvmt em{font-style:normal;font-size:12px;margin-top:8px;background:#d0101e;padding:5px 10px;border-radius:999px}' +
     '.brv{max-width:1240px;margin:0 auto;padding:16px 14px 6px}.brv .rv-h h2{font-size:19px}' +
     '@media(max-width:700px){.rv-row{grid-auto-columns:98px}.rv-h h2{font-size:18px}.rv-n b{font-size:21px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -34,8 +35,10 @@
     var all = D.items; wire();
     var row = $('rvrow');
     if (row) {
+      if (location.hash === '#reviews') setTimeout(function () { $('rvall').click(); }, 0);
       $('rvn0').textContent = '+' + fa(D.n); $('rvn1').textContent = 'رضایت ثبت‌شده از ' + fa(D.from) + ' تا امروز';
-      all.slice(0, 40).forEach(function (x, i) { row.appendChild(tile(x, i, all)); });
+      all.slice(0, 50).forEach(function (x, i) { row.appendChild(tile(x, i, all)); });
+      var mt = document.createElement('button'); mt.className = 'rvt rvmt'; mt.innerHTML = '<span>+' + fa(all.length - 50) + '<small>رضایت دیگر</small><em>مشاهدهٔ بیشتر ›</em></span>'; mt.onclick = function () { $('rvall').click(); }; row.appendChild(mt);
       var g = $('rvg');
       $('rvall').onclick = function () {
         var ys = []; all.forEach(function (x) { if (ys.indexOf(x.y) < 0) ys.push(x.y); });
