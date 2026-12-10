@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var slug = new URLSearchParams(location.search).get('b') || 'jwpei';
   var DATA, cat = null, colf = null, pmin = null, pmax = null, query = '', shown = 0, pool = [], byCode = {}, byGroup = {};
-  var PAGE = 40, io;
+  var PAGE = 40, io, V2 = false;
   var DMIN = (C.deal && C.deal.min) || 25000000, CART = [], DEAL = false;
 
   var ICON_WA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>';
@@ -82,12 +82,13 @@
       g.btn = b; tabs.appendChild(b);
     });
     tabLabels();
+    if (BR.ui === 'v2') v2Layout();
     var m = location.hash.match(/p=([^&]+)/), hp = m && byCode[decodeURIComponent(m[1])];
     var qg = (location.search.match(/[?&]g=([a-z]+)/) || [])[1], okg = d.groups && d.groups.some(function (x) { return x.id === qg; });
     if (hp && d.lines && lnOf(hp._c) !== line) { line = lnOf(hp._c); lineUI(); tabLabels(); }
     setGroup(hp && hp._c.g ? hp._c.g : (d.groups ? (okg ? qg : d.groups[0].id) : ''));
     if (hp) openP(hp, true);
-  }).catch(function () { $('list').innerHTML = '<div class="empty">اینترنت ضعیف است و کاتالوگ بارگذاری نشد.<br><button type="button" class="retry" onclick="location.reload()">تلاش دوباره</button></div>'; try { clarity('event', 'load_fail'); } catch (e) {} });
+  }).catch(function (e) { try { console.error(e); } catch (x) {} $('list').innerHTML = '<div class="empty">اینترنت ضعیف است و کاتالوگ بارگذاری نشد.<br><button type="button" class="retry" onclick="location.reload()">تلاش دوباره</button></div>'; try { clarity('event', 'load_fail'); } catch (e) {} });
 
   var line = null;
   function lnOf(c) { return c.ln || (DATA.lines ? DATA.lines[0].id : null); }
@@ -99,10 +100,29 @@
     k: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="7"/><path d="M15 44v-9a9 9 0 0 1 18 0v9"/></svg>'
   };
   function gIcon(g) { var id = g.id, t = g.fa || ''; var k = /^(w|f|women|female)$/.test(id) || /زن|دختر|بانو/.test(t) ? 'f' : (/^(m|men|male)$/.test(id) || /مرد|پسر|آقا/.test(t) ? 'm' : 'k'); return '<span class="gi">' + GI[k] + '</span>'; }
+  function v2Layout() {
+    V2 = true; document.body.classList.add('v2');
+    var L = $('list'), co = el('section', 'coll'); co.id = 'coll';
+    var sb = el('div', 'setsbox'); sb.id = 'setsbox';
+    L.parentNode.insertBefore(sb, L); L.parentNode.insertBefore(co, L);
+    var hd = el('div', 'c-h'); hd.innerHTML = '<div class="c-t"><small>EXPLORE THE COLLECTION</small><h2></h2></div>';
+    hd.querySelector('h2').textContent = 'کالکشن ' + (BR.fa || BR.name || DATA.brand);
+    hd.appendChild($('tabs')); co.appendChild(hd);
+    co.appendChild($('chips2'));
+    var t2 = document.querySelector('.tools2'); t2.insertBefore($('fbtn'), t2.firstChild); co.appendChild(t2);
+    var SO = $('sort');
+    var r2 = el('div', 'c-r'); r2.appendChild($('count')); r2.appendChild(SO); co.appendChild(r2);
+    var so = SO.querySelector('option[value=""]'); if (so) so.textContent = 'انتخاب جایدن';
+    co.appendChild(el('div', 'c-note', 'قیمت خرید دو محصول روی کارت‌ها مشخص است. تأیید قیمت و موجودی از طریق دایرکت یا واتساپ.'));
+    co.appendChild($('fact')); co.appendChild($('fpanel'));
+    $('fpanel').insertBefore($('ftyph'), $('fpanel').firstChild); $('ftyph').style.display = 'none';
+    (DATA.groups || []).forEach(function (g) { if (g.btn) g.btn.innerHTML = '<span class="gt"></span>', g.btn.querySelector('.gt').textContent = g.fa; });
+  }
   function tabLabels() {
     (DATA.groups || []).forEach(function (g) {
       if (!g.btn) return;
       var n = DATA.cats.filter(function (c) { return c.g === g.id && (!line || lnOf(c) === line); }).reduce(function (s, c) { return s + c.items.length; }, 0);
+      if (V2) { g.btn.textContent = g.fa; return; }
       g.btn.innerHTML = gIcon(g) + '<span class="gt"></span><small class="gn"></small>'; g.btn.querySelector('.gt').textContent = g.fa; g.btn.querySelector('.gn').textContent = fn(n) + ' محصول';
     });
   }
@@ -168,13 +188,13 @@
     if (colf) { var cx = CF.filter(function (x) { return x[0] === colf; })[0]; tags.push(['رنگ ' + cx[1], function () { colf = null; render(); }]); }
     if (pmin != null || pmax != null) tags.push([(pmin != null ? 'از ' + pfmt(pmin) + ' ' : '') + (pmax != null ? 'تا ' + pfmt(pmax) : ''), function () { pmin = pmax = null; render(); }]);
     B.hidden = !tags.length; B.textContent = fn(tags.length);
-    var pc = [].slice.call($('chips').children).slice(1); var isPB = pc.length && pc.every(function (x) { return /میلیون|هزار|تومان/.test(x.textContent); }); $('chips').style.display = isPB ? 'none' : ''; $('fcath').style.display = (isPB || !pc.length) ? 'none' : ''; var t2 = $('chips2').style.display !== 'none' && $('chips2').children.length > 1; $('ftyph').style.display = t2 ? '' : 'none'; $('fcath').textContent = t2 ? 'بخش‌ها' : 'دسته‌بندی';
+    var pc = [].slice.call($('chips').children).slice(1); var isPB = pc.length && pc.every(function (x) { return /میلیون|هزار|تومان/.test(x.textContent); }); $('chips').style.display = isPB ? 'none' : ''; $('fcath').style.display = (isPB || !pc.length) ? 'none' : ''; var t2 = $('chips2').style.display !== 'none' && $('chips2').children.length > 1; $('ftyph').style.display = (t2 && !V2) ? '' : 'none'; $('fcath').textContent = (t2 && !V2) ? 'بخش‌ها' : 'دسته‌بندی';
     var has = true || $('chips').children.length > 1 || ($('chips2').children.length > 2 && $('chips2').style.display !== 'none'); $('fbtn').style.display = (has && !DEAL) ? '' : 'none';
     A.innerHTML = ''; A.hidden = !tags.length;
     tags.forEach(function (x) { var b = el('button'); b.type = 'button'; b.innerHTML = '<span></span> ✕'; b.firstChild.textContent = x[0]; b.onclick = x[1]; A.appendChild(b); });
   }
 
-  var CF = [['black', 'مشکی', '#111', /black|noir|nero|jet\b|onyx|ebony/], ['brown', 'قهوه‌ای', '#7a4a2a', /brown|luggage|acorn|chocolate|chestnut|cognac|\btan\b|caramel|camel|mocha|espresso|walnut|coffee|toffee|saddle|husk|bronze/], ['beige', 'کرم و بژ', '#e7dcc6', /vanilla|cream|ecru|beige|bisque|sand|natural|ivory|oat|bone|nude|taupe|khaki|stone|buff|linen/], ['white', 'سفید', '#fff', /white|optic|chalk|blanc/], ['pink', 'صورتی', '#f2b3c4', /pink|blush|ballet|rose|petal|mauve|fuchsia|magenta|primrose|powder/], ['red', 'قرمز', '#c8102e', /\bred\b|crimson|scarlet|cherry|lacquer|flame|coral/], ['burgundy', 'زرشکی', '#6b1a2e', /burgundy|merlot|maroon|wine|oxblood|bordeaux|berry|plum|mulberry/], ['blue', 'آبی و سرمه‌ای', '#1f3d73', /blue|navy|denim|indigo|cobalt|azure|midnight|sky/], ['green', 'سبز', '#4d6b3c', /green|olive|sage|moss|forest|army|mint|emerald|teal/], ['grey', 'طوسی', '#9a9a9a', /grey|gray|heather|charcoal|graphite|smoke|ash/], ['purple', 'بنفش', '#7d55a3', /purple|lilac|lavender|violet|orchid/], ['yellow', 'زرد و نارنجی', '#f0a830', /yellow|mustard|lemon|orange|apricot|peach|saffron/], ['gold', 'طلایی', '#d4af37', /gold|champagne|brass/], ['silver', 'نقره‌ای', '#c9ccd1', /silver|gunmetal|chrome|metallic/], ['multi', 'چندرنگ', 'conic-gradient(#e33,#fb3,#3b5,#38f,#a3f,#e33)', /multi|print|combo|pattern/]];
+  var CF = [['black', 'مشکی و طوسی', '#1b1b1b', /black|noir|nero|jet\b|onyx|ebony|grey|gray|heather|charcoal|graphite|smoke|\bash\b|silver|gunmetal|chrome|pewter|anthracite/], ['white', 'سفید و کرم', '#f4efe4', /white|optic|chalk|blanc|vanilla|cream|ecru|beige|bisque|sand|natural|ivory|oat|bone|nude|taupe|stone|buff|linen|pearl/], ['brown', 'قهوه‌ای و طلایی', '#8a5a34', /brown|luggage|acorn|chocolate|chestnut|cognac|\btan\b|caramel|camel|mocha|espresso|walnut|coffee|toffee|saddle|husk|bronze|khaki|gold|champagne|brass|yellow|mustard|ochre|orange|apricot|peach|saffron/], ['red', 'قرمز و صورتی', '#c2185b', /\bred\b|crimson|scarlet|cherry|lacquer|flame|coral|burgundy|merlot|maroon|wine|oxblood|bordeaux|berry|mulberry|pink|blush|ballet|rose|petal|mauve|fuchsia|magenta|primrose|powder|plum/], ['blue', 'آبی و بنفش', '#2a4a8a', /blue|navy|denim|indigo|cobalt|azure|midnight|sky|purple|lilac|lavender|violet|orchid|teal|aqua|turquoise/], ['green', 'سبز', '#4d6b3c', /green|olive|sage|moss|forest|army|mint|emerald/]];
   var CFC = {};
   function colFam(c) { c = (c || '').toLowerCase(); if (c in CFC) return CFC[c]; for (var i = 0; i < CF.length; i++) if (CF[i][3].test(c)) return (CFC[c] = CF[i][0]); return (CFC[c] = null); }
   function colorUI(src) {
@@ -223,19 +243,21 @@
     if (sortBy) pool = pool.slice().sort(function (a, b) { return sortBy === 'asc' ? a.f - b.f : b.f - a.f; });
     else if (pool.length && pool[0].r != null) pool = pool.slice().sort(function (a, b) { return (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
     pool = pool.filter(function (p) { return !p.oos; }).concat(pool.filter(function (p) { return p.oos; }));
-    $('count').textContent = fn(pool.length) + ' محصول';
+    if (V2) { var gm = {}, gl = []; pool.forEach(function (p) { var id = p.pid || p.k; if (!gm[id]) { gm[id] = { rep: p, v: [] }; gl.push(gm[id]); } gm[id].v.push(p); }); pool = gl.map(function (g) { g.rep._v = g.v; return g.rep; }); }
+    $('count').textContent = fn(pool.length) + (V2 ? ' مدل' : ' محصول');
     fState();
     $('list').innerHTML = ''; shown = 0; grid = null;
     if (!pool.length) { $('list').innerHTML = '<div class="empty">محصولی پیدا نشد.</div>'; return; }
     SS = (DATA.sets && !query && !cat && !typ) ? DATA.sets.filter(function (s) { return (!group || s.g === group) && s.k.every(function (k) { return byCode[k] && !byCode[k].oos && (!line || lnOf(byCode[k]._c) === line); }); }) : [];
     sIdx = 0; sinceSet = 0; gapRows = 3;
-    if (SS.length) setsRow();
+    if ($('setsbox')) $('setsbox').innerHTML = '';
+    if (SS.length) setsRow(true);
     grid = el('div', 'grid'); $('list').appendChild(grid);
     more();
   }
   var grid, typ = null, SS = [], sIdx = 0, sinceSet = 0, gapRows = 3, SETN = 8;
   var ROLE = function (p) { if (p.t === 'shoes') return 'کفش'; if (p.t === 'cloth') return /Vest/i.test(p.b) ? 'جلیقه' : /Coat/i.test(p.b) ? 'پالتو' : 'کاپشن'; if (/Wallet|Wristlet|Card Case|Billfold/i.test(p.b)) return 'کیف پول'; return 'کیف'; };
-  function setsRow() {
+  function setsRow(first) {
     var ss = SS.slice(sIdx, sIdx + SETN); sIdx += SETN;
     if (!ss.length) return;
     var sec = el('section', 'sets'), h = el('div', 'sets-h');
@@ -273,7 +295,7 @@
       c.appendChild(act);
       row.appendChild(c);
     });
-    sec.appendChild(h); sec.appendChild(row); sec.appendChild(nav); $('list').appendChild(sec);
+    sec.appendChild(h); sec.appendChild(row); sec.appendChild(nav); (first && $('setsbox') ? $('setsbox') : $('list')).appendChild(sec);
   }
   function setMsg(s, ps, tf) {
     var L = ['سلام، وقتتون بخیر 🌸', 'می‌خواستم این ست رو سفارش بدم:', '', 'برند: ' + (BR.name || DATA.brand), s.n, ''];
@@ -294,7 +316,7 @@
     var box = $('chips2'); if (!box) return; box.innerHTML = '';
     if (!DATA.types) { box.style.display = 'none'; return; }
     var cnt = {}; src.forEach(function (p) { cnt[p.t] = (cnt[p.t] || 0) + 1; });
-    var all = el('button', typ ? null : 'on'); all.innerHTML = 'همه <small></small>'; all.querySelector('small').textContent = fn(src.length);
+    var all = el('button', typ ? null : 'on'); all.innerHTML = (V2 ? 'همهٔ محصولات' : 'همه') + ' <small></small>'; all.querySelector('small').textContent = fn(src.length);
     all.onclick = function () { typ = null; render(); }; box.appendChild(all);
     DATA.types.forEach(function (t) {
       if (!cnt[t.id]) return;
@@ -362,6 +384,36 @@
     (p._ui = p._ui || []).push(ui); return box;
   }
   function card(p) {
+    if (V2) return card2(p);
+    return card1(p);
+  }
+  function swatch(c) { var f = colFam(c), x = CF.filter(function (y) { return y[0] === f; })[0]; return x ? x[2] : '#bbb'; }
+  function card2(p0) {
+    var vs = p0._v || [p0], p = p0;
+    var a = el('div', 'card v2c');
+    a.innerHTML = '<button type="button" class="tap"><div class="ph"><img loading="lazy" decoding="async" alt=""><span class="off"></span></div></button><div class="i2"><div class="r1"><span class="dots2"></span><span class="bn"></span></div><div class="t2"></div><div class="m2"></div><div class="p2"><b></b><s></s></div><div class="b22"></div></div>';
+    a.querySelector('.bn').textContent = BR.name || DATA.brand || '';
+    function show(q) {
+      p = q; a.querySelector('img').src = q.i[0];
+      var off = a.querySelector('.off'); off.textContent = q.d > 0 ? '-' + fn(q.d) + '٪' : ''; off.style.display = q.d > 0 ? '' : 'none';
+      a.querySelector('.t2').textContent = (q.x || q.b).split(' · ')[0];
+      a.querySelector('.m2').textContent = [q.b.split(' ').slice(0, 2).join(' '), q.c].filter(Boolean).join(' · ');
+      a.querySelector('.p2 b').innerHTML = q.ask ? 'استعلام بگیرید' : fa(q.f) + ' <small>تومان</small>';
+      a.querySelector('.p2 s').textContent = q.o ? fa(q.o) : '';
+      a.querySelector('.b22').innerHTML = q.b2 ? 'با خرید دو محصول <b></b> <small>تومان</small>' : ''; if (q.b2) a.querySelector('.b22 b').textContent = fa(q.b2);
+      a.querySelector('.tap').setAttribute('aria-label', q.b + ' ' + q.c);
+      [].forEach.call(a.querySelectorAll('.dots2 i'), function (d) { d.classList.toggle('on', d._p === q); });
+    }
+    var dw = a.querySelector('.dots2');
+    if (vs.length > 1) {
+      vs.slice(0, 4).forEach(function (q) { var d = el('i'); d.style.background = swatch(q.c); d._p = q; d.title = q.c; d.onclick = function (e) { e.stopPropagation(); show(q); }; dw.appendChild(d); });
+      if (vs.length > 4) dw.appendChild(el('em', null, '+' + fn(vs.length - 4)));
+    }
+    show(p0);
+    a.querySelector('.tap').onclick = function () { openP(p); };
+    return a;
+  }
+  function card1(p) {
     var a = el('div', 'card');
     a.innerHTML = '<button type="button" class="tap"><div class="ph"><img loading="lazy" decoding="async" alt=""><span class="off"></span></div><div class="info"><div class="n"></div><div class="c"></div><s></s><b></b></div></button><div class="cact"></div>';
     a.querySelector('.tap').setAttribute('aria-label', p.b + ' ' + p.c);
