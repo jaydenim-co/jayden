@@ -5,7 +5,7 @@
   var fn = function (n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); };
   var $ = function (id) { return document.getElementById(id); };
   var slug = new URLSearchParams(location.search).get('b') || 'jwpei';
-  var DATA, cat = null, query = '', shown = 0, pool = [], byCode = {}, byGroup = {};
+  var DATA, cat = null, colf = null, pmin = null, pmax = null, query = '', shown = 0, pool = [], byCode = {}, byGroup = {};
   var PAGE = 40, io;
   var DMIN = (C.deal && C.deal.min) || 25000000, CART = [], DEAL = false;
 
@@ -59,7 +59,7 @@
         bt.onclick = function () { if (line === x.id) return; line = x.id; lineUI(); tabLabels(); setGroup(group); window.scrollTo({ top: 0 }); try { clarity('event', 'line_' + x.id); } catch (e) {} };
         x.btn = bt; lb.appendChild(bt);
       });
-      $('chips2').insertAdjacentElement('afterend', lb); lineUI();
+      $('chips2').insertAdjacentElement('afterend', lb); if (d.lines.some(function (x) { return x.hd; })) lb.style.display = 'none'; lineUI();
       if (d.lines.some(function (x) { return x.hd; })) {
         var of = el('div', 'offers'); of.id = 'offers';
         d.lines.forEach(function (x) {
@@ -107,7 +107,7 @@
     });
   }
   function setGroup(g) {
-    group = g; cat = null; typ = null;
+    group = g; cat = null; typ = null; colf = null; pmin = null; pmax = null;
     (DATA.groups || []).forEach(function (x) { x.btn.setAttribute('aria-selected', x.id === g ? 'true' : 'false'); });
     var chips = $('chips'); chips.innerHTML = '';
     var cs = cats();
@@ -165,17 +165,60 @@
     var tags = [];
     if (typ && DATA.types) { var t = DATA.types.filter(function (x) { return x.id === typ; })[0]; if (t) tags.push([t.fa, function () { typ = null; render(); }]); }
     if (cat) tags.push([cat.fa, function () { var f = $('chips').firstChild; if (f) f.click(); }]);
+    if (colf) { var cx = CF.filter(function (x) { return x[0] === colf; })[0]; tags.push(['رنگ ' + cx[1], function () { colf = null; render(); }]); }
+    if (pmin != null || pmax != null) tags.push([(pmin != null ? 'از ' + pfmt(pmin) + ' ' : '') + (pmax != null ? 'تا ' + pfmt(pmax) : ''), function () { pmin = pmax = null; render(); }]);
     B.hidden = !tags.length; B.textContent = fn(tags.length);
-    var has = $('chips').children.length > 1 || ($('chips2').children.length > 2 && $('chips2').style.display !== 'none'); $('fbtn').style.display = (has && !DEAL) ? '' : 'none';
+    var pc = [].slice.call($('chips').children).slice(1); var isPB = pc.length && pc.every(function (x) { return /میلیون|هزار|تومان/.test(x.textContent); }); $('chips').style.display = isPB ? 'none' : ''; $('fcath').style.display = (isPB || !pc.length) ? 'none' : ''; var t2 = $('chips2').style.display !== 'none' && $('chips2').children.length > 1; $('ftyph').style.display = t2 ? '' : 'none'; $('fcath').textContent = t2 ? 'بخش‌ها' : 'دسته‌بندی';
+    var has = true || $('chips').children.length > 1 || ($('chips2').children.length > 2 && $('chips2').style.display !== 'none'); $('fbtn').style.display = (has && !DEAL) ? '' : 'none';
     A.innerHTML = ''; A.hidden = !tags.length;
     tags.forEach(function (x) { var b = el('button'); b.type = 'button'; b.innerHTML = '<span></span> ✕'; b.firstChild.textContent = x[0]; b.onclick = x[1]; A.appendChild(b); });
   }
 
+  var CF = [['black', 'مشکی', '#111', /black|noir|nero|jet\b|onyx|ebony/], ['brown', 'قهوه‌ای', '#7a4a2a', /brown|luggage|acorn|chocolate|chestnut|cognac|\btan\b|caramel|camel|mocha|espresso|walnut|coffee|toffee|saddle|husk|bronze/], ['beige', 'کرم و بژ', '#e7dcc6', /vanilla|cream|ecru|beige|bisque|sand|natural|ivory|oat|bone|nude|taupe|khaki|stone|buff|linen/], ['white', 'سفید', '#fff', /white|optic|chalk|blanc/], ['pink', 'صورتی', '#f2b3c4', /pink|blush|ballet|rose|petal|mauve|fuchsia|magenta|primrose|powder/], ['red', 'قرمز', '#c8102e', /\bred\b|crimson|scarlet|cherry|lacquer|flame|coral/], ['burgundy', 'زرشکی', '#6b1a2e', /burgundy|merlot|maroon|wine|oxblood|bordeaux|berry|plum|mulberry/], ['blue', 'آبی و سرمه‌ای', '#1f3d73', /blue|navy|denim|indigo|cobalt|azure|midnight|sky/], ['green', 'سبز', '#4d6b3c', /green|olive|sage|moss|forest|army|mint|emerald|teal/], ['grey', 'طوسی', '#9a9a9a', /grey|gray|heather|charcoal|graphite|smoke|ash/], ['purple', 'بنفش', '#7d55a3', /purple|lilac|lavender|violet|orchid/], ['yellow', 'زرد و نارنجی', '#f0a830', /yellow|mustard|lemon|orange|apricot|peach|saffron/], ['gold', 'طلایی', '#d4af37', /gold|champagne|brass/], ['silver', 'نقره‌ای', '#c9ccd1', /silver|gunmetal|chrome|metallic/], ['multi', 'چندرنگ', 'conic-gradient(#e33,#fb3,#3b5,#38f,#a3f,#e33)', /multi|print|combo|pattern/]];
+  var CFC = {};
+  function colFam(c) { c = (c || '').toLowerCase(); if (c in CFC) return CFC[c]; for (var i = 0; i < CF.length; i++) if (CF[i][3].test(c)) return (CFC[c] = CF[i][0]); return (CFC[c] = null); }
+  function colorUI(src) {
+    var box = $('fcol'); if (!box) return; box.innerHTML = '';
+    var cnt = {}; src.forEach(function (p) { var f = colFam(p.c); if (f) cnt[f] = (cnt[f] || 0) + 1; });
+    var fams = CF.filter(function (x) { return cnt[x[0]]; });
+    var show = fams.length > 1; box.style.display = show ? '' : 'none'; $('fcolh').style.display = show ? '' : 'none';
+    fams.forEach(function (x) {
+      var b = el('button', colf === x[0] ? 'on' : null); b.type = 'button';
+      b.innerHTML = '<i></i><span></span><small></small>'; b.querySelector('i').style.background = x[2]; b.querySelector('span').textContent = x[1]; b.querySelector('small').textContent = fn(cnt[x[0]]);
+      b.onclick = function () { colf = colf === x[0] ? null : x[0]; render(); try { clarity('event', 'filter_color'); } catch (e) {} };
+      box.appendChild(b);
+    });
+  }
+  var PB = null;
+  function pfmt(v) { return v >= 1e6 ? fn(Math.round(v / 1e5) / 10) + ' میلیون' : fn(Math.round(v / 1e3)) + ' هزار'; }
+  function priceUI(src) {
+    var a = $('fpmin'), b = $('fpmax'); if (!a) return;
+    var fs = src.map(function (p) { return p.f; }).filter(function (v) { return v > 0; });
+    if (fs.length < 2) { $('fprice').style.display = 'none'; return; } $('fprice').style.display = '';
+    var lo = Math.min.apply(null, fs), hi = Math.max.apply(null, fs), st = hi - lo > 2e7 ? 1e6 : 1e5;
+    lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;
+    [a, b].forEach(function (x) { x.min = lo; x.max = hi; x.step = st; });
+    a.value = pmin == null ? lo : Math.max(lo, pmin); b.value = pmax == null ? hi : Math.min(hi, pmax);
+    PB = [lo, hi]; pLabel();
+  }
+  function pLabel() {
+    var a = $('fpmin'), b = $('fpmax'), lo = +a.min, hi = +a.max, x = +a.value, y = +b.value;
+    $('fpv').innerHTML = '<span>از <b></b></span><span>تا <b></b> تومان</span>'; var bs = $('fpv').querySelectorAll('b'); bs[0].textContent = pfmt(x); bs[1].textContent = pfmt(y);
+    var L = (x - lo) / (hi - lo || 1) * 100, R = (y - lo) / (hi - lo || 1) * 100; var f = $('fpfill'); f.style.right = L + '%'; f.style.left = (100 - R) + '%';
+  }
+  (function () {
+    var a = $('fpmin'), b = $('fpmax'); if (!a) return; var tm;
+    function upd(e) { if (+a.value > +b.value) { if (e.target === a) a.value = b.value; else b.value = a.value; } pLabel(); clearTimeout(tm); tm = setTimeout(function () { pmin = +a.value <= +a.min ? null : +a.value; pmax = +b.value >= +b.max ? null : +b.value; render(); }, 250); }
+    a.addEventListener('input', upd); b.addEventListener('input', upd);
+  })();
   function render() {
     var src = [];
     (cat ? [cat] : cats()).forEach(function (c) { src = src.concat(c.items); });
     types(src);
     if (typ) src = src.filter(function (p) { return p.t === typ; });
+    priceUI(src); colorUI(src);
+    if (colf) src = src.filter(function (p) { return colFam(p.c) === colf; });
+    if (pmin != null || pmax != null) src = src.filter(function (p) { return (pmin == null || p.f >= pmin) && (pmax == null || p.f <= pmax); });
     pool = src.filter(function (p) { return !query || qMatch(p); });
     if (sortBy) pool = pool.slice().sort(function (a, b) { return sortBy === 'asc' ? a.f - b.f : b.f - a.f; });
     else if (pool.length && pool[0].r != null) pool = pool.slice().sort(function (a, b) { return (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
