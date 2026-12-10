@@ -22,6 +22,7 @@ window.JAYDEN = {
     { slug: 'ecco', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'ECCO', sub: 'کفش اورجینال ECCO · حراج + ۲۰٪ تخفیف بیشتر با خرید هر ۲ جفت (مدل‌ها دلخواه)', subs: { women: 'کفش زنانه ECCO · خرید هر ۲ جفت ECCO (مدل دلخواه) = ۲۰٪ تخفیف بیشتر', men: 'کفش مردانه ECCO · خرید هر ۲ جفت ECCO (مدل دلخواه) = ۲۰٪ تخفیف بیشتر' } },
     { slug: 'guess', secs: ['women'], name: 'GUESS', sub: 'کیف، کیف پول و عطر زنانه', font: 'bf-guess' },
     { slug: 'jwpei', secs: ['women'], name: 'JW PEI', sub: 'کیف و کفش', font: 'bf-jwpei' },
+    { slug: 'chiaraferragni', secs: ['women'], name: 'CHIARA FERRAGNI', sub: 'کیف، کفش، عینک آفتابی و مایو · حراج تا ۶۵٪', font: 'bf-cf' },
     { slug: 'emporioarmani', until: '2026-12-01T12:00:00+04:00', secs: ['women'], name: 'EMPORIO ARMANI', sub: 'کیف‌های MyEA' },
     { slug: 'toryburch', secs: ['women'], name: 'TORY BURCH', sub: 'کیف، کفش، ساعت و جواهرات · قیمت ویژه' },
     { slug: 'karllagerfeld', secs: ['women'], name: 'KARL LAGERFELD', sub: 'کیف، کفش زنانه و کاپشن', font: 'bf-karl' },

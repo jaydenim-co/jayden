@@ -692,3 +692,5 @@ body.v2cat .chips.ctabs:empty{display:none}
 .v2c .oa2 a.wa{background:#25a35a;color:#fff}
 .v2c .oa2 a:hover{filter:brightness(.93)}
 @media(max-width:600px){.v2c .oa2 a{min-height:28px;font-size:10.5px;gap:3px}.v2c .oa2 a svg{width:12px;height:12px}}
+
+.bf-cf{font-family:BfArchivo,sans-serif!important;font-weight:800!important;letter-spacing:.12em!important}
