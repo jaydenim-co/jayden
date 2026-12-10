@@ -239,7 +239,7 @@
     var ss = SS.slice(sIdx, sIdx + SETN); sIdx += SETN;
     if (!ss.length) return;
     var sec = el('section', 'sets'), h = el('div', 'sets-h');
-    h.innerHTML = '<div><b>پیشنهاد ست</b><small>کیف و کفش هماهنگ · برای دیدن ست‌های بیشتر بکشید</small></div>';
+    h.innerHTML = '<div><b>پیشنهاد ست</b><small>کیف، کفش و … هم‌رنگ · برای دیدن ست‌های بیشتر بکشید</small></div>';
     var nav = el('div', 'sets-nav'); nav.innerHTML = '<button type="button" aria-label="قبلی">›</button><button type="button" aria-label="بعدی">‹</button>';
     var row = el('div', 'sets-row');
     var nb = nav.querySelectorAll('button');
