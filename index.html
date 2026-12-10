@@ -343,6 +343,38 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
       <div class="st-row" id="strow"></div>
     </section>
 
+    <section class="rv" id="revs" aria-label="رضایت مشتریان">
+      <div class="st-h"><div><span class="eb">HAPPY CUSTOMERS</span><h2>رضایت مشتریان جایدن</h2></div><a href="https://www.instagram.com/stories/highlights/17997226573857289/" target="_blank" rel="noopener">همه در اینستاگرام</a></div>
+      <div class="rv-row" id="rvrow"></div>
+    </section>
+    <div class="rvb" id="rvb" role="dialog" aria-modal="true" aria-label="رضایت مشتری" hidden><button class="rvx" id="rvx" aria-label="بستن">×</button><button class="rvn" id="rvn" aria-label="بعدی">‹</button><img id="rvi" alt="رضایت مشتری جایدن"><button class="rvp" id="rvp" aria-label="قبلی">›</button><span id="rvc"></span></div>
+<style>
+.rv{padding:22px 0 6px}
+.rv-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px 2px}
+.rv-row::-webkit-scrollbar{display:none}
+.rv-row button{flex:none;width:120px;aspect-ratio:9/16;border:0;padding:0;border-radius:12px;overflow:hidden;background:#eee;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.rv-row img{width:100%;height:100%;object-fit:cover;display:block}
+.rvb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.rvb[hidden]{display:none}
+.rvb img{max-height:92vh;max-width:94vw;border-radius:12px}
+.rvb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:26px;cursor:pointer;line-height:1}
+.rvx{top:14px;right:14px}.rvn{left:10px;top:50%}.rvp{right:10px;top:50%}
+.rvb span{position:absolute;bottom:14px;direction:ltr;color:#fff;font-size:13px;opacity:.8}
+@media(max-width:700px){.rv-row button{width:96px}.rv{padding:14px 0 4px}}
+</style>
+<script>
+(function(){var R=[],k=0,row=document.getElementById('rvrow');fetch('data/reviews.json?v=1').then(function(r){return r.json()}).then(function(L){R=L;row.innerHTML=L.map(function(u,i){return '<button data-i="'+i+'" aria-label="رضایت مشتری '+(i+1)+'"><img loading="lazy" src="'+u+'t.webp" alt=""></button>'}).join('')}).catch(function(){document.getElementById('revs').hidden=true});
+var b=document.getElementById('rvb'),im=document.getElementById('rvi');
+function sh(i){k=(i+R.length)%R.length;im.src=R[k]+'.webp';document.getElementById('rvc').textContent=(k+1)+' / '+R.length}
+row.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;sh(+t.dataset.i);b.hidden=false;document.body.style.overflow='hidden'});
+function cl(){b.hidden=true;document.body.style.overflow=''}
+document.getElementById('rvx').onclick=cl;document.getElementById('rvn').onclick=function(){sh(k+1)};document.getElementById('rvp').onclick=function(){sh(k-1)};
+b.addEventListener('click',function(e){if(e.target===b)cl()});
+document.addEventListener('keydown',function(e){if(b.hidden)return;if(e.key=='Escape')cl();if(e.key=='ArrowLeft')sh(k+1);if(e.key=='ArrowRight')sh(k-1)});
+var x0=null;b.addEventListener('touchstart',function(e){x0=e.touches[0].clientX});b.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sh(dx>0?k+1:k-1);x0=null});
+})();
+</script>
+
     <section id="cats" aria-label="دسته‌بندی‌ها">
       <div class="sh"><div><span class="eb">COLLECTIONS</span><h2>دسته‌بندی‌ها</h2></div><button class="more" data-go="brandsaz">همهٔ برندها</button></div>
       <div class="cats" id="catg"></div>
