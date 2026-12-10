@@ -22,7 +22,7 @@
 <link rel="canonical" id="canon" href="https://jaydenim.com/brand.html">
 <script>(function(){var q=new URLSearchParams(location.search),u='https://jaydenim.com/brand.html',p=[];['b','s','g','ls'].forEach(function(k){if(q.get(k))p.push(k+'='+encodeURIComponent(q.get(k)))});document.getElementById('canon').href=u+(p.length?'?'+p.join('&'):'')})();</script>
 <meta name="theme-color" content="#0c0b09">
-<link rel="stylesheet" href="assets/style.css?v=20261209c">
+<link rel="stylesheet" href="assets/style.css?v=20261210a">
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zkpyqpwvwv");
 (function(){var q=new URLSearchParams(location.search),b=q.get('b'),s=q.get('s');clarity('set','page',b?'brand':'home');if(b)clarity('set','brand',b);if(s)clarity('set','section',s);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
@@ -45,15 +45,20 @@ else if(a.classList.contains('sdeal')||a.classList.contains('bigcd')){clarity('e
 </div>
 <div class="tools">
   <div class="tools2">
-    <div class="search"><input id="q" type="search" placeholder="جستجوی مدل یا رنگ" aria-label="جستجو"></div>
+    <div class="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="جستجوی مدل یا رنگ" aria-label="جستجو"></div>
+    <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>فیلتر</span><b id="fcnt" hidden></b></button>
     <select id="sort" class="sort" aria-label="مرتب‌سازی">
       <option value="">مرتب‌سازی</option>
       <option value="asc">ارزان‌ترین</option>
       <option value="desc">گران‌ترین</option>
     </select>
   </div>
-  <div class="chips" id="chips"></div>
-  <div class="chips chips2" id="chips2"></div>
+  <div class="fact" id="fact" hidden></div>
+  <div class="fpanel" id="fpanel" hidden>
+    <div class="fh">دسته‌بندی</div><div class="chips chips2" id="chips2"></div>
+    <div class="fh">محدوده قیمت</div><div class="chips" id="chips"></div>
+    <button type="button" class="fdone" id="fdone">نمایش محصولات</button>
+  </div>
   <div class="count" id="count"></div>
 </div>
 </div>
@@ -83,7 +88,7 @@ else if(a.classList.contains('sdeal')||a.classList.contains('bigcd')){clarity('e
 <div class="dock"><div class="order" id="porder"></div></div>
 
 <script src="assets/config.js?v=20261209c"></script>
-<script src="assets/app.js?v=20261209c"></script>
+<script src="assets/app.js?v=20261210a"></script>
 <script>(function(){var s=document.getElementById('stick'),on=false;function f(){var y=window.scrollY,v=on?y>40:y>160;if(v!==on){on=v;s.classList.toggle('mini',v);}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>window.goatcounter={path:function(p){return location.pathname+location.search}};</script>
 <script data-goatcounter="https://jaydenim-co.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
