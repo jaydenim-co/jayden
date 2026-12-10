@@ -64,7 +64,7 @@
       $('rvgx').onclick = function () { g.hidden = true; document.body.style.overflow = ''; };
     }
     // brand pages
-    var m = location.search.match(/[?&]b=([^&]+)/); if (!m) return;
+    var m = location.search.match(/[?&]b=([^&]+)/) || (window.JB ? [0, window.JB] : null); if (!m) return;
     var slug = decodeURIComponent(m[1]); var list = all.filter(function (x) { return x.b && x.b.indexOf(slug) >= 0; });
     if (!list.length) return;
     var top = slug === 'dyson';

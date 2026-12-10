@@ -4,7 +4,7 @@
   var fa = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬').replace(/\d/g, function (d) { return FA[d]; }); };
   var fn = function (n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); };
   var $ = function (id) { return document.getElementById(id); };
-  var slug = new URLSearchParams(location.search).get('b') || 'jwpei';
+  var slug = new URLSearchParams(location.search).get('b') || window.JB || 'jwpei';
   var DATA, cat = null, colf = null, pmin = null, pmax = null, query = '', shown = 0, pool = [], byCode = {}, byGroup = {};
   var PAGE = 40, io, V2 = false;
   var DMIN = (C.deal && C.deal.min) || 25000000, CART = [], DEAL = false;
@@ -27,7 +27,7 @@
     d.cats.forEach(function (c) { c.items = c.items.filter(window.jaydenLive); });
     var FL = C.flash; if (FL && FL.brand === slug && new Date(FL.end).getTime() > Date.now()) { var FM = {}; FL.items.forEach(function (x) { FM[x.k] = x.f; }); d.cats.forEach(function (c) { c.items.forEach(function (p) { if (FM[p.k]) { p.f2 = p.f; p.f = FM[p.k]; p.fl = 1; } }); }); } d.cats = d.cats.filter(function (c) { return c.items.length; });
     DATA = d;
-    document.title = 'JAYDEN · ' + d.brand;
+    if (!window.JB) document.title = 'JAYDEN · ' + d.brand;
     $('bname').textContent = BR.name || d.brand;
     if (BR.font) $('bname').classList.add(BR.font);
     if (BR.tag) $('bname').insertAdjacentHTML('beforeend', '<small class="btag">' + BR.tag + '</small>');
