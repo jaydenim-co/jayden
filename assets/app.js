@@ -33,7 +33,7 @@
     if (BR.tag) $('bname').insertAdjacentHTML('beforeend', '<small class="btag">' + BR.tag + '</small>');
     if (BR.badge) { $('bname').insertAdjacentHTML('beforeend', ' <i class="prem">' + BR.badge + '</i>'); }
     if (BR.note) { $('bnote').textContent = BR.note; $('bnote').hidden = false; }
-    if (BR.deal) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky bdeal">🔥 تخفیف تا ۷۰٪ · فقط <b class="jcd" data-cd="1"></b> مانده<small>حداقل فاکتور این بخش ' + fa(DMIN) + ' تومان · چند محصول را به سبد اضافه کنید</small></div>'); DEAL = true; document.body.classList.add('isdeal'); var ch0 = $('chips'); if (ch0) { ch0.insertAdjacentHTML('beforebegin', '<div class="dl-ask">می‌خواهید تخفیف <b>۷۰٪</b> روی چه چیزی ببینید؟</div>'); ch0.insertAdjacentHTML('afterend', '<div class="dl-min">⚠️ برای ثبت سفارش از بخش «تا ۷۰٪ تخفیف»، جمع فاکتور باید <b>بالای ۲۵ میلیون تومان</b> باشد. محصولات را به سبد اضافه کنید.</div>'); } var cdf = function () { document.querySelectorAll('[data-cd]').forEach(function (e) { e.textContent = window.jaydenCD(); }); }; cdf(); setInterval(cdf, 1000); }
+    if (BR.deal) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky bdeal">🔥 تخفیف تا ۷۰٪ · فقط <b class="jcd" data-cd="1"></b> مانده<small>حداقل فاکتور این بخش ' + fa(DMIN) + ' تومان · چند محصول را به سبد اضافه کنید</small></div>'); DEAL = true; document.body.classList.add('isdeal'); if ($('fpanel')) { $('fpanel').hidden = false; } if ($('fbtn')) $('fbtn').style.display = 'none'; var ch0 = $('chips'); if (ch0) { ch0.insertAdjacentHTML('beforebegin', '<div class="dl-ask">می‌خواهید تخفیف <b>۷۰٪</b> روی چه چیزی ببینید؟</div>'); ch0.insertAdjacentHTML('afterend', '<div class="dl-min">⚠️ برای ثبت سفارش از بخش «تا ۷۰٪ تخفیف»، جمع فاکتور باید <b>بالای ۲۵ میلیون تومان</b> باشد. محصولات را به سبد اضافه کنید.</div>'); } var cdf = function () { document.querySelectorAll('[data-cd]').forEach(function (e) { e.textContent = window.jaydenCD(); }); }; cdf(); setInterval(cdf, 1000); }
     if (BR.cd && new Date(BR.cd).getTime() > Date.now()) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky bdeal">🔥 ' + (BR.cdt || 'حراج ویژه') + ' · فقط <b data-bcd="1"></b> مانده</div>'); var cdb = function () { document.querySelectorAll('[data-bcd]').forEach(function (e) { e.textContent = window.jaydenCD(BR.cd); }); }; cdb(); setInterval(cdb, 1000); }
     if (BR.sticky) { document.querySelector('.top').insertAdjacentHTML('beforeend', '<div class="bsticky" id="bsticky"></div>'); $('bsticky').textContent = '✦ ' + BR.sticky; }
     if (BR.promo) document.querySelector('.bar2').insertAdjacentHTML('afterend', '<div class="bpromo">🔥 ' + BR.promo + '</div>');
@@ -77,7 +77,7 @@
     (d.groups || []).forEach(function (g) {
       var n = d.cats.filter(function (c) { return c.g === g.id; }).reduce(function (s, c) { return s + c.items.length; }, 0);
       if (!n) return;
-      var b = el('button', null, g.fa + ' (' + fn(n) + ')'); b.setAttribute('role', 'tab');
+      var b = el('button'); b.setAttribute('role', 'tab'); b.dataset.g = g.id;
       b.onclick = function () { setGroup(g.id); };
       g.btn = b; tabs.appendChild(b);
     });
@@ -93,11 +93,17 @@
   function lnOf(c) { return c.ln || (DATA.lines ? DATA.lines[0].id : null); }
   function cats() { return DATA.cats.filter(function (c) { return (!group || c.g === group) && (!line || lnOf(c) === line); }); }
   function lineUI() { (DATA.lines || []).forEach(function (x) { x.btn.classList.toggle('on', x.id === line); x.btn.setAttribute('aria-pressed', x.id === line ? 'true' : 'false'); }); [].forEach.call(document.querySelectorAll('.offer'), function (o) { o.classList.toggle('on', o.classList.contains('of-' + line)); }); document.body.setAttribute('data-ln', line || ''); }
+  var GI = {
+    f: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="11" r="6"/><path d="M18 9.5c1.5-4 10.5-4 12 0"/><path d="M19.5 20h9l6 16h-21z"/><path d="M21 36v7M27 36v7"/><path d="M19.5 21l-4 9M28.5 21l4 9"/></svg>',
+    m: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10.5" r="6"/><path d="M17.5 19.5h13a3 3 0 0 1 3 3V33h-3.5v11h-12V33h-3.5V22.5a3 3 0 0 1 3-3z"/><path d="M24 33v11"/></svg>',
+    k: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="7"/><path d="M15 44v-9a9 9 0 0 1 18 0v9"/></svg>'
+  };
+  function gIcon(g) { var id = g.id, t = g.fa || ''; var k = /^(w|f|women|female)$/.test(id) || /زن|دختر|بانو/.test(t) ? 'f' : (/^(m|men|male)$/.test(id) || /مرد|پسر|آقا/.test(t) ? 'm' : 'k'); return '<span class="gi">' + GI[k] + '</span>'; }
   function tabLabels() {
     (DATA.groups || []).forEach(function (g) {
       if (!g.btn) return;
       var n = DATA.cats.filter(function (c) { return c.g === g.id && (!line || lnOf(c) === line); }).reduce(function (s, c) { return s + c.items.length; }, 0);
-      g.btn.textContent = g.fa + ' (' + fn(n) + ')';
+      g.btn.innerHTML = gIcon(g) + '<span class="gt"></span><small class="gn"></small>'; g.btn.querySelector('.gt').textContent = g.fa; g.btn.querySelector('.gn').textContent = fn(n) + ' محصول';
     });
   }
   function setGroup(g) {
@@ -112,7 +118,7 @@
       cs.forEach(function (c) {
         var b = el('button'); b.innerHTML = '<span></span> <small></small>';
         b.firstChild.textContent = c.fa; b.querySelector('small').textContent = fn(c.items.length);
-        b.onclick = function () { pickCat(c, b); }; chips.appendChild(b);
+        b.onclick = function () { pickCat(c, b); fOpen(false); }; chips.appendChild(b);
       });
     }
     render();
@@ -151,6 +157,19 @@
   }
   $('q').addEventListener('input', function () { query = this.value.trim().toLowerCase(); render(); });
   $('sort').addEventListener('change', function () { sortBy = this.value; render(); });
+  function fOpen(v) { var P = $('fpanel'), B = $('fbtn'); if (!P || !B) return; P.hidden = !v; B.setAttribute('aria-expanded', v ? 'true' : 'false'); B.classList.toggle('on', !!v); }
+  if ($('fbtn')) $('fbtn').onclick = function () { fOpen($('fpanel').hidden); try { clarity('event', 'filter_open'); } catch (e) {} };
+  if ($('fdone')) $('fdone').onclick = function () { fOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  function fState() {
+    var B = $('fcnt'), A = $('fact'); if (!B || !A) return;
+    var tags = [];
+    if (typ && DATA.types) { var t = DATA.types.filter(function (x) { return x.id === typ; })[0]; if (t) tags.push([t.fa, function () { typ = null; render(); }]); }
+    if (cat) tags.push([cat.fa, function () { var f = $('chips').firstChild; if (f) f.click(); }]);
+    B.hidden = !tags.length; B.textContent = fn(tags.length);
+    var has = $('chips').children.length > 1 || ($('chips2').children.length > 2 && $('chips2').style.display !== 'none'); $('fbtn').style.display = (has && !DEAL) ? '' : 'none';
+    A.innerHTML = ''; A.hidden = !tags.length;
+    tags.forEach(function (x) { var b = el('button'); b.type = 'button'; b.innerHTML = '<span></span> ✕'; b.firstChild.textContent = x[0]; b.onclick = x[1]; A.appendChild(b); });
+  }
 
   function render() {
     var src = [];
@@ -162,6 +181,7 @@
     else if (pool.length && pool[0].r != null) pool = pool.slice().sort(function (a, b) { return (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
     pool = pool.filter(function (p) { return !p.oos; }).concat(pool.filter(function (p) { return p.oos; }));
     $('count').textContent = fn(pool.length) + ' محصول';
+    fState();
     $('list').innerHTML = ''; shown = 0; grid = null;
     if (!pool.length) { $('list').innerHTML = '<div class="empty">محصولی پیدا نشد.</div>'; return; }
     SS = (DATA.sets && !query && !cat && !typ) ? DATA.sets.filter(function (s) { return (!group || s.g === group) && s.k.every(function (k) { return byCode[k] && !byCode[k].oos && (!line || lnOf(byCode[k]._c) === line); }); }) : [];
@@ -237,7 +257,7 @@
       if (!cnt[t.id]) return;
       var b = el('button', typ === t.id ? 'on' : null); b.innerHTML = '<span></span> <small></small>';
       b.firstChild.textContent = t.fa; b.querySelector('small').textContent = fn(cnt[t.id]);
-      b.onclick = function () { typ = t.id; render(); window.scrollTo({ top: 0 }); }; box.appendChild(b);
+      b.onclick = function () { typ = t.id; render(); fOpen(false); window.scrollTo({ top: 0 }); }; box.appendChild(b);
     });
   }
   function more() {
