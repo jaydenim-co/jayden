@@ -462,7 +462,7 @@ function goTo(id){if(location.hash&&location.hash!=='#'){history.pushState('',do
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();goTo(b.dataset.go)}});
 
 /* ---------- HERO: current banners ---------- */
-var BN=[['chiaraferragni','cf','CHIARA FERRAGNI · کیف، کفش و عینک'],['dyson','dyson','DYSON · استایلرهای مو دایسون'],['michaelkors','mk2','MICHAEL KORS · با خرید دو محصول ۲۰٪ تخفیف بیشتر روی قیمت حراج'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja2','VEJA · تا ۳۰٪ تخفیف'],['ralphlauren','rl2','RALPH LAUREN · ۴۸٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei2','JW PEI · ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
+var BN=[['ralphlauren','rl2','RALPH LAUREN · کاپشن و پالتو تا ۵۵٪ تخفیف'],['chiaraferragni','cf','CHIARA FERRAGNI · کیف، کفش و عینک'],['dyson','dyson','DYSON · استایلرهای مو دایسون'],['michaelkors','mk2','MICHAEL KORS · با خرید دو محصول ۲۰٪ تخفیف بیشتر روی قیمت حراج'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja2','VEJA · تا ۳۰٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei2','JW PEI · ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
 (function(){var box=$('hr');if(!BN.length){box.parentNode.hidden=true;return}
   var h='<div class="hr-bars">'+BN.map(function(){return '<i><b></b></i>'}).join('')+'</div>';
   BN.forEach(function(x,k){var b=byS[x[0]],s=b.secs[0],g=b.group&&b.group[s];
