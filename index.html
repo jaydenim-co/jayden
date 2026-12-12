@@ -440,7 +440,7 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
   </div>
 </div>
 
-<script src="assets/config.js?v=20261210f"></script>
+<script src="assets/config.js?v=20261213a"></script>
 <script>
 (function(){
 var C=window.JAYDEN||{},$=function(i){return document.getElementById(i)};
@@ -462,7 +462,7 @@ function goTo(id){if(location.hash&&location.hash!=='#'){history.pushState('',do
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();goTo(b.dataset.go)}});
 
 /* ---------- HERO: current banners ---------- */
-var BN=[['ralphlauren','rl2','RALPH LAUREN · کاپشن و پالتو تا ۵۵٪ تخفیف'],['chiaraferragni','cf','CHIARA FERRAGNI · کیف، کفش و عینک'],['dyson','dyson','DYSON · استایلرهای مو دایسون'],['michaelkors','mk2','MICHAEL KORS · با خرید دو محصول ۲۰٪ تخفیف بیشتر روی قیمت حراج'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja2','VEJA · تا ۳۰٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['jwpei','jwpei2','JW PEI · ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
+var BN=[['jwpei','jwpei2','JW PEI · ۵۰٪ تخفیف'],['ralphlauren','rl2','RALPH LAUREN · کاپشن و پالتو تا ۵۵٪ تخفیف'],['chiaraferragni','cf','CHIARA FERRAGNI · کیف، کفش و عینک'],['dyson','dyson','DYSON · استایلرهای مو دایسون'],['michaelkors','mk2','MICHAEL KORS · با خرید دو محصول ۲۰٪ تخفیف بیشتر روی قیمت حراج'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja2','VEJA · تا ۳۰٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف'],['on','on','On Running · تا ۴۵٪ تخفیف']].filter(function(x){return byS[x[0]]});
 (function(){var box=$('hr');if(!BN.length){box.parentNode.hidden=true;return}
   var h='<div class="hr-bars">'+BN.map(function(){return '<i><b></b></i>'}).join('')+'</div>';
   BN.forEach(function(x,k){var b=byS[x[0]],s=b.secs[0],g=b.group&&b.group[s];
@@ -641,5 +641,6 @@ addEventListener('hashchange',show);show();
 <div class="rvg" id="rvg" hidden><div class="rvg-h"><b>رضایت مشتریان جایدن</b><button id="rvgx" aria-label="بستن">×</button></div><div class="rvg-y" id="rvgy"></div><div class="rvg-l" id="rvgl"></div></div>
 <div class="rvb" id="rvb" role="dialog" aria-modal="true" aria-label="رضایت مشتری" hidden><button class="rvx" id="rvx" aria-label="بستن">×</button><button class="rvnx" id="rvnx" aria-label="بعدی">‹</button><figure><img id="rvi" alt="رضایت مشتری جایدن"><figcaption id="rvd"></figcaption></figure><button class="rvp" id="rvp" aria-label="قبلی">›</button><span id="rvc"></span></div>
 <script src="assets/reviews.js?v=3" defer></script>
+<script src="assets/xmas.js?v=1" defer></script>
 </body>
 </html>
