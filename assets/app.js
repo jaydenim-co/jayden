@@ -1,3 +1,4 @@
+(function(){var s=document.createElement('script');s.src='assets/xmas.js?v=1';s.defer=true;document.head.appendChild(s);})();
 (function () {
   var C = window.JAYDEN;
   var FA = '۰۱۲۳۴۵۶۷۸۹';
@@ -404,8 +405,9 @@
     function show(q) {
       p = q; a.querySelector('img').src = q.i[0];
       var off = a.querySelector('.off'); off.textContent = q.d > 0 ? '-' + fn(q.d) + '٪' : ''; off.style.display = q.d > 0 ? '' : 'none';
-      a.querySelector('.t2').textContent = (q.x || q.b).split(' · ')[0];
-      a.querySelector('.m2').textContent = (q.x ? [q.b.split(' ').slice(0, 2).join(' '), q.c] : [q.c]).filter(Boolean).join(' · ');
+      if (BR.bymodel) { a.querySelector('.t2').textContent = q.b; a.querySelector('.m2').textContent = [(q.x || '').split(' · ')[0], vs.length > 1 ? fn(vs.length) + ' رنگ' : q.c].filter(Boolean).join(' · '); }
+      else { a.querySelector('.t2').textContent = (q.x || q.b).split(' · ')[0];
+      a.querySelector('.m2').textContent = (q.x ? [q.b.split(' ').slice(0, 2).join(' '), q.c] : [q.c]).filter(Boolean).join(' · '); }
       a.querySelector('.bn').textContent = q.br || BR.name || DATA.brand || '';
       a.querySelector('.p2 b').innerHTML = q.ask ? 'استعلام بگیرید' : (q.zp ? '<small>از</small> ' : '') + fa(q.f) + ' <small>تومان</small>';
       a.querySelector('.p2 s').textContent = q.o ? fa(q.o) : '';
