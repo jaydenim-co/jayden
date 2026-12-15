@@ -396,7 +396,7 @@
       flash: function () { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } };
     (p._ui = p._ui || []).push(ui); return box;
   }
-  var FAM = null, SZO = function (b) { b = ' ' + b.toLowerCase() + ' '; return /\smini\s/.test(b) ? 1 : /\ssmall\s/.test(b) ? 2 : /\smedium\s/.test(b) ? 3 : /\slarge\s/.test(b) ? 5 : /\swide\s|\scolumn\s/.test(b) ? 6 : /wallet|card|strap|chain\s*$/.test(b) ? 8 : 4; };
+  var FAM = null, SZO = function (b) { b = ' ' + b.toLowerCase() + ' '; return /\smini\s/.test(b) ? 1 : /\ssmall\s/.test(b) ? 2 : /\smedium\s/.test(b) ? 3 : /\slarge\s/.test(b) ? 5 : /\swide\s/.test(b) ? 6 : /\scolumn\s/.test(b) ? 7 : /wallet|card|strap|chain\s*$/.test(b) ? 8 : 4; };
   var SZF = { 1: 'مینی', 2: 'کوچک', 3: 'متوسط', 5: 'بزرگ', 6: 'عریض' };
   function famKey(p) { var w = p.b.replace(/-/g, ' ').split(/\s+/), k = (w[0] === 'FEI' || w[0] === 'The' || (w[0] === 'Mini' && w[1])) ? w.slice(0, 2).join(' ') : w[0]; return (p._c && p._c.id === 'shoes' ? 'S|' : 'B|') + k; }
   function famName(k) { return k.slice(2); }
@@ -441,6 +441,26 @@
     var g = el('div', 'fgrid'); L.forEach(function (f) { g.appendChild(famCard(f)); }); list.appendChild(g);
   }
   function openFam(k) { history.pushState({ m: k }, '', location.pathname + location.search + '#m=' + encodeURIComponent(k)); showFam(k); }
+  var SZN = { 1: ['MINI', 'مینی'], 2: ['SMALL', 'کوچک'], 3: ['MEDIUM', 'متوسط'], 5: ['LARGE', 'بزرگ'], 6: ['WIDE', 'عریض'], 7: ['COLUMN', 'استوانه‌ای'] };
+  var TYW = /\b(tote|shoulder|top|handle|handbag|bag|crossbody|clutch|bucket|hobo|satchel|envelope|wallet|mules?|heels?|sandals?|pumps?|flats?|boots?|sneakers?|loafers?|shoes?)\b/i;
+  function styleOf(p, fam) {
+    var w = p.b.replace(/\s*[-–]\s*.*$/, '').replace(new RegExp('^' + fam.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*', 'i'), '').split(/\s+/), out = [];
+    for (var i = 0; i < w.length; i++) { if (/^(mini|small|medium|large|wide|column)$/i.test(w[i])) continue; if (TYW.test(w[i])) break; out.push(w[i]); }
+    return out.join(' ');
+  }
+  function tile(p, fam) {
+    var a = el('button', 'tl' + (p.oos ? ' oos' : '')); a.type = 'button';
+    a.innerHTML = '<span class="tl-ph"><img loading="lazy" decoding="async" alt=""></span><b class="tl-c"></b><span class="tl-s"></span><span class="tl-p"></span>';
+    a.querySelector('img').src = p.i[0]; a.querySelector('img').alt = p.b + ' ' + (p.c || '');
+    if (p.d > 0 && !p.oos) a.querySelector('.tl-ph').appendChild(el('span', 'tl-off', '-' + fn(p.d) + '٪'));
+    if (p.oos) a.querySelector('.tl-ph').appendChild(el('span', 'tl-off tl-na', 'ناموجود'));
+    if (p.i.length > 1) a.querySelector('.tl-ph').appendChild(el('span', 'tl-n', fn(p.i.length) + ' عکس'));
+    a.querySelector('.tl-c').textContent = p.c || p.b;
+    a.querySelector('.tl-s').textContent = styleOf(p, fam) || 'Classic';
+    a.querySelector('.tl-p').innerHTML = fa(p.f) + ' <small>تومان</small>';
+    a.onclick = function () { openP(p); };
+    return a;
+  }
   function showFam(k) {
     var f = families(allItems()).filter(function (x) { return x.k === k; })[0]; if (!f) { render(); return; }
     FAM = k; try { clarity('event', 'model_open'); clarity('set', 'model', f.n); } catch (e) {}
@@ -449,31 +469,46 @@
     var hd = el('div', 'fm-h');
     hd.innerHTML = '<button type="button" class="fm-back">› همهٔ مدل‌ها</button><span class="fm-eb"></span><h2></h2><p></p>';
     hd.querySelector('.fm-eb').textContent = (BR.name || DATA.brand || '') + ' · ' + (f.k[0] === 'S' ? 'SHOES' : 'BAGS');
-    hd.querySelector('h2').textContent = 'مدل ' + f.n;
-    hd.querySelector('p').textContent = fn(f.ns) + ' طرح و سایز · ' + fn(f.nc) + ' رنگ · از ' + fa(f.min) + ' تومان';
+    hd.querySelector('h2').textContent = f.n;
     hd.querySelector('.fm-back').onclick = function () { if (history.state && history.state.m) history.back(); else { history.replaceState(null, '', location.pathname + location.search); FAM = null; render(); } };
     list.appendChild(hd);
-    var S = {}, SL = [];
-    f.it.forEach(function (p) { if (!S[p.b]) { S[p.b] = { b: p.b, it: [] }; SL.push(S[p.b]); } S[p.b].it.push(p); });
-    SL.forEach(function (s) { s.it.sort(function (a, b) { return (a.oos ? 1 : 0) - (b.oos ? 1 : 0) || (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); }); s.z = SZO(s.b); s.r = s.it[0].oos ? 1e9 : (s.it[0].r == null ? 1e8 : s.it[0].r); });
-    SL.sort(function (a, b) { return a.z - b.z || a.r - b.r; });
-    if (SL.length > 1) {
+    /* group: size word first, otherwise product type */
+    var G = {}, GL = [];
+    f.it.forEach(function (p) {
+      var z = SZO(p.b), ty = (p.x || '').split(' · ')[0] || 'سایر', key = SZN[z] ? 'z' + z : 't' + ty;
+      if (!G[key]) { G[key] = { key: key, z: SZN[z] ? z : 9, ty: ty, it: [] }; GL.push(G[key]); }
+      G[key].it.push(p);
+    });
+    GL.forEach(function (g) {
+      var styles = {}; g.it.forEach(function (p) { var st = styleOf(p, f.n) || ''; var rr = p.oos ? 1e9 : (p.r == null ? 1e8 : p.r); if (!(st in styles) || rr < styles[st]) styles[st] = rr; });
+      g.it.sort(function (a, b) { var sa = styleOf(a, f.n) || '', sb = styleOf(b, f.n) || ''; return (a.oos ? 1 : 0) - (b.oos ? 1 : 0) || (sa === sb ? 0 : (sa === '' ? -1 : sb === '' ? 1 : styles[sa] - styles[sb])) || (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
+      var ins = g.it.filter(function (p) { return !p.oos; });
+      g.r = ins.length ? Math.min.apply(null, ins.map(function (p) { return p.r == null ? 1e8 : p.r; })) : 1e9;
+      g.min = Math.min.apply(null, (ins.length ? ins : g.it).map(function (p) { return p.f; }));
+      g.nst = Object.keys(styles).length; g.nin = ins.length;
+      var cls = g.it.filter(function (p) { return !styleOf(p, f.n); })[0] || g.it[0], dm = ((cls.x || '').match(/ابعاد\s*([^·]+)/) || [])[1];
+      g.dm = dm ? dm.trim() : ''; g.ty = (cls.x || '').split(' · ')[0] || g.ty;
+    });
+    GL.sort(function (a, b) { return a.z - b.z || a.r - b.r; });
+    var tot = f.it.filter(function (p) { return !p.oos; }).length;
+    hd.querySelector('p').textContent = (GL.length > 1 ? fn(GL.length) + ' سایز · ' : '') + fn(tot) + ' رنگ و طرح موجود · از ' + fa(f.min) + ' تومان';
+    if (GL.length > 1) {
       var nav = el('div', 'fm-nav');
-      SL.forEach(function (s, i) { var b = el('button', null); b.type = 'button'; b.textContent = s.b.replace(new RegExp('^' + f.n + '\\s*'), '') || s.b; b.onclick = function () { var t = $('fms' + i); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 150, behavior: 'smooth' }); }; nav.appendChild(b); });
+      GL.forEach(function (g, i) { var b = el('button', null); b.type = 'button'; b.textContent = SZN[g.z] ? SZN[g.z][1] : g.ty; b.onclick = function () { var t = $('fms' + i); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 140, behavior: 'smooth' }); }; nav.appendChild(b); });
       list.appendChild(nav);
     }
-    SL.forEach(function (s, i) {
-      var sec = el('section', 'fm-s'); sec.id = 'fms' + i;
-      var p0 = s.it[0], ins = s.it.filter(function (p) { return !p.oos; });
-      var mn = Math.min.apply(null, (ins.length ? ins : s.it).map(function (p) { return p.f; })), mx = Math.max.apply(null, (ins.length ? ins : s.it).map(function (p) { return p.f; }));
-      var h = el('div', 'fm-sh'); h.innerHTML = '<div><b></b><small></small></div><span></span>';
-      h.querySelector('b').textContent = s.b;
-      h.querySelector('small').textContent = [SZF[s.z] ? 'سایز ' + SZF[s.z] : '', p0.x || '', fn(ins.length || s.it.length) + ' رنگ'].filter(Boolean).join(' · ');
-      h.querySelector('span').innerHTML = (mn === mx ? '' : '<small>از</small> ') + fa(mn) + ' <small>تومان</small>';
+    GL.forEach(function (g, i) {
+      var sec = el('section', 'fz'); sec.id = 'fms' + i;
+      var h = el('div', 'fz-h');
+      h.innerHTML = '<div class="fz-t"><b></b><span></span></div><div class="fz-m"></div>';
+      h.querySelector('b').textContent = SZN[g.z] ? SZN[g.z][0] : g.ty;
+      h.querySelector('span').textContent = SZN[g.z] ? 'سایز ' + SZN[g.z][1] + (g.ty ? ' · ' + g.ty : '') : '';
+      h.querySelector('.fz-m').innerHTML = '<span></span><span></span>';
+      h.querySelector('.fz-m').children[0].textContent = [g.dm ? 'ابعاد ' + g.dm : '', fn(g.nin || g.it.length) + ' رنگ' + (g.nst > 1 ? ' در ' + fn(g.nst) + ' جنس/طرح' : '')].filter(Boolean).join(' · ');
+      h.querySelector('.fz-m').children[1].innerHTML = '<small>از</small> ' + fa(g.min) + ' <small>تومان</small>';
       sec.appendChild(h);
-      var g = el('div', 'grid fm-g');
-      s.it.forEach(function (p) { p._v = [p]; var c = card(p); var t = c.querySelector('.t2'); if (t) t.textContent = p.c || p.b; var m = c.querySelector('.m2'); if (m) m.textContent = p.oos ? 'ناموجود' : ''; g.appendChild(c); });
-      sec.appendChild(g); list.appendChild(sec);
+      var gr = el('div', 'tgrid'); g.it.forEach(function (p) { gr.appendChild(tile(p, f.n)); });
+      sec.appendChild(gr); list.appendChild(sec);
     });
     window.scrollTo({ top: 0 });
   }
