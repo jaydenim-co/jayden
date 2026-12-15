@@ -261,6 +261,7 @@
     sIdx = 0; sinceSet = 0; gapRows = 3;
     if ($('setsbox')) $('setsbox').innerHTML = '';
     if (SS.length) setsRow(true);
+    if (DATA.feat && !query && !cat && !typ && !colf && pmin == null && pmax == null && !sortBy) featBox();
     grid = el('div', 'grid'); $('list').appendChild(grid);
     more();
   }
@@ -391,6 +392,25 @@
     var ui = { sync: function () { [].forEach.call(box.children, function (b, i) { b.classList.toggle('on', p._s === i); }); onPick(); },
       flash: function () { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } };
     (p._ui = p._ui || []).push(ui); return box;
+  }
+  function featBox() {
+    var F = DATA.feat, ps = (F.k || []).map(function (k) { return byCode[k]; }).filter(function (p) { return p && !p.oos; });
+    var box = el('section', 'fbx');
+    if (F.bn) box.innerHTML = '<picture class="fbn"><source media="(max-width:700px)" srcset="img/bnr/' + F.bn + '-m.webp"><img src="img/bnr/' + F.bn + '.webp" alt="" width="1600" height="667" fetchpriority="high"></picture>';
+    if (ps.length) {
+      var h = el('div', 'fbh'); h.innerHTML = '<span></span><b></b><small></small>';
+      h.children[0].textContent = F.eb || ''; h.children[1].textContent = F.t || 'مدل‌های پیشنهادی'; h.children[2].textContent = F.s || '';
+      box.appendChild(h);
+      var row = el('div', 'grid fbr2');
+      ps.forEach(function (p) {
+        var vs = [p]; Object.keys(byCode).forEach(function (k) { var q = byCode[k]; if (q !== p && (q.pid || q.k) === (p.pid || p.k)) vs.push(q); });
+        vs = [p].concat(vs.slice(1).sort(function (a, b) { return (a.oos ? 1 : 0) - (b.oos ? 1 : 0) || (a.r || 0) - (b.r || 0); }));
+        p._v = vs; row.appendChild(card(p));
+      });
+      box.appendChild(row);
+      var t = el('div', 'fbt', 'همهٔ مدل‌ها'); box.appendChild(t);
+    }
+    $('list').appendChild(box);
   }
   function card(p) {
     if (V2) return card2(p);

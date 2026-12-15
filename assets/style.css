@@ -701,3 +701,15 @@ body.v2cat .chips.ctabs:empty{display:none}
 .seo-b .kw{font-size:12px;color:#8a8379}.seo-b details{border-bottom:1px solid #eee;padding:6px 0}.seo-b summary{cursor:pointer;font-weight:700;color:#15130f}
 .seo-b a{color:#15130f;text-decoration:none;border-bottom:1px solid #d8d0c4}.seo-b .ob2{line-height:2.3}
 @media(max-width:700px){.seo-b ul{columns:1}}
+/* brand featured box */
+.fbx{margin:4px 0 22px}
+.fbn{display:block;border-radius:16px;overflow:hidden;margin-bottom:18px;aspect-ratio:1600/667}
+.fbn img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.fbn{aspect-ratio:960/400;border-radius:12px}}
+.fbh{margin:0 0 12px}.fbh span{display:block;font-size:10.5px;letter-spacing:.2em;color:#b3121f;font-weight:700;direction:ltr;text-align:right}
+.fbh b{display:block;font-size:19px;font-weight:800;margin-top:2px}.fbh small{display:block;color:#7a7268;font-size:12.5px;margin-top:2px}
+.grid.fbr2{display:flex!important;gap:16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:6px}
+.grid.fbr2::-webkit-scrollbar{display:none}.grid.fbr2>*{flex:0 0 calc((100% - 64px)/5);min-width:0;scroll-snap-align:start}
+@media(max-width:899px){.grid.fbr2{gap:12px}.grid.fbr2>*{flex-basis:42%}}
+@media(min-width:900px){.grid.fbr2{flex-wrap:wrap;overflow:visible;row-gap:26px}.grid.fbr2>*{flex-basis:calc((100% - 100px)/6)}}
+.fbt{margin:22px 0 4px;padding-top:16px;border-top:1px solid #e6dfd5;font-weight:800;font-size:17px}
