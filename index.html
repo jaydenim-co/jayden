@@ -125,6 +125,17 @@ img{display:block;max-width:100%}
 .hr-nv svg{width:18px;height:18px;stroke:var(--tx);fill:none;stroke-width:2}
 .hr-nv span{font-family:Plex,monospace;font-size:11px;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;direction:ltr}
 
+/* featured brands */
+.tb2{padding:22px 0 26px;border-bottom:1px solid var(--ln)}
+.tb-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px}
+.tb-it{display:block;text-align:center;background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:10px 10px 14px;transition:transform .25s,box-shadow .25s}
+.tb-it:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(40,20,5,.1)}
+.tb-ph{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#f6f4f1}
+.tb-ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tb-it:hover .tb-ph img{transform:scale(1.05)}.tb-ph img.z{transform:scale(1.4)}.tb-it:hover .tb-ph img.z{transform:scale(1.47)}
+.tb-nm{display:block;direction:ltr;margin-top:12px;font-size:19px;line-height:1.2;white-space:nowrap}
+.tb-it small{display:block;color:var(--mut);font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.tb-row{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin:12px -18px 0;padding:2px 18px 4px;scroll-snap-type:x mandatory;scroll-padding:0 18px}.tb-row::-webkit-scrollbar{display:none}.tb-it{flex:none;width:42%;scroll-snap-align:start;padding:8px 8px 12px}.tb-nm{font-size:15px}.tb2{padding:16px 0 20px}.tb2 .sh h2{font-size:18px}}
 /* stories */
 .st{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:30px;padding:24px 0 26px;border-bottom:1px solid var(--ln)}
 .st-h h2{font-size:22px;font-weight:800;line-height:1.3;margin-top:4px}
@@ -333,7 +344,7 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
   <div class="hd-in">
     <button class="ib" id="mnb" aria-label="منو"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></svg></button>
     <a class="logo" href="./" aria-label="JAYDEN — صفحهٔ اصلی"><b>JAYDEN</b><small>YOU DESERVE IT</small></a>
-    <nav class="nv" aria-label="ناوبری اصلی"><button data-go="cats">دسته‌بندی‌ها</button><button data-go="stories">استوری‌ها</button><button data-go="sel">انتخاب جایدن</button><button data-go="brandsaz">برندها</button><a class="nvc" href="contact/">تماس با ما</a></nav>
+    <nav class="nv" aria-label="ناوبری اصلی"><button data-go="cats">دسته‌بندی‌ها</button><button data-go="topbr">برندهای منتخب</button><button data-go="sel">انتخاب جایدن</button><button data-go="brandsaz">برندها</button><a class="nvc" href="contact/">تماس با ما</a></nav>
     <div class="sbx" id="sbx">
       <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" placeholder="جستجوی مدل، رنگ یا برند…" aria-label="جستجوی محصول" autocomplete="off"></label>
       <div class="gres" id="gres" hidden></div>
@@ -353,9 +364,12 @@ else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true)
   <section class="hero" aria-label="پیشنهادهای ویژه"><div class="hr" id="hr" aria-roledescription="carousel"></div></section>
 
   <main class="wrap">
-    <section class="st" id="stories" aria-label="استوری‌ها">
-      <div class="st-h"><div><span class="eb">JAYDEN STORIES</span><h2>ویترین استوری‌ها</h2></div><a id="igh" target="_blank" rel="noopener">@jaydenim.co</a></div>
-      <div class="st-row" id="strow"></div>
+    <section class="tb2" id="topbr" aria-label="برندهای منتخب">
+      <div class="sh"><div><span class="eb">FEATURED BRANDS</span><h2>برندهای منتخب جایدن</h2></div><button class="more" data-go="brandsaz">همهٔ برندها</button></div>
+      <div class="tb-row"><a class="tb-it" href="michael-kors/"><span class="tb-ph"><img class="z" src="img/michaelkors/MKO-0197.webp" alt="مایکل کورس" loading="lazy" width="400" height="400"></span><span class="tb-nm"><span class="lt lt-mk">MICHAEL KORS</span></span><small>کیف، کفش، لباس و ساعت</small></a><a class="tb-it" href="jw-pei/"><span class="tb-ph"><img src="img/jwpei/JW-0013.webp" alt="جی دبلیو پی" loading="lazy" width="400" height="400"></span><span class="tb-nm"><span class="lt lt-jwpei">JW PEI</span></span><small>کیف و کفش · تخفیف کریسمسی</small></a><a class="tb-it" href="dyson/"><span class="tb-ph"><img src="img/dyson/DY-05.webp" alt="دایسون" loading="lazy" width="400" height="400"></span><span class="tb-nm"><span class="lt lt-dyson">dyson</span></span><small>ایرپ و اتو مو</small></a><a class="tb-it" href="omega-swatch-moonswatch/"><span class="tb-ph"><img src="img/moonswatch/MS-007-1.webp" alt="امگا سواچ" loading="lazy" width="400" height="400"></span><span class="tb-nm"><span class="lt lt-omega">OMEGA</span><span class="lt lt-x">×</span><span class="lt lt-swatch">SWATCH</span></span><small>MoonSwatch اورجینال</small></a><a class="tb-it" href="ralph-lauren/"><span class="tb-ph"><img src="img/ralphlauren/RL-M26644627-4-1.webp" alt="رالف لورن" loading="lazy" width="400" height="400"></span><span class="tb-nm"><span class="lt lt-rl">RALPH LAUREN</span></span><small>کاپشن، بافت و پوشاک · حراج</small></a></div>
+    </section>
+    <section class="st" id="stories" aria-label="استوری‌ها" hidden>
+      <div class="st-row" id="strow"></div><a id="igh" hidden></a>
     </section>
 
     <section class="rv" id="revs" aria-label="رضایت مشتریان">
@@ -483,7 +497,7 @@ var BN=[['jwpei','jwpei3','JW PEI · شروع تخفیفات کریسمسی'],['
 var SEEN={};try{SEEN=JSON.parse(localStorage.getItem('jd_seen')||'{}')}catch(e){}
 function markSeen(id){SEEN[id]=1;try{localStorage.setItem('jd_seen',JSON.stringify(SEEN))}catch(e){}}
 var ST=[],si=0,sT=null,s0=0,SD=6000,sPause=false;
-fetch('stories.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+if(!$('stories').hidden)fetch('stories.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
   ST=(d.items||[]).filter(function(x){var m=(x.link||'').match(/b=(\w+)/);return !m||byS[m[1]]});
   if(!ST.length)throw 0;
   ST.sort(function(a,b){return (SEEN[a.id]?1:0)-(SEEN[b.id]?1:0)});
@@ -641,6 +655,6 @@ addEventListener('hashchange',show);show();
 <div class="rvg" id="rvg" hidden><div class="rvg-h"><b>رضایت مشتریان جایدن</b><button id="rvgx" aria-label="بستن">×</button></div><div class="rvg-y" id="rvgy"></div><div class="rvg-l" id="rvgl"></div></div>
 <div class="rvb" id="rvb" role="dialog" aria-modal="true" aria-label="رضایت مشتری" hidden><button class="rvx" id="rvx" aria-label="بستن">×</button><button class="rvnx" id="rvnx" aria-label="بعدی">‹</button><figure><img id="rvi" alt="رضایت مشتری جایدن"><figcaption id="rvd"></figcaption></figure><button class="rvp" id="rvp" aria-label="قبلی">›</button><span id="rvc"></span></div>
 <script src="assets/reviews.js?v=3" defer></script>
-<script src="assets/xmas.js?v=2" defer></script>
+<script src="assets/xmas.js?v=3" defer></script>
 </body>
 </html>
