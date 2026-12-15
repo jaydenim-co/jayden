@@ -153,6 +153,7 @@
     render();
   }
   function pickCat(c, btn) {
+    if (/m=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     cat = c; typ = null;
     try { if (c) { clarity('event', 'category'); clarity('set', 'category', slug + ':' + (btn.textContent || '').replace(/[\d۰-۹\s]+$/, '').trim()); } } catch (e) {}
     [].forEach.call($('chips').children, function (b) { b.classList.toggle('on', b === btn); });
@@ -252,6 +253,8 @@
     if (sortBy) pool = pool.slice().sort(function (a, b) { return sortBy === 'asc' ? a.f - b.f : b.f - a.f; });
     else if (pool.length && pool[0].r != null) pool = pool.slice().sort(function (a, b) { return (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
     pool = pool.filter(function (p) { return !p.oos; }).concat(pool.filter(function (p) { return p.oos; }));
+    if (BR.bymodel && !query && !typ && !colf && pmin == null && pmax == null && !sortBy) { famView(pool); return; }
+    FAM = null;
     if (V2) { var gm = {}, gl = []; pool.forEach(function (p) { var id = p.pid || p.k; if (!gm[id]) { gm[id] = { rep: p, v: [] }; gl.push(gm[id]); } gm[id].v.push(p); }); pool = gl.map(function (g) { g.rep._v = g.v; return g.rep; }); }
     $('count').textContent = fn(pool.length) + (V2 ? ' مدل' : ' محصول');
     fState();
@@ -393,6 +396,87 @@
       flash: function () { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } };
     (p._ui = p._ui || []).push(ui); return box;
   }
+  var FAM = null, SZO = function (b) { b = ' ' + b.toLowerCase() + ' '; return /\smini\s/.test(b) ? 1 : /\ssmall\s/.test(b) ? 2 : /\smedium\s/.test(b) ? 3 : /\slarge\s/.test(b) ? 5 : /\swide\s|\scolumn\s/.test(b) ? 6 : /wallet|card|strap|chain\s*$/.test(b) ? 8 : 4; };
+  var SZF = { 1: 'مینی', 2: 'کوچک', 3: 'متوسط', 5: 'بزرگ', 6: 'عریض' };
+  function famKey(p) { var w = p.b.replace(/-/g, ' ').split(/\s+/), k = (w[0] === 'FEI' || w[0] === 'The' || (w[0] === 'Mini' && w[1])) ? w.slice(0, 2).join(' ') : w[0]; return (p._c && p._c.id === 'shoes' ? 'S|' : 'B|') + k; }
+  function famName(k) { return k.slice(2); }
+  function allItems() { var a = []; (DATA.cats || []).forEach(function (c) { a = a.concat(c.items); }); return a; }
+  function families(items) {
+    var F = {}, L = [];
+    items.forEach(function (p) { var k = famKey(p); if (!F[k]) { F[k] = { k: k, n: famName(k), it: [] }; L.push(F[k]); } F[k].it.push(p); });
+    L.forEach(function (f) {
+      var ins = f.it.filter(function (p) { return !p.oos; }), base = ins.length ? ins : f.it;
+      base.sort(function (a, b) { return (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
+      f.rep = base[0]; f.r = base[0].r == null ? 1e9 : base[0].r; f.oos = !ins.length;
+      f.min = Math.min.apply(null, base.map(function (p) { return p.f; }));
+      var st = {}; f.it.forEach(function (p) { st[p.b] = 1; }); f.ns = Object.keys(st).length;
+      var seen = {}; f.sw = base.filter(function (p) { var c = (p.c || '').toLowerCase(); if (seen[c]) return false; seen[c] = 1; return true; }); f.nc = f.sw.length;
+    });
+    return L;
+  }
+  function famCard(f, cover) {
+    var p = cover || f.rep, a = el('a', 'fcard' + (f.oos ? ' oos' : '')); a.href = location.pathname + location.search + '#m=' + encodeURIComponent(f.k);
+    a.innerHTML = '<span class="fc-ph"><img loading="lazy" decoding="async" alt=""><span class="fc-off"></span></span><span class="fc-b"><b class="fc-n"></b><span class="fc-m"></span><span class="fc-sw"></span><span class="fc-p"></span><span class="fc-go">مشاهدهٔ رنگ‌ها و سایزها ‹</span></span>';
+    a.querySelector('img').src = p.i[0]; a.querySelector('img').alt = f.n;
+    var off = a.querySelector('.fc-off'); if (p.d > 0) off.textContent = 'تا ' + fn(Math.max.apply(null, f.it.map(function (q) { return q.d || 0; }))) + '٪ تخفیف'; else off.remove();
+    a.querySelector('.fc-n').textContent = f.n;
+    a.querySelector('.fc-m').textContent = [f.ns > 1 ? fn(f.ns) + ' طرح' : (p.x || '').split(' · ')[0], fn(f.nc) + ' رنگ'].filter(Boolean).join(' · ');
+    var sw = a.querySelector('.fc-sw'), show = f.sw.slice(0, 5);
+    show.forEach(function (q) { var i = el('i'); i.innerHTML = '<img loading="lazy" alt="">'; i.firstChild.src = q.i[0]; i.title = q.c; sw.appendChild(i); });
+    if (f.sw.length > 5) sw.appendChild(el('em', null, '+' + fn(f.sw.length - 5)));
+    a.querySelector('.fc-p').innerHTML = f.oos ? 'فعلاً ناموجود' : '<small>از</small> ' + fa(f.min) + ' <small>تومان</small>';
+    a.onclick = function (e) { e.preventDefault(); openFam(f.k); };
+    return a;
+  }
+  function famView(src) {
+    var L = families(src).sort(function (a, b) { return (a.oos ? 1 : 0) - (b.oos ? 1 : 0) || a.r - b.r; });
+    var hm = location.hash.match(/m=([^&]+)/);
+    if (hm) { var k = decodeURIComponent(hm[1]); if (families(allItems()).some(function (f) { return f.k === k; })) { showFam(k); return; } }
+    FAM = null;
+    $('count').textContent = fn(L.length) + ' مدل';
+    fState();
+    var list = $('list'); list.innerHTML = ''; shown = 0; grid = null; pool = [];
+    if (!cat) featBox(true);
+    var h = el('div', 'fbt', cat ? '' : 'همهٔ مدل‌ها'); if (!cat) list.appendChild(h);
+    var g = el('div', 'fgrid'); L.forEach(function (f) { g.appendChild(famCard(f)); }); list.appendChild(g);
+  }
+  function openFam(k) { history.pushState({ m: k }, '', location.pathname + location.search + '#m=' + encodeURIComponent(k)); showFam(k); }
+  function showFam(k) {
+    var f = families(allItems()).filter(function (x) { return x.k === k; })[0]; if (!f) { render(); return; }
+    FAM = k; try { clarity('event', 'model_open'); clarity('set', 'model', f.n); } catch (e) {}
+    var list = $('list'); list.innerHTML = ''; pool = [];
+    $('count').textContent = '';
+    var hd = el('div', 'fm-h');
+    hd.innerHTML = '<button type="button" class="fm-back">› همهٔ مدل‌ها</button><span class="fm-eb"></span><h2></h2><p></p>';
+    hd.querySelector('.fm-eb').textContent = (BR.name || DATA.brand || '') + ' · ' + (f.k[0] === 'S' ? 'SHOES' : 'BAGS');
+    hd.querySelector('h2').textContent = 'مدل ' + f.n;
+    hd.querySelector('p').textContent = fn(f.ns) + ' طرح و سایز · ' + fn(f.nc) + ' رنگ · از ' + fa(f.min) + ' تومان';
+    hd.querySelector('.fm-back').onclick = function () { if (history.state && history.state.m) history.back(); else { history.replaceState(null, '', location.pathname + location.search); FAM = null; render(); } };
+    list.appendChild(hd);
+    var S = {}, SL = [];
+    f.it.forEach(function (p) { if (!S[p.b]) { S[p.b] = { b: p.b, it: [] }; SL.push(S[p.b]); } S[p.b].it.push(p); });
+    SL.forEach(function (s) { s.it.sort(function (a, b) { return (a.oos ? 1 : 0) - (b.oos ? 1 : 0) || (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); }); s.z = SZO(s.b); s.r = s.it[0].oos ? 1e9 : (s.it[0].r == null ? 1e8 : s.it[0].r); });
+    SL.sort(function (a, b) { return a.z - b.z || a.r - b.r; });
+    if (SL.length > 1) {
+      var nav = el('div', 'fm-nav');
+      SL.forEach(function (s, i) { var b = el('button', null); b.type = 'button'; b.textContent = s.b.replace(new RegExp('^' + f.n + '\\s*'), '') || s.b; b.onclick = function () { var t = $('fms' + i); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 150, behavior: 'smooth' }); }; nav.appendChild(b); });
+      list.appendChild(nav);
+    }
+    SL.forEach(function (s, i) {
+      var sec = el('section', 'fm-s'); sec.id = 'fms' + i;
+      var p0 = s.it[0], ins = s.it.filter(function (p) { return !p.oos; });
+      var mn = Math.min.apply(null, (ins.length ? ins : s.it).map(function (p) { return p.f; })), mx = Math.max.apply(null, (ins.length ? ins : s.it).map(function (p) { return p.f; }));
+      var h = el('div', 'fm-sh'); h.innerHTML = '<div><b></b><small></small></div><span></span>';
+      h.querySelector('b').textContent = s.b;
+      h.querySelector('small').textContent = [SZF[s.z] ? 'سایز ' + SZF[s.z] : '', p0.x || '', fn(ins.length || s.it.length) + ' رنگ'].filter(Boolean).join(' · ');
+      h.querySelector('span').innerHTML = (mn === mx ? '' : '<small>از</small> ') + fa(mn) + ' <small>تومان</small>';
+      sec.appendChild(h);
+      var g = el('div', 'grid fm-g');
+      s.it.forEach(function (p) { p._v = [p]; var c = card(p); var t = c.querySelector('.t2'); if (t) t.textContent = p.c || p.b; var m = c.querySelector('.m2'); if (m) m.textContent = p.oos ? 'ناموجود' : ''; g.appendChild(c); });
+      sec.appendChild(g); list.appendChild(sec);
+    });
+    window.scrollTo({ top: 0 });
+  }
   function featBox() {
     var F = DATA.feat, ps = (F.k || []).map(function (k) { return byCode[k]; }).filter(function (p) { return p && !p.oos; });
     var box = el('section', 'fbx');
@@ -402,6 +486,7 @@
       h.children[0].textContent = F.eb || ''; h.children[1].textContent = F.t || 'مدل‌های پیشنهادی'; h.children[2].textContent = F.s || '';
       box.appendChild(h);
       var row = el('div', 'grid fbr2');
+      if (BR.bymodel) { var FL = families(allItems()), seen = {}; ps.forEach(function (p) { var k = famKey(p); if (seen[k]) return; seen[k] = 1; var f = FL.filter(function (x) { return x.k === k; })[0]; if (f) row.appendChild(famCard(f, p)); }); row.className = 'fgrid fbr2'; box.appendChild(row); $('list').appendChild(box); return; }
       ps.forEach(function (p) {
         var vs = [p]; Object.keys(byCode).forEach(function (k) { var q = byCode[k]; if (q !== p && (q.pid || q.k) === (p.pid || p.k)) vs.push(q); });
         vs = [p].concat(vs.slice(1).sort(function (a, b) { return (a.oos ? 1 : 0) - (b.oos ? 1 : 0) || (a.r || 0) - (b.r || 0); }));
@@ -546,10 +631,16 @@
     grp.forEach(function (q) {
       var b = el('button', q === p ? 'on' : ''); b.type = 'button'; b.setAttribute('aria-pressed', q === p ? 'true' : 'false');
       var im = el('img'); im.src = q.i[0]; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); b.appendChild(el('span', null, q.c));
-      b.onclick = function () { openP(q, true); history.replaceState(null, '', '#p=' + encodeURIComponent(q.k)); };
+      b.onclick = function () { openP(q, true); history.replaceState(null, '', location.pathname + location.search + '#p=' + encodeURIComponent(q.k)); };
       cl.appendChild(b);
     });
     $('pcode').textContent = p.k + ' · ' + (p.br ? p.br + ' ' : '') + p.b + (p.c ? ' - ' + p.c : '');
+    var sh = $('pshare'); if (!sh) { sh = el('button', 'pshare'); sh.id = 'pshare'; sh.type = 'button'; $('pcode').parentNode.insertBefore(sh, $('pcode').nextSibling); }
+    sh.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>کپی لینک این محصول</span>';
+    sh.onclick = function () { var u = location.origin + location.pathname + location.search + '#p=' + encodeURIComponent(p.k), t = (BR.name || DATA.brand || '') + ' · ' + p.b + (p.c ? ' - ' + p.c : '');
+      try { clarity('event', 'product_share'); } catch (e) {}
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
+      try { navigator.clipboard.writeText(u).then(function () { toast('لینک محصول کپی شد'); }, function () { prompt('لینک محصول:', u); }); } catch (e) { prompt('لینک محصول:', u); } };
     var msg = orderMsg(p);
     var o = $('porder'); o.innerHTML = '';
     if (DEAL && !p.oos) { o.appendChild(cartBtn(p, true)); if (p.f < DMIN) o.appendChild(el('div', 'dmin big', 'حداقل فاکتور این بخش ' + fa(DMIN) + ' تومان است؛ این محصول را به سبد اضافه کنید و با چند محصول دیگر سفارش دهید.')); }
@@ -561,11 +652,11 @@
       o.appendChild(a);
     });
     $('sheet').classList.add('open'); $('sheet').scrollTop = 0; document.body.style.overflow = 'hidden';
-    if (!fromHash) history.pushState({ p: p.k }, '', '#p=' + encodeURIComponent(p.k));
+    if (!fromHash) history.pushState({ p: p.k }, '', location.pathname + location.search + '#p=' + encodeURIComponent(p.k));
   }
   function closeP() { $('sheet').classList.remove('open'); document.body.style.overflow = ''; }
-  $('close').onclick = function () { if (history.state && history.state.p) history.back(); else { closeP(); history.replaceState(null, '', location.pathname + location.search); } };
-  window.addEventListener('popstate', function () { var m = location.hash.match(/p=([^&]+)/); if (m && byCode[decodeURIComponent(m[1])]) openP(byCode[decodeURIComponent(m[1])], true); else closeP(); });
+  $('close').onclick = function () { if (history.state && history.state.p) history.back(); else { closeP(); history.replaceState(null, '', location.pathname + location.search + (FAM ? '#m=' + encodeURIComponent(FAM) : '')); } };
+  window.addEventListener('popstate', function () { var m = location.hash.match(/p=([^&]+)/); if (m && byCode[decodeURIComponent(m[1])]) { openP(byCode[decodeURIComponent(m[1])], true); return; } var wasOpen = $('sheet').classList.contains('open'); closeP(); if (BR.bymodel && !wasOpen) { var mm = location.hash.match(/m=([^&]+)/); if (mm) showFam(decodeURIComponent(mm[1])); else { FAM = null; render(); } } });
 
   function dealBrands(d) {
     ['tabs', 'chips', 'chips2'].forEach(function (id) { if ($(id)) $(id).style.display = 'none'; });
