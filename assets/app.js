@@ -5,7 +5,8 @@
   var fa = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬').replace(/\d/g, function (d) { return FA[d]; }); };
   var fn = function (n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); };
   var $ = function (id) { return document.getElementById(id); };
-  var slug = new URLSearchParams(location.search).get('b') || window.JB || 'jwpei';
+  var LQS = location.search + (window.JQ ? (location.search ? '&' : '?') + String(window.JQ).replace(/^\?/, '') : '');
+  var slug = new URLSearchParams(LQS).get('b') || window.JB || 'jwpei';
   var DATA, cat = null, colf = null, pmin = null, pmax = null, query = '', shown = 0, pool = [], byCode = {}, byGroup = {};
   var PAGE = 40, io, V2 = false;
   var DMIN = (C.deal && C.deal.min) || 25000000, CART = [], DEAL = false;
@@ -15,7 +16,7 @@
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
-  var qs = (location.search.match(/[?&]s=([a-z]+)/) || [])[1]; if (qs) { var bk = document.querySelector('.top .back, a.back'); var ls = (location.search.match(/[?&]ls=([a-z]+)/) || [])[1]; if (bk) bk.href = (qs === 'deal' || slug === 'watches') ? './' : './#' + qs; var SC = (C.sections || []).filter(function (x) { return x.id === qs; })[0], sm = document.querySelector('.bar2 small'); if (SC && sm) sm.innerHTML = '<a class="crumb" href="./#' + qs + '">بخش ' + SC.fa + '</a>'; }
+  var qs = (LQS.match(/[?&]s=([a-z]+)/) || [])[1]; if (qs) { var bk = document.querySelector('.top .back, a.back'); var ls = (LQS.match(/[?&]ls=([a-z]+)/) || [])[1]; if (bk) bk.href = (qs === 'deal' || slug === 'watches') ? './' : './#' + qs; var SC = (C.sections || []).filter(function (x) { return x.id === qs; })[0], sm = document.querySelector('.bar2 small'); if (SC && sm) sm.innerHTML = '<a class="crumb" href="./#' + qs + '">بخش ' + SC.fa + '</a>'; }
   var group = '', sortBy = '', BR = (C.brands || []).filter(function (b) { return b.slug === slug; })[0] || {};
 
   function getData(n) {
@@ -40,7 +41,7 @@
     if (BR.promo) document.querySelector('.bar2').insertAdjacentHTML('afterend', '<div class="bpromo">🔥 ' + BR.promo + '</div>');
     if (BR.deal && d.fams) {
       d.cats.forEach(function (c) { c.items.forEach(function (p) { p._c = c; byCode[p.k] = p; }); });
-      var FB = new URLSearchParams(location.search).get('fb'), FM = d.fams.filter(function (x) { return x.id === FB; })[0];
+      var FB = new URLSearchParams(LQS).get('fb'), FM = d.fams.filter(function (x) { return x.id === FB; })[0];
       if (!FM) { dealBrands(d); return; }
       d.cats = d.cats.map(function (c) { return { id: c.id, fa: c.fa, g: c.g, items: c.items.filter(function (i) { return i.fm === FB; }) }; }).filter(function (c) { return c.items.length; });
       d.groups = d.groups.filter(function (g) { return d.cats.some(function (c) { return c.g === g.id; }); });
@@ -51,7 +52,7 @@
     if (DEAL) cartInit();
     var tabs = $('tabs');
     if (d.lines) {
-      var qln = (location.search.match(/[?&]ln=([a-z]+)/) || [])[1];
+      var qln = (LQS.match(/[?&]ln=([a-z]+)/) || [])[1];
       line = d.lines.some(function (x) { return x.id === qln; }) ? qln : d.lines[0].id;
       var lb = el('div', 'lines'); lb.id = 'lines';
       d.lines.forEach(function (x) {
@@ -84,11 +85,12 @@
     });
     tabLabels();
     if (BR.ui !== 'v1' && !DEAL) v2Layout();
-    var m = location.hash.match(/p=([^&]+)/), hp = m && byCode[decodeURIComponent(m[1])];
-    var qg = (location.search.match(/[?&]g=([a-z]+)/) || [])[1], okg = d.groups && d.groups.some(function (x) { return x.id === qg; });
+    var m = location.hash.match(/p=([^&]+)/), hp = (m && byCode[decodeURIComponent(m[1])]) || (window.JP && byCode[window.JP]) || null;
+    if (d.url && /brand\.html$/.test(location.pathname)) { try { history.replaceState(null, '', brandURL() + (hp ? '' : location.hash)); } catch (e) {} }
+    var qg = (LQS.match(/[?&]g=([a-z]+)/) || [])[1], okg = d.groups && d.groups.some(function (x) { return x.id === qg; });
     if (hp && d.lines && lnOf(hp._c) !== line) { line = lnOf(hp._c); lineUI(); tabLabels(); }
     setGroup(hp && hp._c.g ? hp._c.g : (d.groups ? (okg ? qg : d.groups[0].id) : ''));
-    if (hp) openP(hp, true);
+    if (hp) { openP(hp, true); var hpp = pPath(hp); if (hpp && location.pathname !== hpp) { try { history.replaceState(null, '', hpp); } catch (e) {} } }
   }).catch(function (e) { try { console.error(e); } catch (x) {} $('list').innerHTML = '<div class="empty">اینترنت ضعیف است و کاتالوگ بارگذاری نشد.<br><button type="button" class="retry" onclick="location.reload()">تلاش دوباره</button></div>'; try { clarity('event', 'load_fail'); } catch (e) {} });
 
   var line = null;
@@ -666,13 +668,13 @@
     grp.forEach(function (q) {
       var b = el('button', q === p ? 'on' : ''); b.type = 'button'; b.setAttribute('aria-pressed', q === p ? 'true' : 'false');
       var im = el('img'); im.src = q.i[0]; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); b.appendChild(el('span', null, q.c));
-      b.onclick = function () { openP(q, true); history.replaceState(null, '', location.pathname + location.search + '#p=' + encodeURIComponent(q.k)); };
+      b.onclick = function () { openP(q, true); history.replaceState(null, '', pURL(q)); };
       cl.appendChild(b);
     });
     $('pcode').textContent = p.k + ' · ' + (p.br ? p.br + ' ' : '') + p.b + (p.c ? ' - ' + p.c : '');
     var sh = $('pshare'); if (!sh) { sh = el('button', 'pshare'); sh.id = 'pshare'; sh.type = 'button'; $('pcode').parentNode.insertBefore(sh, $('pcode').nextSibling); }
     sh.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>کپی لینک این محصول</span>';
-    sh.onclick = function () { var u = location.origin + location.pathname + location.search + '#p=' + encodeURIComponent(p.k), t = (BR.name || DATA.brand || '') + ' · ' + p.b + (p.c ? ' - ' + p.c : '');
+    sh.onclick = function () { var u = location.origin + pURL(p), t = (BR.name || DATA.brand || '') + ' · ' + p.b + (p.c ? ' - ' + p.c : '');
       try { clarity('event', 'product_share'); } catch (e) {}
       if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
       try { navigator.clipboard.writeText(u).then(function () { toast('لینک محصول کپی شد'); }, function () { prompt('لینک محصول:', u); }); } catch (e) { prompt('لینک محصول:', u); } };
@@ -687,11 +689,14 @@
       o.appendChild(a);
     });
     $('sheet').classList.add('open'); $('sheet').scrollTop = 0; document.body.style.overflow = 'hidden';
-    if (!fromHash) history.pushState({ p: p.k }, '', location.pathname + location.search + '#p=' + encodeURIComponent(p.k));
+    if (!fromHash) history.pushState({ p: p.k }, '', pURL(p));
   }
+  function pPath(p) { return DATA && DATA.url && p && p.u ? '/' + DATA.url + '/' + p.u + '/' : null; }
+  function brandURL() { if (!DATA || !DATA.url) return location.pathname + location.search; if (window.jaydenPretty && location.search) { var pr = window.jaydenPretty('brand.html' + location.search + (location.search.indexOf('b=') < 0 ? '&b=' + slug : '')); if (pr) return pr.split('#')[0]; } var q = new URLSearchParams(location.search); q.delete('b'); var x = q.toString(); return '/' + DATA.url + '/' + (window.JS ? window.JS + '/' : '') + (x ? '?' + x : ''); }
+  function pURL(p) { var pp = pPath(p); return pp ? pp : location.pathname + location.search + '#p=' + encodeURIComponent(p.k); }
   function closeP() { $('sheet').classList.remove('open'); document.body.style.overflow = ''; }
-  $('close').onclick = function () { if (history.state && history.state.p) history.back(); else { closeP(); history.replaceState(null, '', location.pathname + location.search + (FAM ? '#m=' + encodeURIComponent(FAM) : '')); } };
-  window.addEventListener('popstate', function () { var m = location.hash.match(/p=([^&]+)/); if (m && byCode[decodeURIComponent(m[1])]) { openP(byCode[decodeURIComponent(m[1])], true); return; } var wasOpen = $('sheet').classList.contains('open'); closeP(); if (BR.bymodel && !wasOpen) { var mm = location.hash.match(/m=([^&]+)/); if (mm) showFam(decodeURIComponent(mm[1])); else { FAM = null; render(); } } });
+  $('close').onclick = function () { if (history.state && history.state.p) history.back(); else { closeP(); history.replaceState(null, '', (pPath({ u: 1 }) && location.pathname.indexOf('/' + DATA.url + '/') === 0 ? brandURL() : location.pathname + location.search) + (FAM ? '#m=' + encodeURIComponent(FAM) : '')); } };
+  window.addEventListener('popstate', function () { var m = location.hash.match(/p=([^&]+)/); if (m && byCode[decodeURIComponent(m[1])]) { openP(byCode[decodeURIComponent(m[1])], true); return; } if (DATA && DATA.url) { var pm = location.pathname.match(/^\/[^/]+\/([^/]+)\/$/), pk = pm && Object.keys(byCode).filter(function (k) { return byCode[k].u === pm[1]; })[0]; if (pk && location.pathname.indexOf('/' + DATA.url + '/') === 0) { openP(byCode[pk], true); return; } } var wasOpen = $('sheet').classList.contains('open'); closeP(); if (BR.bymodel && !wasOpen) { var mm = location.hash.match(/m=([^&]+)/); if (mm) showFam(decodeURIComponent(mm[1])); else { FAM = null; render(); } } });
 
   function dealBrands(d) {
     ['tabs', 'chips', 'chips2'].forEach(function (id) { if ($(id)) $(id).style.display = 'none'; });
