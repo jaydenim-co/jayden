@@ -245,7 +245,8 @@
   })();
   function render() {
     var src = [];
-    (cat ? [cat] : cats()).forEach(function (c) { src = src.concat(c.items); });
+    var GX = (DATA.feat && DATA.feat.gens && !cat && !query) ? DATA.feat.gens : null;
+    (cat ? [cat] : cats()).forEach(function (c) { if (GX && GX.indexOf(c.id) >= 0) return; src = src.concat(c.items); });
     types(src);
     if (typ) src = src.filter(function (p) { return p.t === typ; });
     priceUI(src); colorUI(src);
@@ -518,6 +519,18 @@
     var F = DATA.feat, ps = (F.k || []).map(function (k) { return byCode[k]; }).filter(function (p) { return p && !p.oos; });
     var box = el('section', 'fbx');
     if (F.bn) box.innerHTML = '<picture class="fbn"><source media="(max-width:700px)" srcset="img/bnr/' + F.bn + '-m.webp"><img src="img/bnr/' + F.bn + '.webp" alt="" width="1600" height="667" fetchpriority="high"></picture>';
+      if (F.gens) { var h0 = el('div', 'fbh'); h0.innerHTML = '<span></span><b></b><small></small>'; h0.children[0].textContent = F.eb || ''; h0.children[1].textContent = F.t || ''; h0.children[2].textContent = F.s || ''; box.appendChild(h0); }
+      if (F.gens) { var gw = el('div', 'gens'); F.gens.forEach(function (gid) { var gc = (DATA.cats || []).filter(function (c) { return c.id === gid; })[0]; if (!gc || !gc.items.length) return;
+          var ins = gc.items.filter(function (p) { return !p.oos; }), mn = Math.min.apply(null, (ins.length ? ins : gc.items).map(function (p) { return p.f; }));
+          var t = el('button', 'gen'); t.type = 'button';
+          t.innerHTML = '<span class="gen-ph"><img alt="" loading="lazy"></span><span class="gen-b"><b></b><small></small><span class="gen-m"></span><span class="gen-go">مشاهدهٔ مدل‌ها ‹</span></span>';
+          t.querySelector('img').src = (F.gimg && F.gimg[gid]) || gc.items[0].i[0]; t.querySelector('b').textContent = gc.fa;
+          t.querySelector('small').textContent = (F.gsub && F.gsub[gid]) || '';
+          t.querySelector('.gen-m').innerHTML = fn(gc.items.length) + ' مدل و رنگ · از <b>' + fa(mn) + '</b> تومان';
+          if (F.gbadge && F.gbadge[gid]) t.querySelector('.gen-ph').appendChild(el('i', 'gen-bd', F.gbadge[gid]));
+          t.onclick = function () { var tb = [].slice.call(($('tabs') || document).querySelectorAll('button')).filter(function (x) { return x.textContent.trim() === gc.fa; })[0]; if (tb) tb.click(); else { cat = gc; render(); } window.scrollTo({ top: Math.max(0, ($('list').getBoundingClientRect().top + window.scrollY) - 160), behavior: 'smooth' }); try { clarity('event', 'gen_' + gid); } catch (e) {} };
+          gw.appendChild(t); });
+        box.appendChild(gw); box.appendChild(el('div', 'fbt', F.rest || 'همهٔ مدل‌ها')); $('list').appendChild(box); return; }
     if (ps.length) {
       var h = el('div', 'fbh'); h.innerHTML = '<span></span><b></b><small></small>';
       h.children[0].textContent = F.eb || ''; h.children[1].textContent = F.t || 'مدل‌های پیشنهادی'; h.children[2].textContent = F.s || '';
@@ -648,7 +661,7 @@
       pf.innerHTML = '';
       if (p.pz) { var pzx = el('div', 'pzbox'); pzx.innerHTML = '<b>✍️ این مدل پرسونالایز می‌شود</b><span>هر اسمی که بخواهید روی بند ساعت حک می‌شود. هنگام سفارش در دایرکت یا واتساپ، اسم موردنظر را بفرستید.</span>'; pf.appendChild(pzx); }
       if (p.ds) { pf.appendChild(el('div', 'lbl', 'درباره این محصول')); pf.appendChild(el('div', 'finc fds', p.ds)); }
-      if (p.inc) { pf.appendChild(el('div', 'lbl', 'داخل بسته')); pf.appendChild(el('div', 'finc', p.inc)); }
+      if (p.inc || p.box) { pf.appendChild(el('div', 'lbl', 'داخل بسته')); pf.appendChild(el('div', 'finc', p.inc || p.box)); }
       if (p.ft && p.ft.length) {
         pf.appendChild(el('div', 'lbl', 'اطلاعات تکمیلی و امکانات'));
         var ul = el('ul', 'flist'); p.ft.forEach(function (t) { ul.appendChild(el('li', null, t)); }); pf.appendChild(ul);
