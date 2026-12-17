@@ -776,3 +776,4 @@ body.v2cat .chips.ctabs:empty{display:none}
 .tl-p{display:block;font-size:12px;font-weight:800;margin-top:2px}.tl-p small{font-weight:600;font-size:9.5px;color:#8a8076}
 .tl.oos{opacity:.55}
 @media(max-width:620px){.fz-h{padding:10px 12px;border-radius:12px}.fz-t b{font-size:17px}.fz-m{width:100%;justify-content:space-between}.tl-c{font-size:11.5px}.tl-p{font-size:11px}}
+.fds{font-weight:500;font-size:13.5px;line-height:2.05;white-space:pre-line;text-align:justify}
