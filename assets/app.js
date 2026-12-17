@@ -523,6 +523,14 @@
       h.children[0].textContent = F.eb || ''; h.children[1].textContent = F.t || 'مدل‌های پیشنهادی'; h.children[2].textContent = F.s || '';
       box.appendChild(h);
       var row = el('div', 'grid fbr2');
+      if (ps.length === 1 && !BR.bymodel) { var p1 = ps[0], sp = el('div', 'fsp');
+        sp.innerHTML = '<span class="fsp-ph"><img alt=""><i class="fsp-tag">پیشنهاد ویژه</i></span><div class="fsp-b"><small class="fsp-br"></small><b class="fsp-n"></b><span class="fsp-c"></span><ul></ul><div class="fsp-pr"><b></b><s></s><em></em></div><button type="button" class="fsp-go">مشاهده، عکس‌ها و سفارش</button></div>';
+        sp.querySelector('img').src = p1.i[0]; sp.querySelector('img').alt = p1.b;
+        sp.querySelector('.fsp-br').textContent = p1.br || BR.name || ''; sp.querySelector('.fsp-n').textContent = p1.b; sp.querySelector('.fsp-c').textContent = p1.c || '';
+        (p1.ft || []).slice(0, 4).forEach(function (t) { sp.querySelector('ul').appendChild(el('li', null, t)); });
+        sp.querySelector('.fsp-pr b').textContent = fa(p1.f) + ' تومان'; if (p1.o) sp.querySelector('.fsp-pr s').textContent = fa(p1.o); if (p1.d) sp.querySelector('.fsp-pr em').textContent = fn(p1.d) + '٪ تخفیف';
+        sp.onclick = function () { openP(p1); };
+        box.appendChild(sp); var tt = el('div', 'fbt', 'همهٔ مدل‌ها'); box.appendChild(tt); $('list').appendChild(box); return; }
       if (BR.bymodel) { var FL = families(allItems()), seen = {}; ps.forEach(function (p) { var k = famKey(p); if (seen[k]) return; seen[k] = 1; var f = FL.filter(function (x) { return x.k === k; })[0]; if (f) row.appendChild(famCard(f, p)); }); row.className = 'fgrid fbr2'; box.appendChild(row); $('list').appendChild(box); return; }
       ps.forEach(function (p) {
         var vs = [p]; Object.keys(byCode).forEach(function (k) { var q = byCode[k]; if (q !== p && (q.pid || q.k) === (p.pid || p.k)) vs.push(q); });
