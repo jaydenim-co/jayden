@@ -112,7 +112,7 @@
     hd.querySelector('h2').textContent = 'کالکشن ' + (BR.fa || BR.name || DATA.brand);
     hd.appendChild($('tabs')); co.appendChild(hd);
     var useCat = !DATA.types;
-    if (useCat) { co.appendChild($('chips')); $('chips').classList.add('ctabs'); $('chips2').style.display = 'none'; document.body.classList.add('v2cat'); } else co.appendChild($('chips2'));
+    if (useCat) { co.appendChild($('chips')); $('chips').classList.add('ctabs', 'cimg'); $('chips2').style.display = 'none'; document.body.classList.add('v2cat'); } else co.appendChild($('chips2'));
     var t2 = document.querySelector('.tools2'); t2.insertBefore($('fbtn'), t2.firstChild); co.appendChild(t2);
     var SO = $('sort');
     var r2 = el('div', 'c-r'); r2.appendChild($('count')); co.appendChild(r2);
@@ -145,14 +145,27 @@
     if (cs.length > 1) {
       var total = cs.reduce(function (s, c) { return s + c.items.length; }, 0);
       var all = el('button', 'on'); all.innerHTML = 'همه <small></small>'; all.querySelector('small').textContent = fn(total);
+      if (V2) ciCard(all, 'همه', total, cs.map(function (c) { return ciPic(c.items); }));
       all.onclick = function () { pickCat(null, all); }; chips.appendChild(all);
       cs.forEach(function (c) {
         var b = el('button'); b.innerHTML = '<span></span> <small></small>';
         b.firstChild.textContent = c.fa; b.querySelector('small').textContent = fn(c.items.length);
+        if (V2) ciCard(b, c.fa, c.items.length, [ciPic(c.items)]);
         b.onclick = function () { pickCat(c, b); fOpen(false); }; chips.appendChild(b);
       });
     }
     render();
+  }
+  /* category cards with a sample photo (brand pages, v2 layout) */
+  function ciPic(items) { var c = items.filter(function (x) { return x.i && x.i.length; }), top = c.filter(function (x) { return !x.oos; }).slice(0, 10); if (!top.length) top = c.slice(0, 1); var p = top.reduce(function (a, x) { return !a || (+x.f || 0) > (+a.f || 0) ? x : a; }, null); return p ? p.i[0] : null; }
+  function ciCard(b, name, n, pics) {
+    pics = pics.filter(Boolean);
+    b.className = (b.className ? b.className + ' ' : '') + 'ci'; b.innerHTML = '';
+    var ph = el('span', 'ci-ph' + (pics.length > 1 ? ' ci-4' : ''));
+    pics.slice(0, pics.length > 1 ? 4 : 1).forEach(function (u) { var im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = u; ph.appendChild(im); });
+    if (!pics.length) ph.classList.add('ci-0');
+    b.appendChild(ph); b.appendChild(el('span', 'ci-nm', name)); b.appendChild(el('small', 'ci-n', fn(n) + ' مدل'));
+    b.setAttribute('aria-label', name + ' · ' + fn(n) + ' مدل');
   }
   function pickCat(c, btn) {
     if (/m=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
@@ -331,13 +344,15 @@
   function types(src) {
     var box = $('chips2'); if (!box) return; box.innerHTML = '';
     if (!DATA.types) { box.style.display = 'none'; return; }
-    var cnt = {}; src.forEach(function (p) { cnt[p.t] = (cnt[p.t] || 0) + 1; });
+    var cnt = {}, tp = {}; src.forEach(function (p) { cnt[p.t] = (cnt[p.t] || 0) + 1; (tp[p.t] = tp[p.t] || []).push(p); });
     var all = el('button', typ ? null : 'on'); all.innerHTML = (V2 ? 'همهٔ محصولات' : 'همه') + ' <small></small>'; all.querySelector('small').textContent = fn(src.length);
+    if (V2) { box.classList.add('cimg'); ciCard(all, 'همه', src.length, DATA.types.filter(function (t) { return cnt[t.id]; }).map(function (t) { return ciPic(tp[t.id]); })); }
     all.onclick = function () { typ = null; render(); }; box.appendChild(all);
     DATA.types.forEach(function (t) {
       if (!cnt[t.id]) return;
       var b = el('button', typ === t.id ? 'on' : null); b.innerHTML = '<span></span> <small></small>';
       b.firstChild.textContent = t.fa; b.querySelector('small').textContent = fn(cnt[t.id]);
+      if (V2) ciCard(b, t.fa, cnt[t.id], [ciPic(tp[t.id])]);
       b.onclick = function () { typ = t.id; render(); fOpen(false); window.scrollTo({ top: 0 }); }; box.appendChild(b);
     });
   }
