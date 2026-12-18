@@ -329,6 +329,18 @@ img{display:block;max-width:100%}
 .ob a{min-height:46px;font-size:14px}
 @media(min-width:861px){.ob{display:none}body{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* ===== 2026-12 visual refresh ===== */
+.lk a.ig,#obig,#svig{background:linear-gradient(135deg,#3a2c22 0%,#1a130e 55%,#0d0907 100%);color:#f3d892;border:1px solid rgba(214,178,94,.6);box-shadow:0 6px 18px rgba(26,19,14,.25),inset 0 1px 0 rgba(255,236,190,.14)}
+.lk a.wa,#obwa,#svwa{background:linear-gradient(135deg,#1fb871 0%,#0f8a52 55%,#08683c 100%);color:#fff;border:1px solid rgba(214,178,94,.45);box-shadow:0 6px 18px rgba(10,110,64,.3),inset 0 1px 0 rgba(255,255,255,.22)}
+.lk a.ig svg{color:#e9c46a}
+.lk a,#obig,#obwa,#svig,#svwa{position:relative;overflow:hidden;font-weight:800;transition:transform .2s,box-shadow .2s,filter .2s}
+.lk a:hover,#obig:hover,#obwa:hover,#svig:hover,#svwa:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#obig:after,#obwa:after,.lk a.ig:after,.lk a.wa:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:jdsh 4.8s ease-in-out infinite;pointer-events:none}
+#obwa:after,.lk a.wa:after{animation-delay:.35s}
+@keyframes jdsh{0%,70%{left:-60%}100%{left:130%}}
+.pc .off{background:#c8102e}
+@media(max-width:700px){.pn{font-size:11.5px;padding:4px 12px;line-height:1.6}.tb{height:32px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){#obig:after,#obwa:after,.lk a.ig:after,.lk a.wa:after{animation:none;display:none}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zkpyqpwvwv");
 (function(){clarity('set','page','home');
@@ -485,7 +497,7 @@ var BN=[['jwpei','jwpei3','JW PEI · شروع تخفیفات کریسمسی'],['
     h+='<a class="bn-s'+(k?'':' on')+'" href="brand.html?b='+x[0]+'&s='+s+(g?'&g='+g:'')+(x[3]?'#p='+x[3]:'')+'" aria-label="'+x[2]+'"'+(k?' tabindex="-1"':'')+'><picture><source media="(max-width:700px)" srcset="img/bnr/'+x[1]+'-m.webp"><img src="img/bnr/'+x[1]+'.webp" alt="'+x[2]+'" width="1600" height="667"'+(k?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'});
   h+='<div class="hr-nv"><button id="hrn" aria-label="بنر بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="hrc"></span><button id="hrp" aria-label="بنر قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>';
   box.innerHTML=h;
-  var S=box.querySelectorAll('.bn-s'),B=box.querySelectorAll('.hr-bars b'),i=0,t,t0,D=2500,paused=false;
+  var S=box.querySelectorAll('.bn-s'),B=box.querySelectorAll('.hr-bars b'),i=0,t,t0,D=4000,paused=false;
   function go(n){S[i].classList.remove('on');S[i].tabIndex=-1;i=(n+S.length)%S.length;S[i].classList.add('on');S[i].tabIndex=0;
     [].forEach.call(B,function(b,k){b.style.width=k<i?'100%':'0'});$('hrc').textContent=fd(i+1)+' / '+fd(S.length);
     cancelAnimationFrame(t);if(RM||S.length<2){B[i].style.width='100%';return}t0=performance.now();
@@ -657,6 +669,6 @@ addEventListener('hashchange',show);show();
 <div class="rvg" id="rvg" hidden><div class="rvg-h"><b>رضایت مشتریان جایدن</b><button id="rvgx" aria-label="بستن">×</button></div><div class="rvg-y" id="rvgy"></div><div class="rvg-l" id="rvgl"></div></div>
 <div class="rvb" id="rvb" role="dialog" aria-modal="true" aria-label="رضایت مشتری" hidden><button class="rvx" id="rvx" aria-label="بستن">×</button><button class="rvnx" id="rvnx" aria-label="بعدی">‹</button><figure><img id="rvi" alt="رضایت مشتری جایدن"><figcaption id="rvd"></figcaption></figure><button class="rvp" id="rvp" aria-label="قبلی">›</button><span id="rvc"></span></div>
 <script src="assets/reviews.js?v=3" defer></script>
-<script src="assets/xmas.js?v=4" defer></script>
+<script src="assets/xmas.js?v=5" defer></script>
 </body>
 </html>

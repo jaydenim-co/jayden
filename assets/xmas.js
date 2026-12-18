@@ -11,7 +11,7 @@
     var css = document.createElement('style');
     css.textContent =
       '.xm-host{position:relative;overflow:visible!important}' +
-      '.xm-gar{position:absolute;left:-14%;width:128%;top:calc(100% - 6px);height:20px;pointer-events:none;z-index:2}' +
+      '.xm-gar{position:absolute;left:-14%;width:128%;top:calc(100% - 3px);height:16px;pointer-events:none;z-index:2}' +
       '.xm-gar svg{width:100%;height:100%;overflow:visible;display:block}' +
       '.xm-gar circle{animation:xmtw 1.8s ease-in-out infinite}' +
       '@keyframes xmtw{0%,100%{opacity:1}50%{opacity:.35}}' +
@@ -61,7 +61,7 @@
   }
   function lights() {
     var done = [];
-    [].slice.call(document.querySelectorAll('header .logo b, .top .logo, .bar1 .logo')).forEach(function (h) {
+    [].slice.call(document.querySelectorAll('header .logo, .top .logo, .bar1 .logo')).forEach(function (h) {
       if (!h.offsetWidth || done.some(function (d) { return d.contains(h) || h.contains(d); })) return;
       done.push(h); h.classList.add('xm-host'); h.appendChild(garland());
     });
@@ -207,8 +207,8 @@
     var S = [sprite(5 * dpr), sprite(8 * dpr), sprite(11 * dpr)];
     function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener('resize', size);
-    var count = W < 700 ? 34 : 70;
-    function flake(top) { var k = Math.random(); return { x: Math.random() * W, y: top ? -20 : Math.random() * H, sp: S[k < .55 ? 0 : k < .88 ? 1 : 2], s: .35 + Math.random() * .9, w: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02, a: .6 + Math.random() * .4 }; }
+    var count = W < 700 ? 14 : 30;
+    function flake(top) { var k = Math.random(); return { x: Math.random() * W, y: top ? -20 : Math.random() * H, sp: S[k < .55 ? 0 : k < .88 ? 1 : 2], s: .35 + Math.random() * .9, w: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02, a: .45 + Math.random() * .35 }; }
     for (var j = 0; j < count; j++) F.push(flake(false));
     var last = 0, run = true;
     document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) { last = 0; requestAnimationFrame(tick); } });

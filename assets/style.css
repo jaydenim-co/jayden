@@ -803,3 +803,16 @@ body.v2cat .chips.ctabs:empty{display:none}
 .gen-go{font-size:12.5px;font-weight:800;color:#c8102e;margin-top:2px}
 @media(max-width:700px){.gens{grid-template-columns:1fr;gap:10px}.gen{flex-direction:row}.gen-ph{width:42%;flex:none;aspect-ratio:1}.gen-b{justify-content:center;padding:10px 12px}.gen-b>b{font-size:16px}}
 @media(min-width:701px){.gen-ph{aspect-ratio:16/10}}
+
+/* ===== Order buttons 2026-12 · Onyx & Gold (Direct) + Emerald (WhatsApp) ===== */
+.order a.ig,.cact a.ig,.set-act a.ig,.dc-act a.ig,.v2c .oa2 a.ig{background:linear-gradient(135deg,#3a2c22 0%,#1a130e 55%,#0d0907 100%);color:#f3d892;border:1px solid rgba(214,178,94,.6);box-shadow:0 6px 18px rgba(26,19,14,.28),inset 0 1px 0 rgba(255,236,190,.14)}
+.order a.wa,.cact a.wa,.set-act a.wa,.dc-act a.wa,.v2c .oa2 a.wa{background:linear-gradient(135deg,#1fb871 0%,#0f8a52 55%,#08683c 100%);color:#fff;border:1px solid rgba(214,178,94,.45);box-shadow:0 6px 18px rgba(10,110,64,.32),inset 0 1px 0 rgba(255,255,255,.22)}
+.order a.ig svg,.cact a.ig svg,.set-act a.ig svg,.dc-act a.ig svg,.v2c .oa2 a.ig svg{color:#e9c46a;stroke:currentColor}
+.order a.ig:hover,.cact a.ig:hover,.set-act a.ig:hover,.dc-act a.ig:hover,.v2c .oa2 a.ig:hover{background:linear-gradient(135deg,#4a382b 0%,#221912 55%,#110c09 100%);color:#ffe3a3;filter:none}
+.order a.wa:hover,.cact a.wa:hover,.set-act a.wa:hover,.dc-act a.wa:hover,.v2c .oa2 a.wa:hover{background:linear-gradient(135deg,#25c97c 0%,#12985b 55%,#0a7344 100%);filter:none}
+.order a,.cact a,.set-act a,.dc-act a{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}
+.order a:hover,.cact a:hover,.set-act a:hover,.dc-act a:hover{transform:translateY(-1px)}
+.order a.ig:after,.order a.wa:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:jdsh 4.8s ease-in-out infinite;pointer-events:none}
+.order a.wa:after{animation-delay:.35s}
+@keyframes jdsh{0%,70%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.order a.ig:after,.order a.wa:after{animation:none;display:none}}
