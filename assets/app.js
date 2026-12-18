@@ -669,6 +669,7 @@
     }
     $('porg').textContent = (p.o ? fa(p.o) : '') + (p.f2 ? '  ·  ' + fa(p.f2) : '');
     $('szwrap').style.display = p.z && p.z.length ? '' : 'none';
+    if (window.jaydenSZ) window.jaydenSZ(p, slug);
     var sz = $('psizes'); sz.innerHTML = ''; var sh = $('szhint'); var SU = p.su || BR.szu; $('szlbl').textContent = p.zp ? 'انتخاب سایز (EU)' : (SU ? (p.z && /^\d/.test(p.z[0]) ? 'سایزهای موجود (' + SU + ')' : 'سایزهای موجود') : 'سایزهای موجود (US)');
     if (p.zp) {
       var supd = function () {
