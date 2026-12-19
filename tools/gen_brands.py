@@ -35,6 +35,8 @@ B={
 'avent':('baby-feeding','شیشه شیر و لوازم تغذیه نوزاد','Baby Feeding','شیشه شیر اونت، استریل کننده'),
 'momcozy':('momcozy','لوازم مادر و نوزاد مام‌کوزی','Momcozy','شیردوش مام کوزی'),
 'shavers':('shavers','ریش‌تراش و شیور','Shavers','ریش تراش، شیور حرفه‌ای'),
+'offwhite':('off-white','آف‌وایت','Off-White','کیف آف وایت، کفش آف وایت، اسنیکر آف وایت اورجینال، Out Of Office'),
+'luxbrands':('luxury-brands','برندهای لوکس','Luxury Brands','کیف لوکس، کفش لوکس، اسنیکر لوکس، آف وایت'),
 'stock':('in-stock','کالاهای موجود در ایران (تحویل فوری)','In Stock','تحویل فوری، موجود در تهران'),
 }
 tpl=open(S+'/brand.html').read()
