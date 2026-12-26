@@ -837,3 +837,10 @@ body.v2 .cimg button.ci.on .ci-nm{font-weight:900}
 body.v2 .cimg button.ci.on .ci-nm{color:#8a6a1f}
 @media(max-width:700px){body.v2 .chips.cimg,body.v2 .chips2.cimg{gap:10px;padding:2px 12px 10px;margin-top:16px}body.v2 .cimg button.ci{width:84px;font-size:12.5px}body.v2 .cimg .ci-ph{width:84px;height:84px}body.v2 .cimg .ci-nm{margin-top:7px}}
 @media(min-width:1000px){body.v2 .chips.cimg,body.v2 .chips2.cimg{justify-content:flex-start}}
+/* top info bar (brand pages) */
+.tbar{position:relative;z-index:999;background:#1a1612;color:#f6ece2;font-size:13px;text-align:center;height:36px;overflow:hidden;border-bottom:1px solid rgba(201,162,74,.35)}
+.tbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 12px;line-height:1.35;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;pointer-events:none}
+.tbar span.on{opacity:1;transform:none;pointer-events:auto}
+.tbar a{color:#e3c27a;text-decoration:underline;text-underline-offset:3px;margin:0 3px}
+@media(max-width:700px){.tbar{height:40px;font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.tbar span{transition:none}}

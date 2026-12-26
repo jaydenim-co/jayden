@@ -61,6 +61,7 @@ img{display:block;max-width:100%}
 .tb{background:var(--dk);color:#f6ece2;font-size:13px;text-align:center;height:36px;overflow:hidden;position:relative}
 .tb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;padding:0 12px}
 .tb span.on{opacity:1;transform:none}
+.tb span{pointer-events:none;line-height:1.35}.tb span.on{pointer-events:auto}.tb a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 3px}
 .pn{background:#fff4e6;color:#7a3d12;font-size:12.5px;text-align:center;padding:6px 14px;border-bottom:1px solid #f1dcc2}
 
 /* header */
@@ -339,7 +340,7 @@ img{display:block;max-width:100%}
 #obwa:after,.lk a.wa:after{animation-delay:.35s}
 @keyframes jdsh{0%,70%{left:-60%}100%{left:130%}}
 .pc .off{background:#c8102e}
-@media(max-width:700px){.pn{font-size:11.5px;padding:4px 12px;line-height:1.6}.tb{height:32px;font-size:12px}}
+@media(max-width:700px){.pn{font-size:11.5px;padding:4px 12px;line-height:1.6}.tb{height:40px;font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){#obig:after,#obwa:after,.lk a.ig:after,.lk a.wa:after{animation:none;display:none}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zkpyqpwvwv");
@@ -351,8 +352,7 @@ else if(a.classList.contains('bn-s')){var m=h.match(/b=(\w+)/);clarity('event','
 else if(a.classList.contains('st-cta')){clarity('event','story_product')}},true);})();</script>
 </head>
 <body>
-<div class="tb" id="tb" aria-live="polite"><span class="on">سفارش از آمریکا، امارات، آلمان و ترکیه</span><span>تحویل امارات و ترکیه: ۲۵ روز کاری</span><span>تحویل آمریکا و آلمان: ۴۰ تا ۶۰ روز کاری</span><span>همهٔ محصولات اورجینال · قیمت نهایی به تومان</span></div>
-<div class="pn" role="note">قیمت‌های سایت در حال به‌روزرسانی است؛ برای قیمت نهایی از دایرکت یا واتساپ استعلام بگیرید.</div>
+<div class="tb" id="tb" aria-live="polite"><span class="on">🎁 سفارش‌های نوروزی را از همین حالا ثبت کنید · سفارش‌های آمریکا ۴۰ تا ۶۰ روز کاری زمان می‌برد</span><span>با توجه به نوسان ارز، قیمت‌ها هنگام ثبت سفارش ممکن است کمی تغییر کنند</span><span>همهٔ محصولات سفارشی هستند، به‌جز بخش <a href="/in-stock/">«موجود در ایران»</a> که تحویل فوری دارد</span><span>تحویل امارات و ترکیه: ۲۵ روز کاری</span><span>همهٔ محصولات اورجینال · قیمت نهایی به تومان</span></div>
 
 <header class="hd" id="hd">
   <div class="hd-in">
@@ -481,7 +481,7 @@ function links(){$('fig').href=$('obig').href=$('svig').href=igFor();$('fwa').hr
 links();
 
 /* top bar rotate */
-(function(){var S=$('tb').children,i=0;if(RM)return;setInterval(function(){S[i].classList.remove('on');i=(i+1)%S.length;S[i].classList.add('on')},3500)})();
+(function(){var S=$('tb').children,i=0;if(RM)return;setInterval(function(){S[i].classList.remove('on');i=(i+1)%S.length;S[i].classList.add('on')},4500)})();
 /* header shadow */
 addEventListener('scroll',function(){$('hd').classList.toggle('sc',scrollY>10)},{passive:true});
 
