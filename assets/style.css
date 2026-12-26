@@ -844,3 +844,18 @@ body.v2 .cimg button.ci.on .ci-nm{color:#8a6a1f}
 .tbar a{color:#e3c27a;text-decoration:underline;text-underline-offset:3px;margin:0 3px}
 @media(max-width:700px){.tbar{height:40px;font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.tbar span{transition:none}}
+
+/* ---------- Nowruz sets ---------- */
+.sets.nz,body.v2 .sets.nz{background:linear-gradient(160deg,#f6f3e6 0%,#e6efdc 55%,#f8e9e6 100%);color:#23301f;margin-bottom:14px;padding-top:20px}
+.nz-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;padding:0 16px 12px}
+.nz-t small{display:block;font-family:Playfair,serif;font-size:11.5px;letter-spacing:.24em;color:#5c7a3f;direction:ltr;text-align:right}
+.nz-t h2{margin:4px 0 2px;font-size:clamp(21px,3vw,30px);font-weight:800;line-height:1.4;color:#23301f}
+.nz-t p{margin:0;font-size:13px;line-height:1.8;color:#4b5a43}
+.nz-n{list-style:none;margin:0;padding:10px 14px;background:rgba(255,255,255,.72);border-radius:12px;font-size:12.5px;line-height:1.95;font-weight:600;color:#2f3d28;max-width:520px}
+.nz-c{display:flex;gap:7px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}
+.nz-c::-webkit-scrollbar{display:none}
+.nz-c button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #c3cfb4;background:#fff;color:#2f3d28;font:700 12.5px Vazirmatn,system-ui,sans-serif;cursor:pointer}
+.nz-c button.on{background:#2f4a26;border-color:#2f4a26;color:#fff}
+.nz-c i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.sets.nz .set{background:#fff;box-shadow:0 4px 16px rgba(50,70,35,.14)}
+.sets.nz .sets-nav button{background:rgba(255,255,255,.94);border-color:#c3cfb4;color:#2f4a26;box-shadow:0 2px 8px rgba(50,70,35,.2)}

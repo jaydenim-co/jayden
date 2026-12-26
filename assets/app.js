@@ -279,6 +279,7 @@
     SS = (DATA.sets && !query && !cat && !typ) ? DATA.sets.filter(function (s) { return (!group || s.g === group) && s.k.every(function (k) { return byCode[k] && !byCode[k].oos && (!line || lnOf(byCode[k]._c) === line); }); }) : [];
     sIdx = 0; sinceSet = 0; gapRows = 3;
     if ($('setsbox')) $('setsbox').innerHTML = '';
+    nowruzBox();
     if (SS.length) setsRow(true);
     if (DATA.feat && !query && !cat && !typ && !colf && pmin == null && pmax == null && !sortBy) featBox();
     grid = el('div', 'grid'); $('list').appendChild(grid);
@@ -296,7 +297,10 @@
     var nb = nav.querySelectorAll('button');
     nb[0].onclick = function () { row.scrollBy({ left: row.clientWidth * .8, behavior: 'smooth' }); };
     nb[1].onclick = function () { row.scrollBy({ left: -row.clientWidth * .8, behavior: 'smooth' }); };
-    ss.forEach(function (s, n) {
+    ss.forEach(function (s) { row.appendChild(setCard(s)); });
+    sec.appendChild(h); sec.appendChild(row); sec.appendChild(nav); (first && $('setsbox') ? $('setsbox') : $('list')).appendChild(sec);
+  }
+  function setCard(s) {
       var ps = s.k.map(function (k) { return byCode[k]; }), tf = 0, to = 0;
       ps.forEach(function (p) { tf += p.f; to += p.o || p.f; });
       var c = el('div', 'set');
@@ -322,9 +326,39 @@
       act.appendChild(setLink('ig', 'سفارش ست · دایرکت', igFor(ps[0]), ICON_IG, s, ps, tf));
       act.appendChild(setLink('wa', 'واتساپ', C.whatsapp, ICON_WA, s, ps, tf));
       c.appendChild(act);
-      row.appendChild(c);
+      return c;
+  }
+  /* Nowruz sets: DATA.nowruz = {t, s, note:[...], sets:[{g, n, col, k:[codes]}]} */
+  var NZC = null, NZJ = false;
+  function nowruzBox() {
+    var N = DATA.nowruz, box = $('setsbox');
+    if (!N || !box || query || cat || typ || (N.until && Date.now() > new Date(N.until).getTime())) return;
+    var all = N.sets.filter(function (s) { return (!group || s.g === group) && s.k.every(function (k) { return byCode[k] && !byCode[k].oos; }); });
+    if (!all.length) return;
+    var sec = el('section', 'sets nz'); sec.id = 'nowruz';
+    var h = el('div', 'nz-h'); h.innerHTML = '<div class="nz-t"><small>NOWRUZ EDIT</small><h2></h2><p></p></div><ul class="nz-n"></ul>';
+    h.querySelector('h2').textContent = N.t; h.querySelector('p').textContent = N.s || '';
+    (N.note || []).forEach(function (t) { h.querySelector('.nz-n').appendChild(el('li', null, t)); });
+    var chips = el('div', 'nz-c'), row = el('div', 'sets-row');
+    var cols = []; all.forEach(function (s) { if (cols.indexOf(s.n) < 0) cols.push(s.n); });
+    if (NZC && cols.indexOf(NZC) < 0) NZC = null;
+    function draw() {
+      row.innerHTML = ''; all.forEach(function (s) { if (!NZC || s.n === NZC) row.appendChild(setCard(s)); }); row.scrollLeft = 0;
+      [].forEach.call(chips.children, function (b) { var on = (b.dataset.n || null) === NZC; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    }
+    [null].concat(cols).forEach(function (n) {
+      var b = el('button'); b.type = 'button'; if (n) b.dataset.n = n;
+      var c = n && all.filter(function (s) { return s.n === n; })[0].col;
+      if (c) { var i = el('i'); i.style.background = c; b.appendChild(i); }
+      b.appendChild(document.createTextNode(n ? n.replace(/^ست /, '') : 'همه'));
+      b.onclick = function () { NZC = n; draw(); }; chips.appendChild(b);
     });
-    sec.appendChild(h); sec.appendChild(row); sec.appendChild(nav); (first && $('setsbox') ? $('setsbox') : $('list')).appendChild(sec);
+    var nav = el('div', 'sets-nav'); nav.innerHTML = '<button type="button" aria-label="قبلی">›</button><button type="button" aria-label="بعدی">‹</button>';
+    var nb = nav.querySelectorAll('button');
+    nb[0].onclick = function () { row.scrollBy({ left: row.clientWidth * .8, behavior: 'smooth' }); };
+    nb[1].onclick = function () { row.scrollBy({ left: -row.clientWidth * .8, behavior: 'smooth' }); };
+    sec.appendChild(h); if (cols.length > 1) sec.appendChild(chips); sec.appendChild(row); sec.appendChild(nav); box.appendChild(sec); draw();
+    if (!NZJ && location.hash === '#nowruz') { NZJ = true; setTimeout(function () { var st = $('stick'); window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - (st ? st.getBoundingClientRect().height : 0) - 10 }); }, 350); }
   }
   function setMsg(s, ps, tf) {
     var L = ['سلام، وقتتون بخیر 🌸', 'می‌خواستم این ست رو سفارش بدم:', '', 'برند: ' + (BR.name || DATA.brand), s.n, ''];
