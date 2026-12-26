@@ -623,10 +623,12 @@
       a.querySelector('.bn').textContent = q.br || BR.name || DATA.brand || '';
       a.querySelector('.p2 b').innerHTML = q.ask ? 'استعلام بگیرید' : (q.zp ? '<small>از</small> ' : '') + fa(q.f) + ' <small>تومان</small>';
       a.querySelector('.p2 s').textContent = q.o ? fa(q.o) : '';
-      var bb = a.querySelector('.b22'); bb.innerHTML = '';
+      var pb2 = a.querySelector('.p2 b'); pb2.classList.toggle('pcr', q.pc === 'r'); pb2.classList.toggle('pcg', q.pc === 'g');
+      var bb = a.querySelector('.b22'); bb.innerHTML = ''; bb.classList.remove('pcr');
       if (q.b2) { bb.innerHTML = (q.b2w ? 'با خرید دو محصول' : 'با خرید ۲ جفت، هر جفت') + ' <b></b> <small>تومان</small>'; bb.querySelector('b').textContent = fa(q.b2); }
       else if (q.f25) { bb.innerHTML = '۲۵٪ تخفیف اضافه: <b></b> <small>تومان</small>'; bb.querySelector('b').textContent = fa(q.f25); }
       else if (q.x25) bb.textContent = 'منتخب ۲۵٪ تخفیف اضافه';
+      else if (q.pc === 'r') { bb.textContent = 'با ۲۰٪ تخفیف اضافه'; bb.classList.add('pcr'); }
       else if (q.inc) bb.textContent = q.inc;
       a.classList.toggle('oos', !!q.oos); var ob = a.querySelector('.oosb'); if (q.oos && !ob) a.querySelector('.ph').appendChild(el('span', 'oosb', 'ناموجود')); if (!q.oos && ob) ob.remove();
       var pb = a.querySelector('.pzb'); if (q.pz && !pb) a.querySelector('.ph').appendChild(el('span', 'pzb', '✍️ حک اسم روی بند'));
@@ -663,6 +665,7 @@
     a.querySelector('s').textContent = p.o ? fa(p.o) : '';
     if (p.f2) { var s2 = document.createElement('s'); s2.className = 'f2'; s2.textContent = fa(p.f2); a.querySelector('s').after(s2); a.classList.add('isfl'); }
     a.querySelector('b').innerHTML = p.ask ? '<small>قیمت:</small> استعلام بگیرید' : fa(p.f) + ' <small>تومان</small>';
+    if (p.pc) a.querySelector('b').classList.add(p.pc === 'r' ? 'pcr' : 'pcg');
     if (p.zp) {
       p._ui = (p._ui || []).filter(function (u) { return document.body.contains(u.el); });
       var hint = el('div', 'szh'), info = a.querySelector('.info');
@@ -701,7 +704,9 @@
     $('pname').textContent = p.b; if ($('pbr')) $('pbr').textContent = DATA.boldBr ? (p.br || '') : '';
     $('pmeta').textContent = (DATA.boldBr ? '' : (p.br || BR.name || DATA.brand)) + (p.c ? (DATA.boldBr ? 'رنگ: ' : ' · ') + p.c : '') + (p.x ? ' — ' + p.x : '') + (p.oos ? ' — ناموجود' : '');
     $('pfin').innerHTML = p.ask ? 'استعلام بگیرید' : fa(p.f) + ' <small style="font-size:13px">تومان</small>';
+    $('pfin').classList.toggle('pcr', p.pc === 'r'); $('pfin').classList.toggle('pcg', p.pc === 'g');
     var ob2 = document.getElementById('pb2'); if (ob2) ob2.remove();
+    if (p.pc === 'r') { var bpr = el('div', 'b2bar b2big', '🔥 قیمت نهایی با ۲۰٪ تخفیف اضافه: ' + fa(p.f) + ' تومان'); bpr.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', bpr); }
     if (p.x25) { var bp = el('div', 'b2bar b2big', p.f25 ? '🔥 این مدل شامل ۲۵٪ تخفیف اضافه است. قیمت نهایی با تخفیف اضافه: ' + fa(p.f25) + ' تومان' : '🔥 این مدل جزو مدل‌های منتخب است: اگر جمع سفارش شما از مدل‌های منتخب بالای ' + fa(BR.promoMin) + ' تومان شود، ۲۵٪ تخفیف اضافه می‌گیرد'); bp.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', bp); }
     if (p.b2 && p.b2w) { var b2e = el('div', 'b2bar b2big', '🔥 در صورت خرید ۲ محصول از آتلت ' + (BR.name || '') + ' (هر دو مدل دلخواه) با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر، این محصول ' + fa(p.b2) + ' تومان محاسبه می‌شود'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
     else if (p.b2) { var b2e = el('div', 'b2bar b2big', '🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر دو مدل دلخواه، لازم نیست یکی باشند) قیمت این جفت با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر: ' + fa(p.b2) + ' تومان'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
