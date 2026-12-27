@@ -127,6 +127,15 @@ img{display:block;max-width:100%}
 .hr-nv span{font-family:Plex,monospace;font-size:11px;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;direction:ltr}
 @media(max-width:700px){.hr-nv{bottom:6px;left:6px;gap:0}.hr-nv button{display:none}.hr-nv span{font-size:8.5px;line-height:1.5;padding:0 6px;background:rgba(255,255,255,.65)}}
 
+/* offer banner text and live countdown, sized to the banner width */
+.bn-s{container-type:inline-size}
+.ofb{position:absolute;top:0;bottom:0;right:3.2%;width:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;color:#1d1a17;line-height:1.2}
+.ofb-n{font-family:Bodoni,serif;font-weight:500;font-size:3.5cqw;letter-spacing:.06em;white-space:nowrap;direction:ltr}
+.ofb-d{font-weight:800;font-size:4.7cqw;color:#c40f1f;white-space:nowrap;margin:.7cqw 0 1.9cqw}
+.ofb-t{background:#d0111f;color:#fff;border-radius:1.3cqw;padding:1.1cqw 2.4cqw 1.2cqw;min-width:25cqw}
+.ofb-t small{display:block;font-size:max(1.5cqw,9.5px);font-weight:600}
+.ofb-t i{display:block;font-style:normal;font-weight:800;font-size:4.6cqw;line-height:1.25;font-variant-numeric:tabular-nums}
+
 /* featured brands */
 .lt-rb{font-family:'Brush Script MT','Segoe Script',cursive;font-style:italic;font-weight:700;color:#c8102e;font-size:1.15em}
 .tb2{padding:22px 0 26px;border-bottom:1px solid var(--ln)}
@@ -490,13 +499,19 @@ function goTo(id){if(location.hash&&location.hash!=='#'){history.pushState('',do
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();goTo(b.dataset.go)}});
 
 /* ---------- HERO: current banners ---------- */
-var BN=[['jwpei','jwpei3','JW PEI · شروع تخفیفات کریسمسی'],['rayban','rbmeta','Ray-Ban Meta Gen 3 · آفر ویژه عینک هوشمند'],['michaelkors','mk4','MICHAEL KORS · تخفیفات کریسمسی · منتخب کیف و کفش'],['nike','nike2','NIKE · تخفیفات کریسمسی · منتخب کفش‌های زنانه و مردانه'],['on','on2','ON · تخفیفات کریسمسی · Cloudtilt'],['luxbrands','ow1','OFF-WHITE · استایلی فراتر از معمول'],['fendi','fendi1','FENDI · نگاهی متفاوت، استایلی ماندگار'],['versace','versace1','VERSACE · زمان، به سبک ورساچه'],['ralphlauren','rl2','RALPH LAUREN · کاپشن و پالتو تا ۵۵٪ تخفیف'],['chiaraferragni','cf','CHIARA FERRAGNI · کیف، کفش و عینک'],['dyson','dyson','DYSON · استایلرهای مو دایسون'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja2','VEJA · تا ۳۰٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف']].filter(function(x){return byS[x[0]]});
+/* Ralph Lauren offer banner: same until/ext as DATA.offer in data/ralphlauren.json */
+var OFR={until:'2026-12-28T06:56:00Z',ext:'2026-12-29T06:56:00Z'};
+function ofrEnd(){var n=Date.now();return n<+new Date(OFR.until)?OFR.until:n<+new Date(OFR.ext)?OFR.ext:null}
+var BN=(ofrEnd()?[['ralphlauren','rlof','RALPH LAUREN · آفر ویژه تا ۶۶٪ تخفیف','#offer','<span class="ofb"><b class="ofb-n">RALPH LAUREN</b><b class="ofb-d">تا ۶۶٪ تخفیف</b><span class="ofb-t"><small></small><i></i></span></span>']]:[]).concat([['jwpei','jwpei3','JW PEI · شروع تخفیفات کریسمسی'],['rayban','rbmeta','Ray-Ban Meta Gen 3 · آفر ویژه عینک هوشمند'],['michaelkors','mk4','MICHAEL KORS · تخفیفات کریسمسی · منتخب کیف و کفش'],['nike','nike2','NIKE · تخفیفات کریسمسی · منتخب کفش‌های زنانه و مردانه'],['on','on2','ON · تخفیفات کریسمسی · Cloudtilt'],['luxbrands','ow1','OFF-WHITE · استایلی فراتر از معمول'],['fendi','fendi1','FENDI · نگاهی متفاوت، استایلی ماندگار'],['versace','versace1','VERSACE · زمان، به سبک ورساچه'],['ralphlauren','rl2','RALPH LAUREN · کاپشن و پالتو تا ۵۵٪ تخفیف'],['chiaraferragni','cf','CHIARA FERRAGNI · کیف، کفش و عینک'],['dyson','dyson','DYSON · استایلرهای مو دایسون'],['stock','stock','موجود در ایران · تحویل ۴۸ ساعته'],['coach','coach','COACH · حراج تا ۶۰٪ و بیشتر'],['veja','veja2','VEJA · تا ۳۰٪ تخفیف'],['karllagerfeld','karl','KARL LAGERFELD · ۵۰٪ تخفیف']]).filter(function(x){return byS[x[0]]});
 (function(){var box=$('hr');if(!BN.length){box.parentNode.hidden=true;return}
   var h='<div class="hr-bars">'+BN.map(function(){return '<i><b></b></i>'}).join('')+'</div>';
   BN.forEach(function(x,k){var b=byS[x[0]],s=b.secs[0],g=b.group&&b.group[s];
-    h+='<a class="bn-s'+(k?'':' on')+'" href="brand.html?b='+x[0]+'&s='+s+(g?'&g='+g:'')+(x[3]?(x[3].charAt(0)==='#'?x[3]:'#p='+x[3]):'')+'" aria-label="'+x[2]+'"'+(k?' tabindex="-1"':'')+'><picture><source media="(max-width:700px)" srcset="img/bnr/'+x[1]+'-m.webp"><img src="img/bnr/'+x[1]+'.webp" alt="'+x[2]+'" width="1600" height="667"'+(k?' loading="lazy"':' fetchpriority="high"')+'></picture></a>'});
+    h+='<a class="bn-s'+(k?'':' on')+'" href="brand.html?b='+x[0]+'&s='+s+(g?'&g='+g:'')+(x[3]?(x[3].charAt(0)==='#'?x[3]:'#p='+x[3]):'')+'" aria-label="'+x[2]+'"'+(k?' tabindex="-1"':'')+'><picture><source media="(max-width:700px)" srcset="img/bnr/'+x[1]+'-m.webp"><img src="img/bnr/'+x[1]+'.webp" alt="'+x[2]+'" width="1600" height="667"'+(k?' loading="lazy"':' fetchpriority="high"')+'></picture>'+(x[4]||'')+'</a>'});
   h+='<div class="hr-nv"><button id="hrn" aria-label="بنر بعدی"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="hrc"></span><button id="hrp" aria-label="بنر قبلی"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>';
   box.innerHTML=h;
+  var ot=box.querySelector('.ofb-t');
+  if(ot){var otm,otk=function(){var e=ofrEnd();if(!e){clearInterval(otm);ot.innerHTML='<small>آفر تمام شد</small>';return}
+    ot.firstChild.textContent=e===OFR.ext?'تمدید شد · تا پایان آفر':'تا پایان آفر';ot.lastChild.textContent=window.jaydenCD(e)};otk();otm=setInterval(otk,1000)}
   var S=box.querySelectorAll('.bn-s'),B=box.querySelectorAll('.hr-bars b'),i=0,t,t0,D=4000,paused=false;
   function go(n){S[i].classList.remove('on');S[i].tabIndex=-1;i=(n+S.length)%S.length;S[i].classList.add('on');S[i].tabIndex=0;
     [].forEach.call(B,function(b,k){b.style.width=k<i?'100%':'0'});$('hrc').textContent=fd(i+1)+' / '+fd(S.length);

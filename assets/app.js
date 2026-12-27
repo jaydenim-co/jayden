@@ -332,12 +332,14 @@
   /* Special offer strip: DATA.offer = {t, s, until?, k:[codes]}; p.pm = price after the first discount (o > pm > f) */
   function offerBox() {
     var O = DATA.offer, box = $('setsbox');
-    if (!O || !box || query || cat || typ || (O.until && Date.now() > new Date(O.until).getTime())) return;
+    if (!O || !box || query || cat || typ) return;
+    var ext = O.until && O.ext && Date.now() >= new Date(O.until).getTime(), until = ext ? O.ext : O.until;
+    if (until && Date.now() >= new Date(until).getTime()) return;
     var ps = (O.k || []).map(function (k) { return byCode[k]; }).filter(function (p) { return p && !p.oos; });
     if (!ps.length) return;
     if (group) ps = ps.filter(function (p) { return p._c.g === group; }).concat(ps.filter(function (p) { return p._c.g !== group; }));
     var sec = el('section', 'ofx'); sec.id = 'offer';
-    var h = el('div', 'ofx-h'); h.innerHTML = '<div><b></b><span></span></div><div class="ofx-t" role="timer"><small>تا پایان آفر</small><i></i></div>';
+    var h = el('div', 'ofx-h'); h.innerHTML = '<div><b></b><span></span></div><div class="ofx-t" role="timer"><small>' + (ext ? 'تمدید شد · تا پایان آفر' : 'تا پایان آفر') + '</small><i></i></div>';
     h.querySelector('b').textContent = O.t || 'آفر ویژه'; h.querySelector('span').textContent = O.s || '';
     var row = el('div', 'ofx-row');
     ps.forEach(function (p) {
@@ -352,10 +354,10 @@
       row.appendChild(b);
     });
     sec.appendChild(h); sec.appendChild(row); box.appendChild(sec);
-    var tb = h.querySelector('.ofx-t'); if (!O.until) { tb.remove(); return; }
-    var end = new Date(O.until).getTime(), tm = 0, tick = function () {
-      if (!sec.isConnected || Date.now() >= end) { clearInterval(tm); sec.remove(); return; }
-      tb.querySelector('i').textContent = window.jaydenCD(O.until);
+    var tb = h.querySelector('.ofx-t'); if (!until) { tb.remove(); return; }
+    var end = new Date(until).getTime(), tm = 0, tick = function () {
+      if (!sec.isConnected || Date.now() >= end) { var on = sec.isConnected; clearInterval(tm); sec.remove(); if (on && !ext && O.ext) { offerBox(); if ($('offer')) box.insertBefore($('offer'), box.firstChild); } return; }
+      tb.querySelector('i').textContent = window.jaydenCD(until);
     };
     tick(); tm = setInterval(tick, 1000);
   }
