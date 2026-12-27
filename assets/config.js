@@ -27,7 +27,7 @@ window.JAYDEN = {
     { slug: 'emporioarmani', until: '2026-12-01T12:00:00+04:00', secs: ['women'], name: 'EMPORIO ARMANI', sub: 'کیف‌های MyEA' },
     { slug: 'toryburch', secs: ['women'], name: 'TORY BURCH', sub: 'کیف، کفش، ساعت و جواهرات · قیمت ویژه' },
     { slug: 'karllagerfeld', secs: ['women'], name: 'KARL LAGERFELD', sub: 'کیف، کفش زنانه و کاپشن', font: 'bf-karl' },
-    { slug: 'calvinklein', until: '2026-12-02T14:59:00+04:00', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'CALVIN KLEIN', sub: 'کاپشن، کیف، کفش، شلوار، سویشرت و پولوشرت', subs: { women: 'کاپشن، کیف، کفش، جین و سویشرت زنانه', men: 'کاپشن، کیف، کفش، جین، سویشرت و پولوشرت مردانه' }, font: 'bf-ck' },
+    { slug: 'calvinklein', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'CALVIN KLEIN', sub: 'کاپشن، کیف، کفش، شلوار، سویشرت و پولوشرت', subs: { women: 'کاپشن، کیف، کفش، جین و سویشرت زنانه', men: 'کاپشن، کیف، کفش، جین، سویشرت و پولوشرت مردانه' }, font: 'bf-ck' },
     { slug: 'ralphlauren', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'RALPH LAUREN', sub: 'پوشاک، کفش، کیف و کمربند', subs: { women: 'کاپشن، بافت، بلوز، شلوار، کفش و کیف زنانه', men: 'کاپشن، بافت، پولوشرت، پیراهن، شلوار و کفش مردانه' }, font: 'bf-rl' },
     { slug: 'gymshark', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'GYMSHARK', sub: 'لباس ورزشی زنانه و مردانه', subs: { women: 'لباس ورزشی زنانه', men: 'لباس ورزشی مردانه' }, font: 'bf-gym' },
     { slug: 'michaelkors', ui: 'v2', fa: 'مایکل کورس', secs: ['women', 'men'], group: { women: 'w', men: 'm' }, name: 'MICHAEL KORS', sub: 'کیف، کفش، لباس و ساعت', subs: { women: 'کیف، کفش، لباس و ساعت زنانه', men: 'کیف، کفش، لباس و ساعت مردانه' }, font: 'bf-mk' },
