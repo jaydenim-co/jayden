@@ -279,6 +279,7 @@
     SS = (DATA.sets && !query && !cat && !typ) ? DATA.sets.filter(function (s) { return (!group || s.g === group) && s.k.every(function (k) { return byCode[k] && !byCode[k].oos && (!line || lnOf(byCode[k]._c) === line); }); }) : [];
     sIdx = 0; sinceSet = 0; gapRows = 3;
     if ($('setsbox')) $('setsbox').innerHTML = '';
+    offerBox();
     nowruzBox();
     if (SS.length) setsRow(true);
     if (DATA.feat && !query && !cat && !typ && !colf && pmin == null && pmax == null && !sortBy) featBox();
@@ -327,6 +328,36 @@
       act.appendChild(setLink('wa', 'واتساپ', C.whatsapp, ICON_WA, s, ps, tf));
       c.appendChild(act);
       return c;
+  }
+  /* Special offer strip: DATA.offer = {t, s, until?, k:[codes]}; p.pm = price after the first discount (o > pm > f) */
+  function offerBox() {
+    var O = DATA.offer, box = $('setsbox');
+    if (!O || !box || query || cat || typ || (O.until && Date.now() > new Date(O.until).getTime())) return;
+    var ps = (O.k || []).map(function (k) { return byCode[k]; }).filter(function (p) { return p && !p.oos; });
+    if (!ps.length) return;
+    if (group) ps = ps.filter(function (p) { return p._c.g === group; }).concat(ps.filter(function (p) { return p._c.g !== group; }));
+    var sec = el('section', 'ofx'); sec.id = 'offer';
+    var h = el('div', 'ofx-h'); h.innerHTML = '<div><b></b><span></span></div><div class="ofx-t" role="timer"><small>تا پایان آفر</small><i></i></div>';
+    h.querySelector('b').textContent = O.t || 'آفر ویژه'; h.querySelector('span').textContent = O.s || '';
+    var row = el('div', 'ofx-row');
+    ps.forEach(function (p) {
+      var b = el('button', 'ofx-c'); b.type = 'button'; b.setAttribute('aria-label', p.b + ' ' + (p.c || '') + '، قیمت نهایی ' + fa(p.f) + ' تومان');
+      b.innerHTML = '<span class="ofx-ph"><img loading="lazy" decoding="async" alt=""></span><span class="ofx-n"></span><span class="ofx-m"></span><span class="ofx-p"><s class="p-o"></s><s class="p-m"></s><b></b></span>';
+      b.querySelector('img').src = p.i[0];
+      if (p.d > 0) b.querySelector('.ofx-ph').appendChild(el('i', null, fn(p.d) + '٪ تخفیف'));
+      b.querySelector('.ofx-n').textContent = p.b; b.querySelector('.ofx-m').textContent = p.c || '';
+      [['.p-o', p.o], ['.p-m', p.pm]].forEach(function (x) { var e = b.querySelector(x[0]); if (x[1]) e.textContent = fa(x[1]); else e.remove(); });
+      b.querySelector('.ofx-p b').innerHTML = fa(p.f) + ' <small>تومان</small>';
+      b.onclick = function () { openP(p); try { clarity('event', 'offer_strip'); } catch (e) {} };
+      row.appendChild(b);
+    });
+    sec.appendChild(h); sec.appendChild(row); box.appendChild(sec);
+    var tb = h.querySelector('.ofx-t'); if (!O.until) { tb.remove(); return; }
+    var end = new Date(O.until).getTime(), tm = 0, tick = function () {
+      if (!sec.isConnected || Date.now() >= end) { clearInterval(tm); sec.remove(); return; }
+      tb.querySelector('i').textContent = window.jaydenCD(O.until);
+    };
+    tick(); tm = setInterval(tick, 1000);
   }
   /* Nowruz sets: DATA.nowruz = {t, s, note:[...], sets:[{g, n, col, k:[codes]}]} */
   var NZC = null, NZJ = false;
@@ -422,6 +453,7 @@
     if (zs) L.push('قیمت: ' + fa(zs[1]) + ' تومان' + (zs[2] ? ' (قیمت قبل: ' + fa(zs[2]) + ' تومان)' : ''));
     else if (p.ask) L.push('قیمت: لطفاً استعلام بفرمایید');
     else L.push('قیمت: ' + (p.zp ? 'از ' : '') + fa(p.f) + ' تومان' + (p.o && !p.zp ? ' (قیمت قبل: ' + fa(p.o) + ' تومان)' : ''));
+    if (p.pm) L.push('🔴 آفر ویژه');
     if (p.fl) L.push('⚡ فروش ویژه (زمان‌دار)');
     L.push('کد محصول: ' + p.k);
     return L.join('\n');
@@ -623,6 +655,8 @@
       a.querySelector('.bn').textContent = q.br || BR.name || DATA.brand || '';
       a.querySelector('.p2 b').innerHTML = q.ask ? 'استعلام بگیرید' : (q.zp ? '<small>از</small> ' : '') + fa(q.f) + ' <small>تومان</small>';
       a.querySelector('.p2 s').textContent = q.o ? fa(q.o) : '';
+      var pm = a.querySelector('.p2 .p-m'); if (pm) pm.remove(); a.querySelector('.p2').classList.toggle('p3', !!q.pm);
+      if (q.pm) a.querySelector('.p2 s').insertAdjacentElement('afterend', el('s', 'p-m', fa(q.pm)));
       var pb2 = a.querySelector('.p2 b'); pb2.classList.toggle('pcr', q.pc === 'r'); pb2.classList.toggle('pcg', q.pc === 'g');
       var bb = a.querySelector('.b22'); bb.innerHTML = ''; bb.classList.remove('pcr');
       if (q.b2) { bb.innerHTML = (q.b2w ? 'با خرید دو محصول' : 'با خرید ۲ جفت، هر جفت') + ' <b></b> <small>تومان</small>'; bb.querySelector('b').textContent = fa(q.b2); }
@@ -721,6 +755,8 @@
         var ul = el('ul', 'flist'); p.ft.forEach(function (t) { ul.appendChild(el('li', null, t)); }); pf.appendChild(ul);
       }
     }
+    var pmo = $('ppm'); if (pmo) pmo.remove(); $('pfin').parentElement.classList.toggle('p3', !!p.pm);
+    if (p.pm) { var pme = el('s', 'p-m', fa(p.pm)); pme.id = 'ppm'; $('porg').insertAdjacentElement('afterend', pme); }
     $('porg').textContent = (p.o ? fa(p.o) : '') + (p.f2 ? '  ·  ' + fa(p.f2) : '');
     $('szwrap').style.display = p.z && p.z.length ? '' : 'none';
     if (window.jaydenSZ) window.jaydenSZ(p, slug);
