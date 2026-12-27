@@ -348,6 +348,7 @@
       b.querySelector('img').src = p.i[0];
       if (p.d > 0) b.querySelector('.ofx-ph').appendChild(el('i', null, fn(p.d) + '٪ تخفیف'));
       b.querySelector('.ofx-n').textContent = p.b; b.querySelector('.ofx-m').textContent = p.c || '';
+      var nc = (byGroup[(p.br || '') + '|' + p.b] || []).filter(function (q) { return !q.oos; }).length; if (nc > 1) b.querySelector('.ofx-m').insertAdjacentElement('afterend', el('span', 'ofx-k', fn(nc) + ' رنگ موجود'));
       [['.p-o', p.o], ['.p-m', p.pm]].forEach(function (x) { var e = b.querySelector(x[0]); if (x[1]) e.textContent = fa(x[1]); else e.remove(); });
       b.querySelector('.ofx-p b').innerHTML = fa(p.f) + ' <small>تومان</small>';
       b.onclick = function () { openP(p); try { clarity('event', 'offer_strip'); } catch (e) {} };
