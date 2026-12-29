@@ -68,7 +68,7 @@
     var slug = decodeURIComponent(m[1]); var list = all.filter(function (x) { return x.b && x.b.indexOf(slug) >= 0; });
     if (!list.length) return;
     var top = slug === 'dyson';
-    var sec = document.createElement('section'); sec.className = 'brv'; sec.innerHTML = head(list.length, list[list.length - 1].y, top ? 'رضایت مشتریان دایسون' : 'خریداران ما از جایدن') + '<div class="rv-row" style="grid-template-rows:auto"></div>';
+    var sec = document.createElement('section'); sec.className = 'brv'; sec.innerHTML = head(list.length, list[list.length - 1].y, top ? 'رضایت مشتریان Dyson' : 'خریداران ما از جایدن') + '<div class="rv-row" style="grid-template-rows:auto"></div>';
     var r2 = sec.querySelector('.rv-row'); list.forEach(function (x, i) { r2.appendChild(tile(x, i, list)); });
     var tries = 0; (function place() {
       var coll = document.getElementById('coll') || document.getElementById('list');

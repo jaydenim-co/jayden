@@ -21,9 +21,24 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(SRC, OUT, ignore=lambda d, names: [n for n in names if d == SRC and n in SKIP])
 open(os.path.join(OUT, '.nojekyll'), 'w').close()
 
+# 1b) brand names are written in English everywhere: catch Persian ones inside data files (also in future uploads)
+L, R = r'(?<![\u0620-\u064A\u066E-\u06D3])', r'(?![\u0620-\u064A\u066E-\u06D3])'
+ENG = [(r'ری[\u200c ]?بن', 'Ray-Ban'), ('رالف لورن', 'Ralph Lauren'), ('مایکل کورس', 'Michael Kors'), ('توری برچ', 'Tory Burch'), ('کارل لاگرفلد', 'Karl Lagerfeld'), ('کیارا فرانی', 'Chiara Ferragni'), ('کلوین کلاین', 'Calvin Klein'), (r'جیم[\u200c ]?شارک', 'Gymshark'), ('لولولمون', 'lululemon'), ('جی دبلیو پی', 'JW PEI'), ('دایسون', 'Dyson'), ('سفورا', 'Sephora'), ('کلارنس', 'Clarins'), ('نایکی?', 'Nike'), ('ورساچه?', 'Versace'), ('فندی', 'Fendi'), (r'آف[\u200c ]?وایت', 'Off-White'), ('گوچی', 'Gucci'), ('پرادا', 'Prada'), (r'[اآ]و?مگا', 'OMEGA'), ('سواچ', 'Swatch'), ('کوچ', 'Coach'), ('گپ', 'GAP'), ('نکست', 'NEXT'), ('وجا', 'Veja'), ('اکو', 'ECCO'), ('آن رانینگ', 'On'), (r'مام[\u200c ]?کوزی', 'Momcozy')]
+for f in [os.path.join(OUT, 'data', n) for n in os.listdir(os.path.join(OUT, 'data')) if n.endswith('.json')] + [os.path.join(OUT, 'stories.json')]:
+    t0 = t = open(f, encoding='utf-8').read()
+    for a, b in ENG: t = re.sub(L + a + R, b, t)
+    if 'Slingback' in t and '"cats"' in t:                       # slingback shoes must not be described as sling bags
+        d = json.loads(t); n = 0
+        for c in d.get('cats', []):
+            for i in c['items']:
+                if re.search(r'Slingback', i.get('b', '')) and not re.search(r'\bBag\b', i['b']) and str(i.get('x', '')).startswith('کیف'): i['x'] = 'کفش پشت‌باز'; n += 1
+        if n: t = json.dumps(d, ensure_ascii=False, separators=(',', ':')); print('slingback', os.path.basename(f), n)
+    if t != t0: json.loads(t); open(f, 'w', encoding='utf-8').write(t)
+
 # 2) brand landing pages (also writes data/seo-urls.json)
 subprocess.check_call([sys.executable, os.path.join(SRC, 'tools', 'gen_brands.py'), OUT])
 U = json.load(open(os.path.join(OUT, 'data', 'seo-urls.json')))           # slug -> url
+subprocess.check_call(['node', os.path.join(SRC, 'tools', 'gen_index.mjs'), OUT])   # adds the product types used in product pages (runs again in 4b, with links)
 cfg = json.loads(subprocess.check_output(['node', '-e', "global.window={};eval(require('fs').readFileSync('%s/assets/config.js','utf8'));console.log(JSON.stringify(window.JAYDEN))" % OUT]))
 SECFA = {s['id']: s['fa'] for s in cfg.get('sections', [])}
 RESERVED = set(SECFA) | {'women', 'men', 'kids', 'beauty', 'watch', 'lux', 'deal', 'stock', 'data', 'assets', 'img', 'fonts'}
@@ -140,13 +155,17 @@ for b in cfg.get('brands', []):
                    + (f'<p>قیمت: {fmt(price)} تومان' + (f' · {fmt(p["d"])}٪ تخفیف' if p.get('d') else '') + '</p>' if price else '')
                    + f'<p><a href="/{u}/">همه‌ی محصولات {E(bname)}</a></p></section>')
             h = page_from(base, title=title, desc=desc, url=purl, img=img, ogtype='product', ld=ld,
-                          js='window.JP=' + json.dumps(p['k']), seo=seo)
+                          js='window.JP=' + json.dumps(p['k']) + ';window.JPD=' + json.dumps({'p': {x: v for x, v in p.items() if x not in ('usd', 'aed', 'fx', 'asin', 'src', 'tg', 'm', 's')}, 'c': {x: c[x] for x in ('id', 'g', 'fa', 'dg', 'ty') if x in c}, 'u': u, 'n': d.get('brand') or ''}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), seo=seo)
             os.makedirs(os.path.join(OUT, u, sl), exist_ok=True)
             open(os.path.join(OUT, u, sl, 'index.html'), 'w', encoding='utf-8').write(h)
             if not p.get('oos'): sitemap.append(purl)
             nprod += 1
     d['url'] = u
     json.dump(d, open(dpath, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+# 4b) menu, shop lists, search and set suggestions
+subprocess.check_call(['node', os.path.join(SRC, 'tools', 'gen_index.mjs'), OUT])
+for q in ['g=w', 'g=m', 'g=k', 'g=b', 'g=x&f=sale', 'g=x&t=shoe', 'g=x&t=bag', 'g=x&t=watch', 'g=x&t=glasses']: sitemap.append(f'{SITE}/shop/?{q}')
 
 # 5) brand-link map: brand.html?b=x&s=y -> /x-url/y/
 pretty = r'''

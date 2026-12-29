@@ -1,4 +1,4 @@
-(function(){var s=document.createElement('script');s.src='assets/xmas.js?v=5';s.defer=true;document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='assets/xmas.js?v=6';s.defer=true;document.head.appendChild(s);})();
 (function () {
   var C = window.JAYDEN;
   var FA = '۰۱۲۳۴۵۶۷۸۹';
@@ -7,7 +7,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var LQS = location.search + (window.JQ ? (location.search ? '&' : '?') + String(window.JQ).replace(/^\?/, '') : '');
   var slug = new URLSearchParams(LQS).get('b') || window.JB || 'jwpei';
-  var DATA, cat = null, colf = null, pmin = null, pmax = null, query = '', shown = 0, pool = [], byCode = {}, byGroup = {};
+  var DATA, FULL = false, cat = null, colf = null, pmin = null, pmax = null, query = '', shown = 0, pool = [], byCode = {}, byGroup = {};
   var PAGE = 40, io, V2 = false;
   var DMIN = (C.deal && C.deal.min) || 25000000, CART = [], DEAL = false;
 
@@ -25,7 +25,13 @@
   }
   if ((C.expired || {})[slug]) { $('list').innerHTML = '<div class="empty">⏰ حراج این بخش به پایان رسید.<br><a class="retry" href="./" style="display:inline-flex;align-items:center;text-decoration:none">بازگشت به صفحه اصلی</a></div>'; return; }
   if (slug === 'watches' || slug === 'nordbeauty') document.body.classList.add('iswatch');
+  /* a product link carries its own product, so the page is ready before the whole brand file arrives */
+  var FIRST = window.JPD && window.JPD.p;
+  if (FIRST && window.jaydenLive(FIRST)) setTimeout(function () { if (FULL) return; var c = window.JPD.c; c.items = [FIRST]; FIRST._c = c; FIRST.u = FIRST.u || location.pathname.split('/')[2]; DATA = { brand: window.JPD.n, url: window.JPD.u, cats: [c] }; byCode[FIRST.k] = FIRST; openP(FIRST, true); }, 0);
   getData(0).then(function (d) {
+    if (FIRST) delete FIRST._j;
+    if (FIRST) d.cats.forEach(function (c) { c.items = c.items.map(function (i) { return i.k === FIRST.k ? Object.assign(FIRST, i) : i; }); });
+    FULL = true;
     d.cats.forEach(function (c) { c.items = c.items.filter(window.jaydenLive); });
     var FL = C.flash; if (FL && FL.brand === slug && new Date(FL.end).getTime() > Date.now()) { var FM = {}; FL.items.forEach(function (x) { FM[x.k] = x.f; }); d.cats.forEach(function (c) { c.items.forEach(function (p) { if (FM[p.k]) { p.f2 = p.f; p.f = FM[p.k]; p.fl = 1; } }); }); } d.cats = d.cats.filter(function (c) { return c.items.length; });
     DATA = d;
@@ -90,7 +96,7 @@
     var qg = (LQS.match(/[?&]g=([a-z]+)/) || [])[1], okg = d.groups && d.groups.some(function (x) { return x.id === qg; });
     if (hp && d.lines && lnOf(hp._c) !== line) { line = lnOf(hp._c); lineUI(); tabLabels(); }
     setGroup(hp && hp._c.g ? hp._c.g : (d.groups ? (okg ? qg : d.groups[0].id) : ''));
-    if (hp) { openP(hp, true); var hpp = pPath(hp); if (hpp && location.pathname !== hpp) { try { history.replaceState(null, '', hpp); } catch (e) {} } }
+    if (hp) { if (cur === hp) extras(hp); else openP(hp, true); var hpp = pPath(hp); if (hpp && location.pathname !== hpp) { try { history.replaceState(null, '', hpp); } catch (e) {} } }
   }).catch(function (e) { try { console.error(e); } catch (x) {} $('list').innerHTML = '<div class="empty">اینترنت ضعیف است و کاتالوگ بارگذاری نشد.<br><button type="button" class="retry" onclick="location.reload()">تلاش دوباره</button></div>'; try { clarity('event', 'load_fail'); } catch (e) {} });
 
   var line = null;
@@ -108,8 +114,11 @@
     var L = $('list'), co = el('section', 'coll'); co.id = 'coll';
     var sb = el('div', 'setsbox'); sb.id = 'setsbox';
     L.parentNode.insertBefore(sb, L); L.parentNode.insertBefore(co, L);
-    var hd = el('div', 'c-h'); hd.innerHTML = '<div class="c-t"><small>EXPLORE THE COLLECTION</small><h2></h2></div>';
-    hd.querySelector('h2').textContent = 'کالکشن ' + (BR.fa || BR.name || DATA.brand);
+    var hd = el('div', 'c-h'); var nb = JD.N.b[slug], ttl = el('div', 'j j-in j-bt'), SG = { women: 'w', men: 'm', kids: 'k', beauty: 'b' }[qs];
+    ttl.innerHTML = '<nav class="j-crumb" aria-label="مسیر"><a href="/" aria-label="خانه">' + JD.ic.home + '</a>' + (SG ? '/ <a href="' + JD.url(SG) + '">' + JD.G[SG] + '</a>' : '') + '/ <a href="/#brandsaz">برندها</a> / <span>' + (nb ? JD.bn(slug) : JD.esc(BR.fa || BR.name || DATA.brand)) + '</span></nav><div class="j-lh"><h1>' + (nb ? JD.bn(slug) : JD.esc(BR.fa || BR.name || DATA.brand)) + '</h1></div>' + (BR.note ? '<p class="j-mut">' + JD.esc(BR.note) + '</p>' : '') + (BR.sticky ? '<p class="j-note">' + JD.esc(BR.sticky) + '</p>' : '');
+    var bnr = { ralphlauren: 'rl2', coach: 'coach', on: 'on2', michaelkors: 'mk4', karllagerfeld: 'karl', dyson: 'dyson', offwhite: 'ow1', versace: 'versace1', fendi: 'fendi1', calvinklein: 'ck1', nike: 'nike2', veja: 'veja2', chiaraferragni: 'cf', luxbrands: 'ow1', stock: 'stock' }[slug];
+    if (bnr && !(DATA.feat && DATA.feat.bn)) ttl.insertAdjacentHTML('beforeend', '<picture class="j-lb"><source media="(max-width:700px)" srcset="img/bnr/' + bnr + '-m.webp"><img src="img/bnr/' + bnr + '.webp" alt="" width="1600" height="667"></picture>');
+    document.querySelector('.stick').insertAdjacentElement('afterend', ttl);
     hd.appendChild($('tabs')); co.appendChild(hd);
     var useCat = !DATA.types;
     if (useCat) { co.appendChild($('chips')); $('chips').classList.add('ctabs', 'cimg'); $('chips2').style.display = 'none'; document.body.classList.add('v2cat'); } else co.appendChild($('chips2'));
@@ -117,14 +126,16 @@
     var SO = $('sort');
     var r2 = el('div', 'c-r'); r2.appendChild($('count')); co.appendChild(r2);
     var sw = el('label', 'sortw'); sw.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>'; sw.appendChild(SO); t2.appendChild(sw);
+    var gv = el('div', 'j j-gv'); gv.innerHTML = '<button type="button" data-c="4" aria-label="۴ ستون">' + JD.ic.g4 + '</button><button type="button" data-c="6" aria-label="۶ ستون">' + JD.ic.g6 + '</button>'; t2.appendChild(gv);
+    var setC = function (n) { document.documentElement.style.setProperty('--c', n); [].forEach.call(gv.children, function (b) { b.classList.toggle('on', +b.dataset.c === n); b.onclick = function () { JD.save('jd-cols', +b.dataset.c); setC(+b.dataset.c); }; }); }; setC(JD.load('jd-cols', 4));
     var so = SO.querySelector('option[value=""]'); if (so) so.textContent = 'مرتب‌سازی';
     [].forEach.call(SO.options, function (o) { if (o.value === 'asc') o.textContent = 'ارزان‌ترین'; if (o.value === 'desc') o.textContent = 'گران‌ترین'; });
     var hasB2 = DATA.cats.some(function (c) { return c.items.some(function (p) { return p.b2; }); });
     co.appendChild(el('div', 'c-note', (hasB2 ? 'قیمت خرید دو محصول روی کارت‌ها مشخص است. ' : '') + 'تأیید قیمت و موجودی از طریق دایرکت یا واتساپ.'));
     var stk = el('div', 'c-stk'); stk.appendChild(t2); stk.appendChild($('fact')); stk.appendChild($('fpanel'));
     co.insertBefore(stk, r2);
-    co.appendChild(L);
-    var setH = function () { document.documentElement.style.setProperty('--sth', $('stick').getBoundingClientRect().height + 'px'); };
+    co.appendChild(L); L.classList.add('j');
+    var setH = function () { var n = $('nav'), h = n && n.offsetHeight ? n : document.querySelector('.j-top'); document.documentElement.style.setProperty('--sth', (h ? h.offsetHeight : 0) + 'px'); };
     setH(); window.addEventListener('resize', setH); window.addEventListener('scroll', function () { setH(); stk.classList.toggle('stuck', stk.getBoundingClientRect().top <= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sth')) + 1); }, { passive: true });
     $('fpanel').insertBefore($('ftyph'), $('fpanel').firstChild); $('ftyph').style.display = 'none';
     (DATA.groups || []).forEach(function (g) { if (g.btn) g.btn.innerHTML = '<span class="gt"></span>', g.btn.querySelector('.gt').textContent = g.fa; });
@@ -138,7 +149,7 @@
     });
   }
   function setGroup(g) {
-    group = g; cat = null; typ = null; colf = null; pmin = null; pmax = null;
+    group = g; cat = null; typ = null; colf = null; pmin = null; pmax = null; szf.length = 0; brf.length = 0;
     (DATA.groups || []).forEach(function (x) { x.btn.setAttribute('aria-selected', x.id === g ? 'true' : 'false'); });
     var chips = $('chips'); chips.innerHTML = '';
     var cs = cats();
@@ -202,7 +213,7 @@
   }
   $('q').addEventListener('input', function () { query = this.value.trim().toLowerCase(); render(); });
   $('sort').addEventListener('change', function () { sortBy = this.value; render(); });
-  function fOpen(v) { var P = $('fpanel'), B = $('fbtn'); if (!P || !B) return; P.hidden = !v; B.setAttribute('aria-expanded', v ? 'true' : 'false'); B.classList.toggle('on', !!v); }
+  function fOpen(v) { var P = $('fpanel'), B = $('fbtn'); if (!P || !B) return; P.hidden = !v; document.body.classList.toggle('fopen', !!v); B.setAttribute('aria-expanded', v ? 'true' : 'false'); B.classList.toggle('on', !!v); }
   if ($('fbtn')) $('fbtn').onclick = function () { fOpen($('fpanel').hidden); try { clarity('event', 'filter_open'); } catch (e) {} };
   if ($('fdone')) $('fdone').onclick = function () { fOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   function fState() {
@@ -212,6 +223,7 @@
     if (cat) tags.push([cat.fa, function () { var f = $('chips').firstChild; if (f) f.click(); }]);
     if (colf) { var cx = CF.filter(function (x) { return x[0] === colf; })[0]; tags.push(['رنگ ' + cx[1], function () { colf = null; render(); }]); }
     if (pmin != null || pmax != null) tags.push([(pmin != null ? 'از ' + pfmt(pmin) + ' ' : '') + (pmax != null ? 'تا ' + pfmt(pmax) : ''), function () { pmin = pmax = null; render(); }]);
+    [szf, brf].forEach(function (S, n) { S.forEach(function (z) { tags.push([(n ? '' : 'سایز ') + z, function () { S.splice(S.indexOf(z), 1); render(); }]); }); });
     B.hidden = !tags.length; B.textContent = fn(tags.length);
     var pc = [].slice.call($('chips').children).slice(1); var isPB = pc.length && pc.every(function (x) { return /میلیون|هزار|تومان/.test(x.textContent); }); $('chips').style.display = isPB ? 'none' : ''; $('fcath').style.display = (isPB || !pc.length) ? 'none' : ''; var t2 = $('chips2').style.display !== 'none' && $('chips2').children.length > 1; $('ftyph').style.display = (t2 && !V2) ? '' : 'none'; $('fcath').textContent = (t2 && !V2) ? 'بخش‌ها' : 'دسته‌بندی';
     var has = true || $('chips').children.length > 1 || ($('chips2').children.length > 2 && $('chips2').style.display !== 'none'); $('fbtn').style.display = (has && !DEAL) ? '' : 'none';
@@ -219,7 +231,7 @@
     tags.forEach(function (x) { var b = el('button'); b.type = 'button'; b.innerHTML = '<span></span> ✕'; b.firstChild.textContent = x[0]; b.onclick = x[1]; A.appendChild(b); });
   }
 
-  var CF = [['black', 'مشکی و طوسی', '#1b1b1b', /black|noir|nero|jet\b|onyx|ebony|grey|gray|heather|charcoal|graphite|smoke|\bash\b|silver|gunmetal|chrome|pewter|anthracite/], ['white', 'سفید و کرم', '#f4efe4', /white|optic|chalk|blanc|vanilla|cream|ecru|beige|bisque|sand|natural|ivory|oat|bone|nude|taupe|stone|buff|linen|pearl/], ['brown', 'قهوه‌ای و طلایی', '#8a5a34', /brown|luggage|acorn|chocolate|chestnut|cognac|\btan\b|caramel|camel|mocha|espresso|walnut|coffee|toffee|saddle|husk|bronze|khaki|gold|champagne|brass|yellow|mustard|ochre|orange|apricot|peach|saffron/], ['red', 'قرمز و صورتی', '#c2185b', /\bred\b|crimson|scarlet|cherry|lacquer|flame|coral|burgundy|merlot|maroon|wine|oxblood|bordeaux|berry|mulberry|pink|blush|ballet|rose|petal|mauve|fuchsia|magenta|primrose|powder|plum/], ['blue', 'آبی و بنفش', '#2a4a8a', /blue|navy|denim|indigo|cobalt|azure|midnight|sky|purple|lilac|lavender|violet|orchid|teal|aqua|turquoise/], ['green', 'سبز', '#4d6b3c', /green|olive|sage|moss|forest|army|mint|emerald/]];
+  var CF = window.JCF;
   var CFC = {};
   function colFam(c) { c = (c || '').toLowerCase(); if (c in CFC) return CFC[c]; for (var i = 0; i < CF.length; i++) if (CF[i][3].test(c)) return (CFC[c] = CF[i][0]); return (CFC[c] = null); }
   function colorUI(src) {
@@ -234,6 +246,16 @@
       box.appendChild(b);
     });
   }
+  /* size and brand filters inside the filter panel */
+  var szf = [], brf = [], SZR = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL'];
+  function pick2(id, title, src, get, sel) {
+    var box = $(id); if (!box) { var h = el('div', 'fh', title), w = el('div', 'chips fsel'); w.id = id; $('fpanel').insertBefore(h, $('fdone')); $('fpanel').insertBefore(w, $('fdone')); box = w; }
+    var n = {}; src.forEach(function (p) { [].concat(get(p) || []).forEach(function (v) { if (v) n[v] = (n[v] || 0) + 1; }); });
+    var ks = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).slice(0, 40); if (id === 'fsz') ks.sort(function (a, b) { var x = SZR.indexOf(a), y = SZR.indexOf(b); return x >= 0 || y >= 0 ? (x < 0 ? 99 : x) - (y < 0 ? 99 : y) : (parseFloat(a) || 0) - (parseFloat(b) || 0); });
+    box.innerHTML = ''; box.style.display = box.previousElementSibling.style.display = ks.length > 1 || sel.length ? '' : 'none';
+    ks.forEach(function (k) { var b = el('button', sel.indexOf(k) >= 0 ? 'on' : null, k); b.type = 'button'; b.dir = 'auto'; b.setAttribute('aria-pressed', sel.indexOf(k) >= 0); b.onclick = function () { var i = sel.indexOf(k); if (i < 0) sel.push(k); else sel.splice(i, 1); render(); }; box.appendChild(b); });
+  }
+  function szOf(p) { return p.zp ? p.zp.map(function (z) { return z[0]; }) : p.z; }
   var PB = null;
   function pfmt(v) { return v >= 1e6 ? fn(Math.round(v / 1e5) / 10) + ' میلیون' : fn(Math.round(v / 1e3)) + ' هزار'; }
   function priceUI(src) {
@@ -262,6 +284,9 @@
     (cat ? [cat] : cats()).forEach(function (c) { if (GX && GX.indexOf(c.id) >= 0) return; src = src.concat(c.items); });
     types(src);
     if (typ) src = src.filter(function (p) { return p.t === typ; });
+    pick2('fbr', 'برند', src, function (p) { return p.br; }, brf); pick2('fsz', 'سایز', src, szOf, szf);
+    if (brf.length) src = src.filter(function (p) { return brf.indexOf(p.br) >= 0; });
+    if (szf.length) src = src.filter(function (p) { return (szOf(p) || []).some(function (z) { return szf.indexOf(z) >= 0; }); });
     priceUI(src); colorUI(src);
     if (colf) src = src.filter(function (p) { return colFam(p.c) === colf; });
     if (pmin != null || pmax != null) src = src.filter(function (p) { return (pmin == null || p.f >= pmin) && (pmax == null || p.f <= pmax); });
@@ -269,7 +294,7 @@
     if (sortBy) pool = pool.slice().sort(function (a, b) { return sortBy === 'asc' ? a.f - b.f : b.f - a.f; });
     else if (pool.length && pool[0].r != null) pool = pool.slice().sort(function (a, b) { return (a.r == null ? 1e9 : a.r) - (b.r == null ? 1e9 : b.r); });
     pool = pool.filter(function (p) { return !p.oos; }).concat(pool.filter(function (p) { return p.oos; }));
-    if (BR.bymodel && !query && !typ && !colf && pmin == null && pmax == null && !sortBy) { famView(pool); return; }
+    if (BR.bymodel && !query && !typ && !colf && !szf.length && !brf.length && pmin == null && pmax == null && !sortBy) { famView(pool); return; }
     FAM = null;
     if (V2) { var gm = {}, gl = []; pool.forEach(function (p) { var id = p.pid || p.k; if (!gm[id]) { gm[id] = { rep: p, v: [] }; gl.push(gm[id]); } gm[id].v.push(p); }); pool = gl.map(function (g) { g.rep._v = g.v; return g.rep; }); }
     $('count').textContent = fn(pool.length) + (V2 ? ' مدل' : ' محصول');
@@ -392,7 +417,7 @@
     nb[0].onclick = function () { row.scrollBy({ left: row.clientWidth * .8, behavior: 'smooth' }); };
     nb[1].onclick = function () { row.scrollBy({ left: -row.clientWidth * .8, behavior: 'smooth' }); };
     sec.appendChild(h); if (cols.length > 1) sec.appendChild(chips); sec.appendChild(row); sec.appendChild(nav); box.appendChild(sec); draw();
-    if (!NZJ && location.hash === '#nowruz') { NZJ = true; setTimeout(function () { var st = $('stick'); window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - (st ? st.getBoundingClientRect().height : 0) - 10 }); }, 350); }
+    if (!NZJ && location.hash === '#nowruz') { NZJ = true; setTimeout(function () { var st = $('stick'); window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sth')) || 0) - 10 }); }, 350); }
   }
   function setMsg(s, ps, tf) {
     var L = ['سلام، وقتتون بخیر 🌸', 'می‌خواستم این ست رو سفارش بدم:', '', 'برند: ' + (BR.name || DATA.brand), s.n, ''];
@@ -448,6 +473,7 @@
     else if (p.c) L.push('رنگ / مدل: ' + p.c);
     var zs = p.zp && p._s != null ? p.zp[p._s] : null;
     if (zs) L.push('سایز: ' + zs[0]);
+    else if (p._z || (p.z && p.z.length === 1)) L.push('سایز: ' + (p._z || p.z[0]));
     else if (p.z && p.z.length) L.push('سایزهای موجود: ' + p.z.join('، '));
     if (p.x) L.push('توضیح: ' + p.x);
     if (p.pz) L.push('✍️ اسم برای حک روی بند: ');
@@ -639,179 +665,124 @@
     }
     $('list').appendChild(box);
   }
+  /* ---------- product page: photos, price, sizes, order, then details and suggestions ---------- */
+  var cur, back0 = 0;
+  /* the shared card / bag / suggestion format of a product of this brand */
+  function J(p) {
+    if (p._j) return p._j; var c = p._c || {}, nb = JD.N.b[slug] || {};
+    return (p._j = { k: p.k, s: slug, u: p.u, br: p.br || nb.n || BR.name || DATA.brand, b: p.b, c: p.c, g: p.dg || c.dg || (c.g === 'm' ? 'm' : c.g === 'w' ? 'w' : 'u'), t: p.ty || c.ty, f: p.f, o: p.o > p.f ? p.o : 0, d: p.d > 0 ? p.d : 0, i: p.i, z: p.zp ? null : (p.z && p.z.length ? p.z : null), zf: p.zp ? 1 : 0, ask: p.ask, pm: p.pm, x: p.x, oos: p.oos, pz: p.pz, note: note(p)[0] || '' });
+  }
+  function note(p) {
+    var N = [];
+    if (p.pz) N.push('هر اسمی که بخواهید روی بند ساعت حک می‌شود؛ هنگام سفارش اسم را بفرستید');
+    if (p.pc === 'r') N.push('قیمت نهایی با ۲۰٪ تخفیف اضافه');
+    if (p.b2) N.push((p.b2w ? 'با خرید ۲ محصول: ' : 'با خرید ۲ جفت، هر جفت ') + '<b>' + fa(p.b2) + '</b> تومان');
+    if (p.f25) N.push('با ۲۵٪ تخفیف اضافه: <b>' + fa(p.f25) + '</b> تومان'); else if (p.x25) N.push('منتخب ۲۵٪ تخفیف اضافه');
+    if (p.inc && DATA.boldBr) N.push(JD.esc(p.inc));
+    return N;
+  }
   function card(p) {
-    if (V2) return card2(p);
-    return card1(p);
+    var vs = (p._v || [p]).map(J), h = document.createElement('div'); h.innerHTML = JD.card(J(p), vs); vs.forEach(function (v) { JD.reg[v.k] = v; });
+    h.firstElementChild._v = vs; return h.firstElementChild;
   }
-  function swatch(c) { var f = colFam(c), x = CF.filter(function (y) { return y[0] === f; })[0]; return x ? x[2] : '#bbb'; }
-  function card2(p0) {
-    var vs = p0._v || [p0], p = p0;
-    var a = el('div', 'card v2c');
-    a.innerHTML = '<button type="button" class="tap"><div class="ph"><img loading="lazy" decoding="async" alt=""><span class="off"></span></div></button><div class="i2"><div class="r1"><span class="dots2"></span><span class="bn"></span></div><div class="t2"></div><div class="m2"></div><div class="p2"><b></b><s></s></div><div class="b22"></div><div class="oa2"></div></div>';
-    a.querySelector('.bn').textContent = BR.name || DATA.brand || '';
-    function show(q) {
-      p = q; a.querySelector('img').src = q.i[0];
-      var off = a.querySelector('.off'); off.textContent = q.d > 0 ? '-' + fn(q.d) + '٪' : ''; off.style.display = q.d > 0 ? '' : 'none';
-      if (BR.bymodel) { a.querySelector('.t2').textContent = q.b; a.querySelector('.m2').textContent = [(q.x || '').split(' · ')[0], vs.length > 1 ? fn(vs.length) + ' رنگ' : q.c].filter(Boolean).join(' · '); }
-      else { a.querySelector('.t2').textContent = (q.x || q.b).split(' · ')[0];
-      a.querySelector('.m2').textContent = (q.x ? [q.b.split(' ').slice(0, 2).join(' '), q.c] : [q.c]).filter(Boolean).join(' · '); }
-      a.querySelector('.bn').textContent = q.br || BR.name || DATA.brand || '';
-      a.querySelector('.p2 b').innerHTML = q.ask ? 'استعلام بگیرید' : (q.zp ? '<small>از</small> ' : '') + fa(q.f) + ' <small>تومان</small>';
-      a.querySelector('.p2 s').textContent = q.o ? fa(q.o) : '';
-      var pm = a.querySelector('.p2 .p-m'); if (pm) pm.remove(); a.querySelector('.p2').classList.toggle('p3', !!q.pm);
-      if (q.pm) a.querySelector('.p2 s').insertAdjacentElement('afterend', el('s', 'p-m', fa(q.pm)));
-      var pb2 = a.querySelector('.p2 b'); pb2.classList.toggle('pcr', q.pc === 'r'); pb2.classList.toggle('pcg', q.pc === 'g');
-      var bb = a.querySelector('.b22'); bb.innerHTML = ''; bb.classList.remove('pcr');
-      if (q.b2) { bb.innerHTML = (q.b2w ? 'با خرید دو محصول' : 'با خرید ۲ جفت، هر جفت') + ' <b></b> <small>تومان</small>'; bb.querySelector('b').textContent = fa(q.b2); }
-      else if (q.f25) { bb.innerHTML = '۲۵٪ تخفیف اضافه: <b></b> <small>تومان</small>'; bb.querySelector('b').textContent = fa(q.f25); }
-      else if (q.x25) bb.textContent = 'منتخب ۲۵٪ تخفیف اضافه';
-      else if (q.pc === 'r') { bb.textContent = 'با ۲۰٪ تخفیف اضافه'; bb.classList.add('pcr'); }
-      else if (q.inc) bb.textContent = q.inc;
-      a.classList.toggle('oos', !!q.oos); var ob = a.querySelector('.oosb'); if (q.oos && !ob) a.querySelector('.ph').appendChild(el('span', 'oosb', 'ناموجود')); if (!q.oos && ob) ob.remove();
-      var pb = a.querySelector('.pzb'); if (q.pz && !pb) a.querySelector('.ph').appendChild(el('span', 'pzb', '✍️ حک اسم روی بند'));
-      var oa = a.querySelector('.oa2'); oa.innerHTML = '';
-      if (!q.oos) { [['ig', 'دایرکت', igFor(q), ICON_IG], ['wa', 'واتساپ', C.whatsapp, ICON_WA]].forEach(function (x) { var l = orderLink(x[0], x[1], x[2], x[3], q); if (q.zp) l.onclick = function (e) { e.preventDefault(); openP(q); }; oa.appendChild(l); }); }
-      a.querySelector('.tap').setAttribute('aria-label', q.b + ' ' + q.c);
-      [].forEach.call(a.querySelectorAll('.dots2 i'), function (d) { d.classList.toggle('on', d._p === q); });
-    }
-    var dw = a.querySelector('.dots2');
-    if (vs.length > 1) {
-      vs.slice(0, 4).forEach(function (q) { var d = el('i'); d.style.background = swatch(q.c); d._p = q; d.title = q.c; d.onclick = function (e) { e.stopPropagation(); show(q); }; dw.appendChild(d); });
-      if (vs.length > 4) dw.appendChild(el('em', null, '+' + fn(vs.length - 4)));
-    }
-    show(p0);
-    a.querySelector('.tap').onclick = function () { openP(p); };
-    return a;
+  document.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var a = e.target.closest && e.target.closest('.j-card a, .j-look a, .j-cols a'); if (!a || !DATA) return;
+    var c = a.closest('[data-k]'), p = c && byCode[c.dataset.k]; if (!p || a.closest('#dlg')) return;
+    e.preventDefault(); if (a.closest('.j-cols')) { if (p !== cur) { var y = scrollY; openP(p, true); history.replaceState({ p: p.k }, '', pURL(p)); scrollTo({ top: y, behavior: 'instant' }); } return; }
+    openP(p);
+  });
+  function zNow(p) { return p.zp ? (p._s != null ? p.zp[p._s][0] : null) : (p.z && p.z.length === 1 ? p.z[0] : p._z || null); }
+  function lineOf(p) { var j = Object.assign({}, J(p)); if (p.zp && p._s != null) { j.f = p.zp[p._s][1]; j.o = p.zp[p._s][2] || 0; } return { p: j, z: zNow(p) }; }
+  function noSize(p) {
+    if (!((p.zp || (p.z && p.z.length)) && !zNow(p))) return false;
+    $('psizes').classList.add('j-err'); $('serr').hidden = false; $('szwrap').scrollIntoView({ block: 'center', behavior: JD.calm ? 'auto' : 'smooth' }); return true;
   }
-  function card1(p) {
-    var a = el('div', 'card');
-    a.innerHTML = '<button type="button" class="tap"><div class="ph"><img loading="lazy" decoding="async" alt=""><span class="off"></span></div><div class="info"><div class="n"></div><div class="c"></div><s></s><b></b></div></button><div class="cact"></div>';
-    a.querySelector('.tap').setAttribute('aria-label', p.b + ' ' + p.c);
-    a.querySelector('img').src = p.i[0];
-    if (p.d > 0) a.querySelector('.off').textContent = '-' + fn(p.d) + '٪'; else a.querySelector('.off').remove();
-    a.querySelector('.n').textContent = p.b;
-    if (p.br) a.querySelector('.n').insertAdjacentElement('beforebegin', el('div', 'br', p.br));
-    if (p.inc) a.querySelector('.n').insertAdjacentElement('afterend', el('div', 'inc', p.inc));
-    if (DATA.boldBr) a.classList.add('brb');
-    if (p.x) a.querySelector('.c').insertAdjacentElement('beforebegin', el('div', 'x', p.x));
-    if (p.b2) { if (p.b2w) a.querySelector('b').insertAdjacentElement('afterend', el('div', 'b2ln', 'با خرید ۲ محصول: ' + fa(p.b2) + ' تومان')); else a.querySelector('.ph').insertAdjacentElement('afterend', el('div', 'b2bar', 'خرید ۲ جفت (هر مدلی): هر جفت ' + fa(p.b2))); }
-    if (p.x25) a.querySelector('.ph').insertAdjacentElement('afterend', el('div', 'b2bar', p.f25 ? '۲۵٪ تخفیف اضافه: ' + fa(p.f25) : 'منتخب ۲۵٪ تخفیف اضافه'));
-    if (p.pz) { a.classList.add('haspz'); a.querySelector('.ph').appendChild(el('span', 'pzb', '✍️ حک اسم روی بند')); }
-    if (p.oos) { a.classList.add('oos'); a.querySelector('.ph').appendChild(el('span', 'oosb', 'ناموجود')); }
-    a.querySelector('.c').textContent = [p.c, p.z && p.z.length && !p.zp ? 'Size ' + p.z.join(' · ') : ''].filter(Boolean).join(' · ');
-    a.querySelector('s').textContent = p.o ? fa(p.o) : '';
-    if (p.f2) { var s2 = document.createElement('s'); s2.className = 'f2'; s2.textContent = fa(p.f2); a.querySelector('s').after(s2); a.classList.add('isfl'); }
-    a.querySelector('b').innerHTML = p.ask ? '<small>قیمت:</small> استعلام بگیرید' : fa(p.f) + ' <small>تومان</small>';
-    if (p.pc) a.querySelector('b').classList.add(p.pc === 'r' ? 'pcr' : 'pcg');
-    if (p.zp) {
-      p._ui = (p._ui || []).filter(function (u) { return document.body.contains(u.el); });
-      var hint = el('div', 'szh'), info = a.querySelector('.info');
-      var upd = function () {
-        var z = p._s != null ? p.zp[p._s] : null;
-        a.querySelector('s').textContent = z && z[2] ? fa(z[2]) : '';
-        a.querySelector('b').innerHTML = z ? fa(z[1]) + ' <small>تومان</small>' : '<small>از</small> ' + fa(p.f) + ' <small>تومان</small>';
-        hint.textContent = z ? 'قیمت سایز ' + z[0] : 'برای دیدن قیمت، سایز خود را انتخاب کنید';
-        var off = a.querySelector('.off'); if (off) off.textContent = z && z[2] ? '-' + fn(Math.round((1 - z[1] / z[2]) * 100)) + '٪' : off.textContent;
-      };
-      var pk = sizePicker(p, upd); pk.ui = p._ui[p._ui.length - 1]; pk.ui.el = pk;
-      info.appendChild(hint); a.insertBefore(pk, a.querySelector('.cact')); upd();
-    }
-    a.querySelector('.tap').onclick = function () { openP(p); };
-    var act = a.querySelector('.cact'); act.appendChild(el('div', 'olbl', 'ثبت سفارش'));
-    if (p.oos) { act.innerHTML = ''; act.appendChild(el('div', 'olbl', 'فعلاً ناموجود')); return a; }
-    if (DEAL) { act.innerHTML = ''; act.appendChild(cartBtn(p)); if (p.f >= DMIN) { act.appendChild(orderLink('ig', 'دایرکت', igFor(p), ICON_IG, p)); act.appendChild(orderLink('wa', 'واتساپ', C.whatsapp, ICON_WA, p)); } else act.appendChild(el('div', 'dmin', 'سفارش با جمع سبد بالای ' + fa(DMIN / 1e6) + ' میلیون')); return a; }
-    act.appendChild(orderLink('ig', 'دایرکت', igFor(p), ICON_IG, p));
-    act.appendChild(orderLink('wa', 'واتساپ', C.whatsapp, ICON_WA, p));
-    return a;
-  }
-
-  var cur;
   function openP(p, fromHash) {
-    cur = p;
+    var wasOpen = document.body.classList.contains('pv'); if (!wasOpen) back0 = scrollY;
+    cur = p; var j = J(p), ic = JD.ic, esc = JD.esc, S = $('sheet'), many = p.i.length > 1, g = j.g, NT = note(p);
     try { clarity('event', 'product_open'); clarity('set', 'product', (p.b || '') + ' ' + (p.c || '')); } catch (e) {}
-    var g = $('gal'), dots = $('dots'); g.innerHTML = ''; dots.innerHTML = '';
-    p.i.forEach(function (src, n) {
-      var d = el('div'); var im = el('img'); im.src = src; im.alt = p.b + ' ' + p.c + ' ' + (n + 1);
-      if (n) im.loading = 'lazy';
-      d.appendChild(im); g.appendChild(d);
-      dots.appendChild(el('i', n ? '' : 'on'));
+    var dep = JD.G[g] && g !== 'u' ? '/ <a href="' + JD.url(g) + '">' + JD.G[g] + '</a>' : '', brand = JD.N.b[slug] ? JD.bn(slug) : esc(BR.name || DATA.brand);
+    S.innerHTML = '<div class="j-in"><nav class="j-crumb" aria-label="مسیر"><a href="/" aria-label="خانه">' + ic.home + '</a>' + dep + (j.t ? '/ <a href="' + JD.url(g === 'u' ? 'x' : g, j.t) + '">' + JD.T1[j.t] + '</a>' : '') + '/ <a href="' + esc(brandURL()) + '" id="close">' + brand + '</a></nav>' +
+      '<div class="j-pd"><div class="j-gal' + (many ? '' : ' j-one') + '">' + (many ? '<div class="j-th">' + p.i.map(function (x, i) { return '<button type="button" data-th="' + i + '" class="' + (i ? '' : 'on') + '" aria-label="عکس ' + fn(i + 1) + '">' + JD.img(j, i) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="j-big">' + JD.heart(j, 'j-rnd') + '<button type="button" class="j-rnd j-zm" data-zm aria-label="بزرگ‌نمایی">' + ic.zm + '</button>' + (p.oos ? '<span class="j-na">ناموجود</span>' : '') + '<div class="j-track" id="gal">' + p.i.map(function (x, i) { return '<div>' + JD.img(j, i, 'data-zm' + (i ? ' loading="lazy"' : ' fetchpriority="high"')) + '</div>'; }).join('') + '</div>' +
+      (many ? '<div class="j-dots" id="dots">' + p.i.map(function (x, i) { return '<button type="button" data-th="' + i + '" class="' + (i ? '' : 'on') + '" aria-label="عکس ' + fn(i + 1) + '"></button>'; }).join('') + '</div>' : '') + '<button type="button" class="j-pair" id="pairb" data-to="pair" hidden' + (many ? ' style="bottom:58px"' : '') + '>ستش کن ' + ic.set + '</button></div></div>' +
+      '<div class="j-inf"><a class="j-br j-ln" href="' + esc(brandURL()) + '" data-back>' + esc(j.br) + '</a><h1 id="pname">' + esc(p.b) + '</h1><div class="j-ty" id="pmeta">' + [JD.typeName(j), esc(p.x || '')].filter(Boolean).join(' · ') + '</div>' + JD.tag(j) + '<div id="pprice"></div>' + NT.map(function (t) { return '<div class="j-note">' + t + '</div>'; }).join('') +
+      (p.x25 && !p.f25 && BR.promoMin ? '<div class="j-note">اگر جمع سفارش از مدل‌های منتخب بالای ' + fa(BR.promoMin) + ' تومان شود، ۲۵٪ تخفیف اضافه می‌گیرد</div>' : '') +
+      (p.c ? '<div class="j-lbl"><span>رنگ / مدل: <b dir="auto">' + esc(p.c) + '</b></span></div>' : '') + '<div class="j-cols" id="pcolors"></div>' +
+      '<div id="szwrap"><div class="j-lbl"><span><span id="szlbl"></span>: <b id="szn"></b></span></div><div class="j-szs" id="psizes"></div><div class="j-errm" id="serr" role="alert" hidden>اول سایزت رو انتخاب کن.</div></div>' +
+      '<div class="j-buy" id="porder"></div>' +
+      '<div class="j-ship"><div>' + ic.air + '<b>امارات و ترکیه</b>۲۵ روز کاری</div><div>' + ic.box + '<b>آمریکا و آلمان</b>۴۰ تا ۶۰ روز کاری</div><div>' + ic.bolt + '<b>موجود در ایران</b>۴۸ ساعت</div></div>' +
+      '<div class="j-perk">' + (j.d && j.t ? '<a href="' + JD.url(g === 'u' ? 'x' : g, j.t, 'sale') + '">' + ic.tag + '<span>حراج‌های بیشتر از همین دسته</span>' + ic.l + '</a>' : '') + '<div>' + ic.ok + '<span>کالای اورجینال با قیمت نهایی به تومان</span></div><button type="button" id="pshare">' + ic.link + '<span>کپی لینک این محصول</span>' + ic.l + '</button></div></div></div>' +
+      '<div id="pfeat"></div><div id="psug"></div></div><div class="j-stk" id="pstk"></div>';
+    var gal = $('gal'); gal.onscroll = function () { var k = Math.round(Math.abs(gal.scrollLeft) / gal.clientWidth); [].forEach.call(S.querySelectorAll('[data-th]'), function (b) { b.classList.toggle('on', +b.dataset.th === k); }); };
+    /* price and sizes */
+    function drawPrice() { var x = lineOf(p).p; if (p._s != null) x.zf = 0; x.d = x.o > x.f ? Math.round((1 - x.f / x.o) * 100) : 0; if (p._s == null) x.d = j.d; $('pprice').innerHTML = JD.price(x); }
+    drawPrice();
+    var zs = p.zp ? p.zp.map(function (z) { return z[0]; }) : (p.z || []), SU = p.su || BR.szu; $('szwrap').style.display = zs.length ? '' : 'none';
+    $('szlbl').textContent = p.zp ? 'سایز (EU)' : (zs.length && /^\d/.test(zs[0]) ? 'سایز (' + (SU || (j.t === 'shoe' && parseFloat(zs[0]) >= 34 ? 'EU' : 'US')) + ')' : 'سایز'); $('szn').textContent = zNow(p) || (p.zp ? 'قیمت هر سایز فرق دارد؛ سایزت را انتخاب کن' : 'انتخاب کن');
+    zs.forEach(function (z, i) {
+      var b = el('button', zNow(p) === z ? 'on' : '', z); b.type = 'button'; b.dir = 'auto';
+      b.onclick = function () { if (p.zp) p._s = i; else p._z = z; [].forEach.call($('psizes').children, function (x) { x.classList.toggle('on', x === b); }); $('szn').textContent = z; $('psizes').classList.remove('j-err'); $('serr').hidden = true; if (p.zp) drawPrice(); };
+      $('psizes').appendChild(b);
     });
-    g.scrollLeft = 0;
-    g.onscroll = function () { var k = Math.round(Math.abs(g.scrollLeft) / g.clientWidth); [].forEach.call(dots.children, function (x, j) { x.className = j === k ? 'on' : ''; }); };
-    $('pname').textContent = p.b; if ($('pbr')) $('pbr').textContent = DATA.boldBr ? (p.br || '') : '';
-    $('pmeta').textContent = (DATA.boldBr ? '' : (p.br || BR.name || DATA.brand)) + (p.c ? (DATA.boldBr ? 'رنگ: ' : ' · ') + p.c : '') + (p.x ? ' — ' + p.x : '') + (p.oos ? ' — ناموجود' : '');
-    $('pfin').innerHTML = p.ask ? 'استعلام بگیرید' : fa(p.f) + ' <small style="font-size:13px">تومان</small>';
-    $('pfin').classList.toggle('pcr', p.pc === 'r'); $('pfin').classList.toggle('pcg', p.pc === 'g');
-    var ob2 = document.getElementById('pb2'); if (ob2) ob2.remove();
-    if (p.pc === 'r') { var bpr = el('div', 'b2bar b2big', '🔥 قیمت نهایی با ۲۰٪ تخفیف اضافه: ' + fa(p.f) + ' تومان'); bpr.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', bpr); }
-    if (p.x25) { var bp = el('div', 'b2bar b2big', p.f25 ? '🔥 این مدل شامل ۲۵٪ تخفیف اضافه است. قیمت نهایی با تخفیف اضافه: ' + fa(p.f25) + ' تومان' : '🔥 این مدل جزو مدل‌های منتخب است: اگر جمع سفارش شما از مدل‌های منتخب بالای ' + fa(BR.promoMin) + ' تومان شود، ۲۵٪ تخفیف اضافه می‌گیرد'); bp.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', bp); }
-    if (p.b2 && p.b2w) { var b2e = el('div', 'b2bar b2big', '🔥 در صورت خرید ۲ محصول از آتلت ' + (BR.name || '') + ' (هر دو مدل دلخواه) با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر، این محصول ' + fa(p.b2) + ' تومان محاسبه می‌شود'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
-    else if (p.b2) { var b2e = el('div', 'b2bar b2big', '🔥 با خرید ۲ جفت ' + (BR.name || '') + ' (هر دو مدل دلخواه، لازم نیست یکی باشند) قیمت این جفت با ' + fa(p.b2p || 20) + '٪ تخفیف بیشتر: ' + fa(p.b2) + ' تومان'); b2e.id = 'pb2'; $('pfin').parentElement.insertAdjacentElement('afterend', b2e); }
-    var pf = $('pfeat');
-    if (pf) {
-      pf.innerHTML = '';
-      if (p.pz) { var pzx = el('div', 'pzbox'); pzx.innerHTML = '<b>✍️ این مدل پرسونالایز می‌شود</b><span>هر اسمی که بخواهید روی بند ساعت حک می‌شود. هنگام سفارش در دایرکت یا واتساپ، اسم موردنظر را بفرستید.</span>'; pf.appendChild(pzx); }
-      if (p.ds) { pf.appendChild(el('div', 'lbl', 'درباره این محصول')); pf.appendChild(el('div', 'finc fds', p.ds)); }
-      if (p.inc || p.box) { pf.appendChild(el('div', 'lbl', 'داخل بسته')); pf.appendChild(el('div', 'finc', p.inc || p.box)); }
-      if (p.ft && p.ft.length) {
-        pf.appendChild(el('div', 'lbl', 'اطلاعات تکمیلی و امکانات'));
-        var ul = el('ul', 'flist'); p.ft.forEach(function (t) { ul.appendChild(el('li', null, t)); }); pf.appendChild(ul);
-      }
-    }
-    var pmo = $('ppm'); if (pmo) pmo.remove(); $('pfin').parentElement.classList.toggle('p3', !!p.pm);
-    if (p.pm) { var pme = el('s', 'p-m', fa(p.pm)); pme.id = 'ppm'; $('porg').insertAdjacentElement('afterend', pme); }
-    $('porg').textContent = (p.o ? fa(p.o) : '') + (p.f2 ? '  ·  ' + fa(p.f2) : '');
-    $('szwrap').style.display = p.z && p.z.length ? '' : 'none';
     if (window.jaydenSZ) window.jaydenSZ(p, slug);
-    var sz = $('psizes'); sz.innerHTML = ''; var sh = $('szhint'); var SU = p.su || BR.szu; $('szlbl').textContent = p.zp ? 'انتخاب سایز (EU)' : (SU ? (p.z && /^\d/.test(p.z[0]) ? 'سایزهای موجود (' + SU + ')' : 'سایزهای موجود') : 'سایزهای موجود (US)');
-    if (p.zp) {
-      var supd = function () {
-        var z = p._s != null ? p.zp[p._s] : null;
-        $('pfin').innerHTML = (z ? '' : '<small style="font-size:13px">از</small> ') + fa(z ? z[1] : p.f) + ' <small style="font-size:13px">تومان</small>';
-        $('porg').textContent = z && z[2] ? fa(z[2]) : '';
-        if (sh) sh.textContent = z ? 'سایز انتخاب‌شده: ' + z[0] : 'قیمت هر سایز فرق دارد؛ سایز خود را انتخاب کنید';
-      };
-      p._ui = (p._ui || []).filter(function (u) { return u.el && document.body.contains(u.el); });
-      var pk = sizePicker(p, supd); pk.ui = p._ui[p._ui.length - 1]; pk.ui.el = pk; pk.classList.add('big');
-      sz.appendChild(pk); supd();
-    } else {
-      if (sh) sh.textContent = '';
-      (p.z || []).forEach(function (s) { sz.appendChild(el('span', null, s)); });
+    /* order buttons */
+    function buy(box, small) {
+      if (p.oos) { box.innerHTML = '<div class="j-nab">این محصول فعلاً ناموجود است</div>'; return; }
+      var ad = el('button', 'j-btn j-dk'); ad.type = 'button'; ad.innerHTML = ic.bag + ' افزودن به سبد'; ad.onclick = function () { if (noSize(p)) return; JD.add([lineOf(p)]); JD.added([lineOf(p).p], (LK && LK.k === p.k && LK.l[0]) || null); }; box.appendChild(ad);
+      [['wa', small ? 'واتساپ' : 'سفارش واتساپ', C.whatsapp], ['ig', 'سفارش دایرکت', igFor(p)]].slice(0, small ? 1 : 2).forEach(function (x) {
+        var a = el('a', 'j-btn j-' + x[0]); a.href = x[2]; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = ic[x[0]] + ' ' + x[1];
+        a.onclick = function (e) { if (noSize(p)) { e.preventDefault(); return; } JD.copy(orderMsg(p), 'متن سفارش کپی شد؛ در پیام paste کنید'); JD.count('order/' + x[0] + '/' + (BR.slug || DATA.brand) + '/' + p.k, 'سفارش ' + (x[0] === 'wa' ? 'واتساپ' : 'دایرکت') + ' · ' + p.b); };
+        box.appendChild(a);
+      });
     }
-    var cl = $('pcolors'); cl.innerHTML = ''; var grp = byGroup[(p.br || '') + '|' + p.b] || [p];
-    cl.style.display = cl.previousElementSibling.style.display = grp.length > 1 ? '' : 'none';
-    grp.forEach(function (q) {
-      var b = el('button', q === p ? 'on' : ''); b.type = 'button'; b.setAttribute('aria-pressed', q === p ? 'true' : 'false');
-      var im = el('img'); im.src = q.i[0]; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); b.appendChild(el('span', null, q.c));
-      b.onclick = function () { openP(q, true); history.replaceState(null, '', pURL(q)); };
-      cl.appendChild(b);
-    });
-    $('pcode').textContent = p.k + ' · ' + (p.br ? p.br + ' ' : '') + p.b + (p.c ? ' - ' + p.c : '');
-    var sh = $('pshare'); if (!sh) { sh = el('button', 'pshare'); sh.id = 'pshare'; sh.type = 'button'; $('pcode').parentNode.insertBefore(sh, $('pcode').nextSibling); }
-    sh.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>کپی لینک این محصول</span>';
-    sh.onclick = function () { var u = location.origin + pURL(p), t = (BR.name || DATA.brand || '') + ' · ' + p.b + (p.c ? ' - ' + p.c : '');
-      try { clarity('event', 'product_share'); } catch (e) {}
-      if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: t, url: u }).catch(function () {}); return; }
-      try { navigator.clipboard.writeText(u).then(function () { toast('لینک محصول کپی شد'); }, function () { prompt('لینک محصول:', u); }); } catch (e) { prompt('لینک محصول:', u); } };
-    var msg = orderMsg(p);
-    var o = $('porder'); o.innerHTML = '';
-    if (DEAL && !p.oos) { o.appendChild(cartBtn(p, true)); if (p.f < DMIN) o.appendChild(el('div', 'dmin big', 'حداقل فاکتور این بخش ' + fa(DMIN) + ' تومان است؛ این محصول را به سبد اضافه کنید و با چند محصول دیگر سفارش دهید.')); }
-    if (p.oos) o.appendChild(el('div', 'olbl', 'این محصول فعلاً ناموجود است'));
-    else if (!DEAL || p.f >= DMIN)
-    [['ig', 'سفارش در دایرکت', igFor(p), ICON_IG], ['wa', 'سفارش در واتساپ', C.whatsapp, ICON_WA]].forEach(function (x) {
-      var a = el('a', x[0]); a.href = x[2]; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = x[3] + '<span></span>'; a.querySelector('span').textContent = x[1];
-      a.onclick = function (e) { if (needSize(p, e)) return; msg = orderMsg(p); try { navigator.clipboard.writeText(msg); toast('متن سفارش کپی شد؛ در پیام paste کنید'); } catch (e) {} };
-      o.appendChild(a);
-    });
-    $('sheet').classList.add('open'); $('sheet').scrollTop = 0; document.body.style.overflow = 'hidden';
+    buy($('porder')); buy($('pstk'), true);
+    $('pshare').onclick = function () { var u = location.origin + pURL(p), t = j.br + ' · ' + p.b + (p.c ? ' - ' + p.c : ''); try { clarity('event', 'product_share'); } catch (e) {} if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: t, url: u }).catch(function () {}); return; } JD.copy(u, 'لینک محصول کپی شد'); };
+    /* details */
+    var det = [['برند', '<span class="j-en">' + esc(j.br) + '</span>'], j.t && ['دسته', JD.typeName(j)], p.c && ['رنگ / مدل', '<span dir="auto">' + esc(p.c) + '</span>'], zs.length && ['سایزهای موجود', '<span dir="auto">' + esc(zs.join('، ')) + '</span>'], ['کد محصول', '<span class="j-en">' + esc(p.k) + '</span>'], ['اصالت', 'اورجینال']].filter(Boolean), inb = p.inc || p.box;
+    $('pfeat').innerHTML = JD.sec('مشخصات محصول', '<div class="j-det"><div>' + (p.ds ? '<p style="white-space:pre-line">' + esc(p.ds) + '</p>' : '<p>' + (JD.typeName(j) || 'محصول') + ' از برند <span class="j-en">' + esc(j.br) + '</span>' + (p.x ? '، ' + esc(p.x) : '') + '.</p>') + (inb ? '<p><b>داخل بسته:</b> ' + esc(inb) + '</p>' : '') + (p.ft && p.ft.length ? '<ul style="margin-top:10px">' + p.ft.map(function (f) { return '<li dir="auto">' + esc(f) + '</li>'; }).join('') + '</ul>' : '') + '</div><dl>' + det.map(function (d) { return '<div><dt>' + d[0] + '</dt><dd>' + d[1] + '</dd></div>'; }).join('') + '</dl></div>');
+    S.classList.add('open'); document.body.classList.add('pv', 'j-has-stk'); JD.addSeen(j);
     if (!fromHash) history.pushState({ p: p.k }, '', pURL(p));
+    scrollTo({ top: 0, behavior: 'instant' }); extras(p);
   }
+  /* colours, similar products, complete-the-set, more from the brand: need the brand file, so they can come a moment later */
+  var LK = null, sugIO;
+  function extras(p) {
+    if (p !== cur) return; var j = J(p), ic = JD.ic, grp = byGroup[(p.br || '') + '|' + p.b] || [p], cl = $('pcolors');
+    cl.style.display = grp.length > 1 ? '' : 'none';
+    cl.innerHTML = grp.slice(0, 40).map(function (q) { return '<a href="' + JD.esc(pURL(q)) + '" data-k="' + JD.esc(q.k) + '" class="' + (q === p ? 'on' : '') + (q.oos ? ' j-off' : '') + '" title="' + JD.esc(q.c) + '" aria-label="' + JD.esc(q.c) + '">' + JD.img(J(q)) + '</a>'; }).join('');
+    if (!FULL) return;
+    var box = $('psug'); box.innerHTML = '<div id="sg-sim"></div><div id="sg-set"></div><div id="sg-br"></div><div id="sg-ot"></div><div id="sg-pop"></div>' + JD.seenRail(p.k);
+    var go = function () {
+      if (p !== cur) return; var own = []; DATA.cats.forEach(function (c) { c.items.forEach(function (x) { if (!x.oos && x.i && x.i.length) own.push(J(x)); }); });
+      var cards = function (L) { return L.map(function (x) { return JD.card(x, [x]); }); }, mk = function (id, h, L, m, i) { if (p === cur && L.length > 2 && $(id)) { $(id).innerHTML = JD.sec(h, JD.rail(cards(L)), m || '', i || ''); JD.arrows(); } }, G = j.g === 'u' ? 'x' : j.g, link = j.t ? JD.more(JD.url(G, j.t)) : '';
+      var oth = own.filter(function (x) { return x.k !== p.k && x.b !== p.b && JD.gOk(x, G); }), seenB = {}, dif = oth.filter(function (x) { if (seenB[x.b]) return false; seenB[x.b] = 1; return true; });
+      if (j.t) JD.looks(j, own).then(function (l) {
+        LK = { k: p.k, l: l }; if (p !== cur || !l.length) return; $('pairb').hidden = false;
+        $('sg-set').innerHTML = JD.sec('ستش کن با', '<div class="j-rw"><button type="button" class="j-ar j-p" data-ar="1" aria-label="ست قبلی" disabled>' + ic.r + '</button><div class="j-looks">' + l.map(function (L, n) { var A = [j].concat(L); return '<div><div class="j-look">' + A.map(function (x, i) { return '<a href="' + JD.esc(JD.purl(x)) + '" data-k="' + JD.esc(x.k) + '"' + (i ? '' : ' tabindex="-1"') + '>' + (x.d ? '<i class="j-pct">' + fn(x.d) + '٪−</i>' : '') + '<span>' + JD.img(x) + '</span><small>' + JD.esc(x.br) + '</small><b class="' + (x.d ? 'j-red' : '') + '">' + (x.ask ? 'استعلام قیمت' : (x.zf ? 'از ' : '') + fa(x.f) + ' تومان') + '</b></a>'; }).join('') + '</div><div class="j-setb"><span>جمع این ست، ' + fn(5) + ' تکه: <b>' + fa(A.reduce(function (s, x) { return s + (x.f || 0); }, 0)) + '</b> تومان</span><button type="button" class="j-btn j-dk j-sm" data-set="' + n + '">' + ic.bag + ' افزودن کل ست به سبد</button></div></div>'; }).join('') + '</div><button type="button" class="j-ar j-n" data-ar="-1" aria-label="ست بعدی">' + ic.l + '</button></div>', '', 'pair'); JD.arrows();
+      }).catch(function () {});
+      var after = function (L) { var sim = JD.similar(j, L), same = sim.slice(0, 12), sm = {}; same.forEach(function (x) { sm[x.k] = 1; });
+        mk('sg-sim', 'محصولات مشابه', same, link);
+        mk('sg-br', 'بیشتر از ' + (JD.N.b[slug] ? JD.bn(slug) : JD.esc(DATA.brand)), dif.filter(function (x) { return !sm[x.k]; }).sort(function (a, b) { return (a.t === j.t) - (b.t === j.t) || (b.d || 0) - (a.d || 0); }).slice(0, 14), JD.N.b[slug] ? JD.more(JD.burl(slug, j.g)) : '');
+        mk('sg-ot', 'انتخاب‌های بیشتر از برندهای دیگه', JD.mix(sim.filter(function (x) { return x.s !== slug && !sm[x.k]; }), 14), link); };
+      if (j.t) JD.list(j.t).then(after).catch(function () { after(own.filter(function (x) { return x.t === j.t; })); }); else after([]);
+      JD.pool('pop').then(function (L) { mk('sg-pop', 'پرطرفدارهای جایدن', L.filter(function (x) { return x.k !== p.k; })); }).catch(function () {});
+    };
+    if (sugIO) sugIO.disconnect(); sugIO = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { sugIO.disconnect(); go(); } }, { rootMargin: '900px' }); sugIO.observe(box);
+  }
+  $('sheet').addEventListener('click', function (e) {
+    var c = function (s) { return e.target.closest(s); }, b;
+    if (b = c('[data-th]')) { var t = $('gal'); t.scrollTo({ left: -b.dataset.th * t.clientWidth, behavior: JD.calm ? 'auto' : 'smooth' }); return; }
+    if (c('[data-zm]')) { var n = Math.round(Math.abs($('gal').scrollLeft) / $('gal').clientWidth); JD.dlg('<span class="j-en">' + JD.esc(cur.b) + '</span>', JD.img(J(cur), n, ''), 'j-zoom'); return; }
+    if (b = c('[data-set]')) { var A = [lineOf(cur)].concat(LK.l[+b.dataset.set].map(function (x) { return { p: x, z: null }; })); JD.add(A); JD.added(A.map(function (x) { return x.p; })); try { clarity('event', 'add_set'); } catch (x) {} return; }
+    if (c('#close') || c('[data-back]')) { if (!FULL || e.metaKey || e.ctrlKey) return; e.preventDefault(); if (history.state && history.state.p) history.back(); else { var U = brandURL(); closeP(); history.replaceState(null, '', U + (FAM ? '#m=' + encodeURIComponent(FAM) : '')); } }
+  });
   function pPath(p) { return DATA && DATA.url && p && p.u ? '/' + DATA.url + '/' + p.u + '/' : null; }
   function brandURL() { if (!DATA || !DATA.url) return location.pathname + location.search; if (window.jaydenPretty && location.search) { var pr = window.jaydenPretty('brand.html' + location.search + (location.search.indexOf('b=') < 0 ? '&b=' + slug : '')); if (pr) return pr.split('#')[0]; } var q = new URLSearchParams(location.search); q.delete('b'); var x = q.toString(); return '/' + DATA.url + '/' + (window.JS ? window.JS + '/' : '') + (x ? '?' + x : ''); }
   function pURL(p) { var pp = pPath(p); return pp ? pp : location.pathname + location.search + '#p=' + encodeURIComponent(p.k); }
-  function closeP() { $('sheet').classList.remove('open'); document.body.style.overflow = ''; }
-  $('close').onclick = function () { if (history.state && history.state.p) history.back(); else { closeP(); history.replaceState(null, '', (pPath({ u: 1 }) && location.pathname.indexOf('/' + DATA.url + '/') === 0 ? brandURL() : location.pathname + location.search) + (FAM ? '#m=' + encodeURIComponent(FAM) : '')); } };
-  window.addEventListener('popstate', function () { var m = location.hash.match(/p=([^&]+)/); if (m && byCode[decodeURIComponent(m[1])]) { openP(byCode[decodeURIComponent(m[1])], true); return; } if (DATA && DATA.url) { var pm = location.pathname.match(/^\/[^/]+\/([^/]+)\/$/), pk = pm && Object.keys(byCode).filter(function (k) { return byCode[k].u === pm[1]; })[0]; if (pk && location.pathname.indexOf('/' + DATA.url + '/') === 0) { openP(byCode[pk], true); return; } } var wasOpen = $('sheet').classList.contains('open'); closeP(); if (BR.bymodel && !wasOpen) { var mm = location.hash.match(/m=([^&]+)/); if (mm) showFam(decodeURIComponent(mm[1])); else { FAM = null; render(); } } });
+  function closeP() { if (!document.body.classList.contains('pv')) return; cur = null; $('sheet').classList.remove('open'); $('sheet').innerHTML = ''; document.body.classList.remove('pv', 'j-has-stk'); var y = back0; scrollTo({ top: y, behavior: 'instant' }); setTimeout(function () { if (!cur) scrollTo({ top: y, behavior: 'instant' }); }, 60); }
+  window.addEventListener('popstate', function () { var m = location.hash.match(/p=([^&]+)/); if (m && byCode[decodeURIComponent(m[1])]) { openP(byCode[decodeURIComponent(m[1])], true); return; } if (DATA && DATA.url) { var pm = location.pathname.match(/^\/[^/]+\/([^/]+)\/$/), pk = pm && Object.keys(byCode).filter(function (k) { return byCode[k].u === pm[1]; })[0]; if (pk && location.pathname.indexOf('/' + DATA.url + '/') === 0) { openP(byCode[pk], true); return; } } var wasOpen = document.body.classList.contains('pv'); closeP(); if (BR.bymodel && !wasOpen) { var mm = location.hash.match(/m=([^&]+)/); if (mm) showFam(decodeURIComponent(mm[1])); else { FAM = null; render(); } } });
 
   function dealBrands(d) {
     ['tabs', 'chips', 'chips2'].forEach(function (id) { if ($(id)) $(id).style.display = 'none'; });

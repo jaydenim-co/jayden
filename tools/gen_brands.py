@@ -7,6 +7,8 @@ B={
 'michaelkors':('michael-kors','مایکل کورس','Michael Kors','کیف مایکل کورس، کفش مایکل کورس، کیف پول مایکل کورس'),
 'coach':('coach','کوچ','Coach','کیف کوچ، کیف پول کوچ، کفش کوچ'),
 'ralphlauren':('ralph-lauren','رالف لورن','Ralph Lauren','پولو رالف لورن، تی‌شرت رالف لورن، کاپشن رالف لورن، بافت رالف لورن'),
+'on':('on','آن رانینگ','On','کفش آن رانینگ، کفش On Cloud، کتونی آن کلاد، Cloudtilt'),
+'calvinklein':('calvin-klein','کلوین کلاین','Calvin Klein','کیف کلوین کلاین، کاپشن کلوین کلاین، شلوار جین کلوین کلاین'),
 'nike':('nike','نایک','Nike','کفش نایک اورجینال، کتونی نایک، جردن، لباس نایک'),
 'chiaraferragni':('chiara-ferragni','کیارا فرانی','Chiara Ferragni','کیف کیارا فرانی، کفش کیارا فرانی، عینک کیارا فرانی'),
 'jwpei':('jw-pei','جی دبلیو پی','JW PEI','کیف جی دبلیو پی، کیف دستی JW PEI، کفش JW PEI'),
@@ -41,6 +43,10 @@ B={
 'luxbrands':('luxury-brands','برندهای لوکس','Luxury Brands','کیف لوکس، کفش لوکس، اسنیکر لوکس، آف وایت'),
 'stock':('in-stock','کالاهای موجود در ایران (تحویل فوری)','In Stock','تحویل فوری، موجود در تهران'),
 }
+# Name shown on the page. Brand names are written in English only; the Persian names above are used
+# for the browser title, the search description and the keywords, never in the visible text.
+SHOW={'brandwatch':'ساعت Michael Kors و Coach','luxwatch':'ساعت‌های لوکس','watches':'ساعت مچی','sunglasses':'عینک آفتابی لوکس','eyewear':'عینک آفتابی برند','next':'لباس بچهٔ NEXT','flikflak':'ساعت بچگانهٔ Swatch','strollers':'کالسکه و کریر','avent':'شیشه شیر و لوازم تغذیه نوزاد','momcozy':'لوازم مادر و نوزاد Momcozy','shavers':'ریش‌تراش و شیور','luxbrands':'برندهای لوکس','stock':'کالاهای موجود در ایران'}
+shown=lambda s:SHOW.get(s,B[s][2])
 tpl=open(S+'/brand.html').read()
 fa=lambda n:str(n).translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
 def fmt(n):return fa(f'{n:,}').replace(',','٬')
@@ -48,9 +54,9 @@ E_=html.escape
 urls=[]
 allb=[b for b in cfg if b['slug'] in B]
 def links_other(cur):
-    return ' · '.join(f'<a href="/{B[b["slug"]][0]}/">{E_(B[b["slug"]][1])}</a>' for b in allb if b['slug']!=cur)
+    return ' · '.join(f'<a href="/{B[b["slug"]][0]}/">{E_(shown(b["slug"]))}</a>' for b in allb if b['slug']!=cur)
 for b in allb:
-    s=b['slug'];u,F,EN,kw=B[s]
+    s=b['slug'];u,F,EN,kw=B[s];N=shown(s)
     try:d=json.load(open(f'{S}/data/{s}.json'))
     except:continue
     cats=[c for c in d.get('cats',[]) if c.get('items')]
@@ -90,13 +96,12 @@ for b in allb:
           {"@type":"Question","name":f'قیمت محصولات {F} به چه صورت است؟',"acceptedAnswer":{"@type":"Answer","text":'قیمت‌ها نهایی و به تومان نوشته شده‌اند؛ برای تأیید قیمت و موجودی لحظه‌ای از طریق دایرکت اینستاگرام یا واتساپ پیام دهید.'}},
           {"@type":"Question","name":f'چطور {F} سفارش بدهم؟',"acceptedAnswer":{"@type":"Answer","text":'کد محصول را از صفحه‌ی محصول کپی کنید و از طریق دایرکت اینستاگرام jaydenim.co یا واتساپ برای ما بفرستید.'}}]}]
     lis=''.join(f'<li>{E_(i.get("br") or EN)} {E_(i["b"])}{" · "+E_(i["c"]) if i.get("c") and not re.search("[۰-۹]+ رنگ",i["c"]) else ""} — {fmt(i["f"])} تومان</li>' for c,i in samp if i.get('f'))
-    seo=f'''<section class="seo-b" aria-label="درباره‌ی {E_(F)}">
-<h2>خرید {E_(F)} اورجینال · {E_(EN)}</h2>
-<p>در جایدن {fmt(n)} مدل اورجینال از {E_(EN)} ({E_(F)}) را با قیمت نهایی به تومان می‌بینید{"، از "+fmt(lo)+" تا "+fmt(hi)+" تومان" if lo else ""}. دسته‌بندی‌ها: {E_("، ".join(catn))}.{" بسیاری از مدل‌ها تا "+fa(disc)+"٪ تخفیف دارند." if disc>=10 else ""} همه‌ی کالاها از فروشگاه‌های رسمی آمریکا، اروپا و دبی خریداری می‌شوند؛ برای سفارش کد محصول را در دایرکت اینستاگرام یا واتساپ بفرستید.</p>
-<p class="kw">{E_(kw)}</p>
-<h3>نمونه‌ای از مدل‌های {E_(F)}</h3><ul>{lis}</ul>
+    seo=f'''<section class="seo-b" aria-label="درباره‌ی {E_(N)}">
+<h2>خرید {E_(N)} اورجینال</h2>
+<p>در جایدن {fmt(n)} مدل اورجینال از {E_(N)} را با قیمت نهایی به تومان می‌بینید{"، از "+fmt(lo)+" تا "+fmt(hi)+" تومان" if lo else ""}. دسته‌بندی‌ها: {E_("، ".join(catn))}.{" بسیاری از مدل‌ها تا "+fa(disc)+"٪ تخفیف دارند." if disc>=10 else ""} همه‌ی کالاها از فروشگاه‌های رسمی آمریکا، اروپا و دبی خریداری می‌شوند؛ برای سفارش کد محصول را در دایرکت اینستاگرام یا واتساپ بفرستید.</p>
+<h3>نمونه‌ای از مدل‌های {E_(N)}</h3><ul>{lis}</ul>
 <h3>سؤالات رایج</h3>
-<details><summary>آیا محصولات {E_(F)} اورجینال هستند؟</summary><p>بله؛ همه‌ی محصولات {E_(EN)} مستقیماً از فروشگاه‌های رسمی و معتبر آمریکا، اروپا و امارات خریداری می‌شوند.</p></details>
+<details><summary>آیا محصولات {E_(N)} اورجینال هستند؟</summary><p>بله؛ همه‌ی محصولات {E_(N)} مستقیماً از فروشگاه‌های رسمی و معتبر آمریکا، اروپا و امارات خریداری می‌شوند.</p></details>
 <details><summary>قیمت‌ها نهایی است؟</summary><p>قیمت‌ها به تومان و نهایی نوشته شده‌اند؛ برای تأیید قیمت و موجودی لحظه‌ای از طریق دایرکت یا واتساپ پیام بدهید.</p></details>
 <details><summary>چطور سفارش بدهم؟</summary><p>کد محصول را از صفحه‌ی محصول بردارید و در دایرکت اینستاگرام یا واتساپ برای ما بفرستید.</p></details>
 <h3>برندهای دیگر جایدن</h3><p class="ob2">{links_other(s)}</p>
@@ -107,13 +112,14 @@ for b in allb:
     h=h.replace('<meta charset="utf-8">\n<base href="/">','<meta charset="utf-8">',1).replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="/">\n<script>window.JB='+json.dumps(s)+'</script>',1)
     h=re.sub(r'<title>.*?</title>',f'<title>{E_(title)}</title>',h,1)
     h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{E_(desc)}">',h,1)
-    h=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{E_(F)} اورجینال · {E_(EN)} | JAYDEN">',h,1)
+    h=h.replace('<meta property="og:type"',f'<meta name="keywords" content="{E_(kw)}">\n<meta property="og:type"',1)
+    h=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{E_(N)} اورجینال | JAYDEN">',h,1)
     h=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{E_(desc)}">',h,1)
     h=re.sub(r'<meta property="og:url" content="[^"]*">',f'<meta property="og:url" content="{canon}">',h,1)
     h=re.sub(r'<link rel="canonical"[^>]*>\n<script>\(function\(\)\{[^\n]*</script>',f'<link rel="canonical" href="{canon}">\n<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>',h,1)
     assert ('<link rel="canonical" href="'+canon+'">') in h, s
     h=h.replace("b=q.get('b'),","b=q.get('b')||window.JB,",1)
-    h=h.replace('<h1 id="bname"></h1>',f'<h1 id="bname">{E_(EN.upper() if s not in ("strollers","avent","momcozy","next","stock") else F)}</h1>',1)
+    h=h.replace('<h1 id="bname"></h1>',f'<h1 id="bname">{E_(N)}</h1>',1)
     h=h.replace('<main id="list"></main>','<main id="list"></main>\n'+seo,1)
     os.makedirs(f'{S}/{u}',exist_ok=True)
     open(f'{S}/{u}/index.html','w').write(h)
